@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F2F3F5">
+<title>Sledox V1.0 · Claro frío</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a sports app that makes the athlete feel important
+   IDEA the Sledox phone app V1.0, as shipped, with a "who are you" entry
+   COLOUR charcoal ground, white ink, one green accent for what is yours
+   TYPE Inter Tight for numbers and titles + Inter for text */
+:root{color-scheme:light;--bg:#F2F3F5;--panel:#FFFFFF;--line:#DEE0E5;--row:#E8EAEE;--fg:#1C1D20;--soft:#3F4046;--muted:#6B6E76;--dim:#85878F;--ac:#1E9E50;--mid:#B8891A;--inv:#1C1D20}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#E6E8EC;color:var(--fg);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+.t{font-family:'Inter Tight',Inter,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.shell{position:relative;height:100%;max-width:440px;margin:0 auto;background:var(--bg);overflow:hidden;font-variant-numeric:tabular-nums}
+@media (min-width:700px) and (min-height:700px){body{display:grid;place-items:center}.shell{height:min(100% - 32px,900px);width:420px;border-radius:40px;border:1px solid #D5D8DE;box-shadow:0 30px 80px rgba(60,50,30,.18)}}
+.view{position:absolute;inset:0 0 72px 0;overflow-y:auto;padding:18px 18px 28px;display:none;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.view.on{display:flex}
+.view>*,.layer>*{flex-shrink:0}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:10px}
+.logo{font:800 17px 'Inter Tight',sans-serif;letter-spacing:.24em;margin:0}.logo b{color:var(--ac);font-weight:800}
+.eye{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{margin:0;font:700 28px/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em}
+h2{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ico{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:12px;background:var(--panel)}
+.seg button{min-height:36px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--inv);color:var(--bg);font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--inv);border-color:var(--inv);color:var(--bg)}
+.ctl{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;font-size:16px}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:0;background:var(--ac);color:var(--bg);font-size:16px;font-weight:700;text-decoration:none;width:100%}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:600}
+.small{font-size:12px;color:var(--muted);margin:0}
+.ac{color:var(--ac)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.af{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.af::before{content:"";width:8px;height:8px;border-radius:999px;background:currentColor}
+.af.A{color:var(--ac)}.af.M{color:var(--mid)}.af.B{color:var(--dim)}
+.rk{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;border:1px solid var(--ac);color:var(--ac);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.D{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;border:1px solid var(--dim);font:800 11px 'Inter Tight',sans-serif;color:var(--inv);flex:none}
+.av{width:34px;height:34px;flex:none;border-radius:999px;background:var(--inv);color:var(--bg);display:grid;place-items:center;font:800 12px 'Inter Tight',sans-serif}
+</style>
+</head>
+<body>
+<div class="shell" id="app">
+
+<!-- ============ COMPETICIONES ============ -->
+<style>
+.comp{display:flex;gap:14px;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-align:left;width:100%}
+.comp.real{border-color:#A9D7B7}
+.date{width:44px;flex:none;display:flex;flex-direction:column;line-height:1}
+.date b{font:800 28px 'Inter Tight',sans-serif;letter-spacing:-.03em}
+.date span{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-top:4px}
+.cname{font:700 17px/1.2 'Inter Tight',sans-serif}
+.meta{font-size:13px;color:var(--muted)}
+.tags{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;font-weight:600;color:var(--soft)}
+.banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.dot{width:34px;height:34px;flex:none;border-radius:999px;background:var(--ac);color:var(--bg);display:grid;place-items:center}
+.kms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kms button{height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font:700 14px 'Inter Tight',sans-serif}
+.kms button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px dashed var(--ac);background:rgba(30,158,80,.07)}
+.cta b{display:block;font:700 15px/1.25 'Inter Tight',sans-serif}
+.cta span{font-size:13px;color:var(--soft)}
+</style>
+<section class="view on" id="v-competiciones" aria-label="Competiciones">
+  <div class="top"><p class="logo">SLEDO<b>X</b></p><span class="eye" id="hola">Hola</span></div>
+  <div class="banner" id="banner" hidden><span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span style="font-size:13px" id="banner-t"></span></div>
+  <div><p class="eye" id="c-sub">Próximas</p><h1>Competiciones</h1></div>
+  <div class="seg" role="group" aria-label="Cómo buscar"><button type="button" data-cm="prov" aria-pressed="true">Por provincia</button><button type="button" data-cm="near" aria-pressed="false">Cerca de mí</button></div>
+  <label class="lbl" id="c-provbox">Provincia<select class="ctl" id="c-prov"></select></label>
+  <div class="kms" id="c-kms" role="group" aria-label="Distancia máxima" hidden></div>
+  <input class="ctl" type="search" id="c-q" placeholder="Buscar competición o ciudad" aria-label="Buscar competición o ciudad">
+  <div class="chips" role="group" aria-label="Filtros rápidos">
+    <button type="button" class="chip" data-cf="rk" aria-pressed="false">Puntúan en el ranking</button>
+    <button type="button" class="chip" data-cf="mes" aria-pressed="false">Este mes</button>
+    <button type="button" class="chip" data-cf="ind" aria-pressed="false">Individual</button>
+    <button type="button" class="chip" data-cf="dob" aria-pressed="false">Dobles</button>
+    <button type="button" class="chip" data-cf="af" aria-pressed="false" id="c-afchip">Más afinidad</button>
+  </div>
+  <button type="button" class="cta" id="c-cta" data-form hidden><span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"/></svg></span><span style="flex:1"><b>¿Qué competiciones encajan contigo?</b><span>Añade tus marcas o cuéntanos qué te gusta y te lo decimos. Son 2 minutos.</span></span></button>
+  <div id="c-list" style="display:flex;flex-direction:column;gap:10px"></div>
+  <button type="button" class="btn ghost" data-go="anadir" data-sub="comp">¿Falta alguna? Añádela</button>
+  <p class="small">Las marcadas «Puntúa en el ranking» son reales, con fechas de las webs oficiales. El resto son de ejemplo.</p>
+</section>
+
+<!-- ============ RANKING ============ -->
+<style>
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.big{font:800 clamp(44px,14vw,58px)/.9 'Inter Tight',sans-serif;letter-spacing:-.04em;margin:6px 0 0}
+.side{text-align:right;display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.side strong{color:var(--fg)}
+.hero-bot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.hero-bot strong{font:800 18px 'Inter Tight',sans-serif;color:var(--fg)}
+.pill{padding:4px 9px;border-radius:999px;border:1px dashed #AEB2BA;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:6px}
+.list{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--row)}
+.row.btnrow{cursor:pointer}
+.row.me{background:var(--row);border-radius:12px;padding:10px;margin:2px -10px;border-bottom:0}
+.pos{width:42px;flex:none;font:800 14px 'Inter Tight',sans-serif}
+.top3 .pos,.me .pos{color:var(--ac)}
+.me .av{background:var(--ac)}
+.av.lock{background:var(--panel);border:1px dashed #AEB2BA;color:var(--dim)}
+.av2{display:flex;flex:none}.av2 .av+.av{margin-left:-10px;box-shadow:0 0 0 2px var(--bg)}
+.who{flex:1;display:flex;flex-direction:column;gap:2px}
+.nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.pts{width:52px;flex:none;text-align:right;font:800 15px 'Inter Tight',sans-serif}
+.fog{filter:blur(1.6px);color:var(--soft);letter-spacing:.04em;user-select:none}
+.det{list-style:none;margin:0 0 6px;padding:10px 12px;background:var(--panel);border-radius:12px}
+.det div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--row);font-size:13px;color:var(--soft)}
+.det div:first-child{border-top:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.det b{color:var(--inv);flex:none}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pager button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #C9CCD3;background:transparent;font-size:12px;font-weight:600}
+.pager button:disabled{opacity:.35}
+details.filt summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--panel);font-size:13px;font-weight:600}
+details.filt summary::-webkit-details-marker{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px}
+.fgrid .full{grid-column:1/-1}
+</style>
+<section class="view" id="v-ranking" aria-label="Ranking">
+  <div class="top"><p class="logo">SLEDO<b>X</b></p><button type="button" class="ico" aria-label="Compartir mi puesto" data-story><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div>
+  <div class="top" style="min-height:0"><p class="eye" id="r-eye">Ranking nacional · España</p><span class="pill">Provisional</span></div>
+  <div class="card hero" id="r-hero"><p class="small">Cargando el ranking…</p></div>
+  <p class="small">Ranking provisional con las marcas que conocemos. Quien aún no está en Sledox aparece con sus iniciales.</p>
+  <div class="seg" role="group" aria-label="Tipo de ranking"><button type="button" data-rt="ind" aria-pressed="true">Individual</button><button type="button" data-rt="par" aria-pressed="false">Parejas mixtas</button></div>
+  <div class="seg" role="group" aria-label="Sexo" id="r-sexo"><button type="button" data-rs="" aria-pressed="true">Todos</button><button type="button" data-rs="M" aria-pressed="false">Hombres</button><button type="button" data-rs="F" aria-pressed="false">Mujeres</button></div>
+  <details class="filt"><summary><span>Buscar y filtrar</span><span class="small" id="r-nf"></span></summary>
+    <div class="fgrid">
+      <label class="lbl full">Buscar<input class="ctl" type="search" id="r-q" placeholder="Nombre o apellido"></label>
+      <label class="lbl">Prueba<select class="ctl" id="r-pr"><option value="">Todas</option><option value="0">HYROX</option><option value="1">DEKA FIT</option><option value="2">Hybrid Day</option><option value="3">Hyatlón</option></select></label>
+      <label class="lbl">Nivel<select class="ctl" id="r-niv"><option value="">Todos</option><option value="P">Pro / Élite</option><option value="O">Open</option></select></label>
+      <label class="lbl full" id="r-modbox">Modalidad<select class="ctl" id="r-mod"><option value="">Todas</option><option value="I">Individual</option><option value="D">Dobles del mismo sexo</option><option value="X">Dobles mixto</option><option value="DX">Cualquier dobles</option></select></label>
+      <label class="lbl" id="r-pvbox">Provincia<select class="ctl" id="r-pv"><option value="">Toda España</option></select></label>
+      <label class="lbl" id="r-agbox">Grupo de edad<select class="ctl" id="r-ag"><option value="">Todos</option></select></label>
+      <p class="small full" id="r-pvnote" hidden>Con provincia o edad solo salen los atletas registrados: de los demás no sabemos estos datos.</p>
+      <button type="button" class="btn ghost full" id="r-reset" style="min-height:44px;font-size:14px">Quitar filtros</button>
+    </div>
+  </details>
+  <div class="legend"><span><span class="av" style="width:12px;height:12px"></span>Registrado</span><span><span class="av lock" style="width:12px;height:12px"></span>Sin registrar</span><span><span class="D">D</span>Dobles</span></div>
+  <div class="pager"><span class="small" id="r-pag">—</span><span style="display:flex;gap:8px"><button type="button" data-pg="-1">Anteriores</button><button type="button" data-pg="1">Siguientes</button></span></div>
+  <ol class="list" id="r-list"></ol>
+  <p class="small" id="r-msg"></p>
+</section>
+
+<!-- ============ AÑADIR ============ -->
+<style>
+.opt{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);width:100%;text-align:left}
+.opt.hi{border-color:var(--ac)}
+.oi{width:46px;height:46px;flex:none;border-radius:14px;background:var(--row);display:grid;place-items:center}
+.opt.hi .oi{background:var(--ac);color:var(--bg)}
+.tag{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.time{min-height:72px;font:800 38px 'Inter Tight',sans-serif;letter-spacing:-.02em;border-color:var(--inv);background:var(--bg)}
+.poster{width:120px;height:160px;flex:none;border-radius:8px;background:#1C1D20;color:var(--bg);padding:10px;display:flex;flex-direction:column;justify-content:space-between;font:800 18px/0.95 'Inter Tight',sans-serif;transform:rotate(-3deg)}
+.rv{display:flex;align-items:center;gap:10px;min-height:50px;border-bottom:1px solid var(--row)}
+.rv span{width:96px;flex:none;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rv input{flex:1;border:0;background:transparent;min-height:44px;font-size:16px;font-weight:600;outline-offset:0}
+.v2{font-size:12px;color:var(--muted);text-align:center;margin:0}
+.res{display:flex;flex-direction:column;gap:12px;border-color:var(--ac)}
+.res .n{font:800 52px/.9 'Inter Tight',sans-serif;letter-spacing:-.04em}
+.err{font-size:13px;color:#C2412D;margin:0}
+</style>
+<section class="view" id="v-anadir" aria-label="Añadir">
+  <div class="top"><p class="logo">SLEDO<b>X</b></p></div>
+  <div class="seg" role="group" aria-label="Qué quieres añadir"><button type="button" data-as="res" aria-pressed="true">Resultado</button><button type="button" data-as="comp" aria-pressed="false">Competición</button></div>
+
+  <form id="a-res" style="display:flex;flex-direction:column;gap:14px" novalidate>
+    <h1>Añade tu resultado</h1>
+    <button type="button" class="opt hi" id="a-ocr"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4M9 11h6M9 15h4"/></svg></span><span style="flex:1"><span class="cname" style="display:flex;gap:8px;align-items:center">Sube una captura <span class="tag">Más rápido</span></span><span class="meta" style="display:block">De la web de resultados. Leemos el tiempo y los parciales.</span></span></button>
+    <p class="small" style="text-align:center">o rellénalo a mano</p>
+    <label class="lbl">Prueba<select class="ctl" id="a-pr"><option value="0">HYROX</option><option value="1">DEKA</option><option value="2">Hybrid Day</option><option value="3">Hyatlón</option></select></label>
+    <label class="lbl">Competición<select class="ctl" id="a-ev"></select></label>
+    <label class="lbl">Categoría<select class="ctl" id="a-cat"></select></label>
+    <label class="lbl">Tiempo final<input class="ctl time" id="a-time" inputmode="numeric" placeholder="1:15:50" autocomplete="off"></label>
+    <div class="two">
+      <label class="lbl">Carrera total<input class="ctl" id="a-run" inputmode="numeric" placeholder="38:20" autocomplete="off"></label>
+      <label class="lbl">Estaciones total<input class="ctl" id="a-st" inputmode="numeric" placeholder="31:10" autocomplete="off"></label>
+    </div>
+    <p class="small">Los parciales son obligatorios: con ellos calculamos tu perfil y tu afinidad con cada competición. No cuentan para el ranking.</p>
+    <p class="err" id="a-err" hidden></p>
+    <button type="submit" class="btn">Ver mis puntos</button>
+    <div class="card res" id="a-out" hidden></div>
+  </form>
+
+  <div id="a-comp-box" style="display:none;flex-direction:column;gap:14px">
+    <div id="a-pick" style="display:flex;flex-direction:column;gap:12px">
+      <h1>Añade una competición</h1>
+      <p class="small" style="font-size:14px">¿Conoces una que no está? Elige cómo nos la pasas. La revisamos antes de publicarla.</p>
+      <button type="button" class="opt hi" data-way="foto"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span style="flex:1"><span class="cname" style="display:flex;gap:8px;align-items:center">Foto del cartel <span class="tag">Más rápido</span></span><span class="meta" style="display:block">Leemos fecha, lugar y formato del cartel.</span></span></button>
+      <div class="opt" style="flex-direction:column;align-items:stretch;gap:10px"><span style="display:flex;gap:14px;align-items:center"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><span class="cname" style="display:block">Pega el enlace</span><span class="meta">De la web, la inscripción o un post de Instagram.</span></span></span>
+        <span style="display:flex;gap:8px"><input class="ctl" id="a-url" type="url" placeholder="https://" aria-label="Enlace de la competición"><button type="button" class="chip" data-way="link" style="height:46px;background:var(--inv);color:var(--bg);border-color:var(--inv)">Leer</button></span></div>
+      <button type="button" class="opt" data-way="mano"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span style="flex:1"><span class="cname" style="display:block">Añadir a mano</span><span class="meta">Rellena tú nombre, fecha, lugar y modalidades.</span></span></button>
+    </div>
+    <form id="a-rev" style="display:none;flex-direction:column;gap:12px">
+      <button type="button" class="chip" id="a-back" style="align-self:flex-start">← Volver</button>
+      <div style="display:flex;gap:16px;align-items:center"><div class="poster" id="a-poster" aria-hidden="true"><span>HYBRID RACE</span><span style="font-size:12px">13 FEB<br>ALCOBENDAS</span></div><div><p class="eye" id="a-src">Leído del cartel</p><h1 style="font-size:24px">Revisa los datos</h1><p class="small">Toca un campo para corregirlo.</p></div></div>
+      <div>
+        <label class="rv"><span>Nombre</span><input id="r1"></label>
+        <label class="rv"><span>Fecha</span><input id="r2"></label>
+        <label class="rv"><span>Lugar</span><input id="r3"></label>
+        <label class="rv"><span>Modalidad</span><input id="r4"></label>
+        <label class="rv"><span>Precio</span><input id="r5"></label>
+        <label class="rv"><span>Inscripción</span><input id="r6" placeholder="Enlace (opcional)"></label>
+      </div>
+      <button type="submit" class="btn">Enviar para revisión</button>
+      <p class="v2">Enviar competiciones llegará en la próxima versión.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PERFIL ============ -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:12px 0}
+.stats div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.stats div:nth-child(n+3){border-top:1px solid var(--line)}
+.stats b{display:block;font:800 24px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.stats span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mk{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--row)}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;align-items:center;gap:10px;font-size:13px}
+.track{position:relative;height:8px;border-radius:999px;background:var(--row)}
+.track i{position:absolute;top:0;height:8px;border-radius:999px}
+.track::after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:14px;background:#AEB2BA}
+</style>
+<section class="view" id="v-perfil" aria-label="Perfil">
+  <div class="top"><div style="display:flex;gap:12px;align-items:center"><span class="av" id="p-av" style="width:52px;height:52px;font-size:18px;background:var(--ac)"></span><div><h1 style="font-size:22px" id="p-name"></h1><p class="small" id="p-cat"></p></div></div><button type="button" class="ico" aria-label="Compartir perfil" data-story><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div>
+  <div class="stats" id="p-stats"></div>
+  <section style="display:flex;flex-direction:column;gap:6px"><h2>Tus marcas</h2><div id="p-marks"></div><p class="small">En el ranking cuenta siempre tu mejor marca.</p></section>
+  <section style="display:flex;flex-direction:column;gap:10px"><div class="top" style="min-height:0"><h2>Tu perfil de atleta</h2><span class="small" id="p-src"></span></div><div id="p-bars" style="display:flex;flex-direction:column;gap:10px"></div></section>
+  <section style="display:flex;flex-direction:column;gap:8px" id="p-bestbox"><h2>Las que más te van</h2><div id="p-best" style="display:flex;flex-direction:column;gap:8px"></div></section>
+  <button type="button" class="btn" data-story>Compartir mi puesto</button>
+  <button type="button" class="btn ghost" id="p-switch">Cambiar de atleta</button>
+  <p class="small">Provincia y edad son de ejemplo en este borrador.</p>
+</section>
+
+<!-- ============ NAV ============ -->
+<style>
+nav{position:absolute;left:0;right:0;bottom:0;height:72px;padding:6px 6px 12px;background:var(--bg);border-top:1px solid var(--row);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--dim)}
+nav button[aria-current=page]{color:var(--inv);font-weight:700}
+nav .plus{width:30px;height:30px;border-radius:999px;background:var(--ac);color:var(--bg);display:grid;place-items:center}
+</style>
+<nav aria-label="Navegación principal">
+  <button type="button" data-go="competiciones" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Competiciones</button>
+  <button type="button" data-go="ranking"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Ranking</button>
+  <button type="button" data-go="anadir"><span class="plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Añadir</button>
+  <button type="button" data-go="perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</button>
+</nav>
+
+<!-- ============ CAPAS ============ -->
+<style>
+.layer{position:absolute;inset:0;background:var(--bg);z-index:5;overflow-y:auto;padding:18px 18px 24px;display:none;flex-direction:column;gap:16px}
+.layer.on{display:flex}
+#who{z-index:8}#form{z-index:6}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kv div{padding:12px 0}.kv div+div{padding-left:12px;border-left:1px solid var(--line)}
+.kv b{display:block;font:700 19px 'Inter Tight',sans-serif;margin-top:3px}
+.info{display:flex;flex-direction:column}
+.info div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--row);font-size:14px}
+.info span{width:104px;flex:none;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.st{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--row);font-size:14px}
+.st em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--row);color:var(--soft)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.links a,.links button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:600;text-decoration:none}
+.links .off{opacity:.4}
+.msg{justify-content:space-between;padding:24px 24px 28px}
+.msg .num{font:800 clamp(80px,30vw,140px)/.85 'Inter Tight',sans-serif;letter-spacing:-.05em;margin:0}
+.msg .say{font:700 26px/1.15 'Inter Tight',sans-serif;letter-spacing:-.015em;margin:0}
+.lab{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.lab::before{content:"";width:24px;height:2px;background:var(--ac)}
+.storycard{align-self:center;width:min(100%,270px);aspect-ratio:9/16;border-radius:18px;border:1px solid var(--line);padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg)}
+.shr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.shr button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.shr span{width:54px;height:54px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center}
+.toast{position:absolute;left:16px;right:16px;bottom:86px;z-index:9;padding:14px 16px;border-radius:14px;background:var(--inv);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(60,50,30,.25);transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}
+.toast.on{transform:none;opacity:1}
+.ppl{display:flex;flex-direction:column;gap:8px}
+.ppl button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);text-align:left;width:100%}
+.ppl button:hover{border-color:var(--ac)}
+.q{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid var(--row)}
+.q>b{font:700 16px/1.25 'Inter Tight',sans-serif}
+.q .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q .mm{width:76px;text-align:center}
+.ck{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);min-height:32px}
+.ck input{width:18px;height:18px;accent-color:var(--ac)}
+.sc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.sc button{height:38px;border-radius:9px;border:1px solid var(--line);background:transparent;font:700 13px 'Inter Tight',sans-serif;padding:0}
+.sc button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.sc.off{opacity:.35;pointer-events:none}
+.ord{display:flex;flex-direction:column;gap:6px}
+.ord div{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.ord b{width:20px;color:var(--ac);font-family:'Inter Tight'}
+.ord span{flex:1;font-weight:600}
+.ord button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:transparent}
+</style>
+<section class="layer" id="ficha" aria-label="Ficha de competición"></section>
+<section class="layer msg" id="msg" aria-label="Mensaje del día"></section>
+<section class="layer" id="story" aria-label="Compartir tu puesto">
+  <div class="top"><button type="button" class="ico" aria-label="Cerrar" data-close="story"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="t" style="font-weight:700">Comparte tu puesto</span><span style="width:44px"></span></div>
+  <div class="storycard">
+    <div class="top" style="min-height:0"><span class="logo" style="font-size:12px">SLEDO<b>X</b></span><span class="eye" style="font-size:9px">6 dic 2026</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><span class="eye" style="font-size:9px">Ranking nacional · España</span><span class="t" id="s-pos" style="font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:.85">#—</span><span class="t" style="font-size:17px;font-weight:700" id="s-name"></span><span style="font-size:12px" id="s-line"></span><span style="font-size:12px;color:var(--soft)" id="s-up"></span></div>
+    <div class="top" style="min-height:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:10px"><b>¿Cuál es tu puesto?</b><b class="ac">sledox.app</b></div>
+  </div>
+  <div class="shr"><button type="button" data-soon><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="12" r="3"/></svg></span>Stories</button><button type="button" data-soon><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></span>WhatsApp</button><button type="button" data-soon><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg></span>Guardar</button><button type="button" data-soon><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>Copiar enlace</button></div>
+</section>
+
+<section class="layer" id="form" aria-label="Descubre tu perfil híbrido"></section>
+
+<section class="layer on" id="who" aria-label="¿Quién eres?">
+  <div class="top"><p class="logo">SLEDO<b>X</b></p><span class="pill">Borrador V1.0</span></div>
+  <div style="display:flex;flex-direction:column;gap:8px;padding-top:8px"><h1 style="font-size:34px">¿Quién eres?</h1><p class="small" style="font-size:14px">Elige tu nombre y la app se abrirá como si ya estuvieras registrado.</p></div>
+  <div class="ppl" id="who-list"><p class="small">Cargando atletas…</p></div>
+  <p class="small">Borrador para probar la app. Salvo estas 8 personas, los nombres del ranking son inventados. Provincia y edad son de ejemplo.</p>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+{
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const nf=new Intl.NumberFormat('es-ES');
+const esc=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hms=(s)=>`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const mss=(s)=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+const ini=(s)=>{const t=String(s||'').replace(/\./g,' ').split(/\s+/).filter(Boolean);return((t[0]||'?')[0]+(t.length>1?t[1][0]:'')).toUpperCase();};
+const pad=(n)=>n<100?String(n).padStart(2,'0'):nf.format(n);
+const norm=(s)=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let tt=null;const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800);};
+const SOON='Disponible en la próxima versión de Sledox.';
+const erf=(x)=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;};
+const Phi=(x)=>0.5*(1+erf(x/Math.SQRT2));
+const parseT=(s)=>{s=String(s||'').trim().replace(/[.,']/g,':');if(!s)return null;const p=s.split(':').map(Number);if(p.some((x)=>!Number.isFinite(x)))return null;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:null;};
+const TODAY=new Date(2026,11,6);
+
+/* ---------- competiciones ---------- */
+const TPL={
+ full:[['SkiErg','1.000 m','E'],['Sled push','50 m','F'],['Sled pull','50 m','F'],['Burpee broad jumps','80 m','R'],['Remo','1.000 m','E'],['Farmers carry','200 m','F'],['Zancadas con saco','100 m','F'],['Wall balls','100 rep','R']],
+ deka:[['RAM lunges','30 rep','F'],['Remo','500 m','E'],['Box jump overs','20 rep','R'],['Med ball sit-up throws','25 rep','R'],['SkiErg','500 m','E'],['Farmers carry','100 m','F'],['Air bike','25 cal','E'],['Dead ball wall overs','20 rep','F'],['Tank push/pull','10 largos','F'],['RAM burpees','20 rep','R']],
+ med:[['SkiErg','750 m','E'],['Sled push','40 m','F'],['Burpees','40 rep','R'],['Remo','750 m','E'],['Farmers carry','150 m','F'],['Wall balls','75 rep','R']],
+ str:[['Sled push','50 m','F'],['Sled pull','50 m','F'],['Peso muerto','20 rep','F'],['Farmers carry','200 m','F'],['Zancadas con saco','80 m','F'],['Wall balls','50 rep','R'],['Remo','500 m','E']],
+ wod:[['Burpees','50 rep','R'],['Wall balls','50 rep','R'],['Thrusters','30 rep','R'],['Box jumps','30 rep','R'],['Sled push','30 m','F'],['Remo','250 m','E']],
+ erg:[['SkiErg','1.000 m','E'],['Remo','1.000 m','E'],['Air bike','30 cal','E'],['SkiErg','500 m','E'],['Farmers carry','100 m','F'],['Wall balls','50 rep','R']],
+ end:[['SkiErg','500 m','E'],['Sled push','40 m','F'],['Burpee broad jumps','60 m','R'],['Remo','500 m','E'],['Wall balls','60 rep','R']]
+};
+/* pesos por categoría: Open H, Open M, Pro H, Pro M */
+const KG={'Sled push':['152 kg','102 kg','202 kg','152 kg'],'Sled pull':['103 kg','78 kg','153 kg','103 kg'],'Farmers carry':['2 × 24 kg','2 × 16 kg','2 × 32 kg','2 × 24 kg'],'Zancadas con saco':['20 kg','10 kg','30 kg','20 kg'],'Wall balls':['6 kg','4 kg','9 kg','6 kg'],'Peso muerto':['60 kg','40 kg','80 kg','60 kg'],'Thrusters':['2 × 15 kg','2 × 10 kg','2 × 22,5 kg','2 × 15 kg'],'RAM lunges':['20 kg','15 kg','25 kg','20 kg'],'Med ball sit-up throws':['9 kg','6 kg','9 kg','6 kg'],'Dead ball wall overs':['30 kg','20 kg','40 kg','30 kg'],'Tank push/pull':['Tanque + 45 kg','Tanque + 25 kg','Tanque + 70 kg','Tanque + 45 kg'],'RAM burpees':['20 kg','15 kg','25 kg','20 kg']};
+const CATN=['Open hombres','Open mujeres','Pro hombres','Pro mujeres'];
+const ORGS=['Box Vallekas','Club Deportivo Chamartín','Toledo Fitness Club','Ayto. de Alcobendas','Guadalajara Hybrid Club','CrossBox Getafe','Leganés Sport','Club Atletismo Las Rozas','Box Móstoles Centro','Segovia Hybrid Team','Pisuerga Training','Complutum Fitness','Ebro Hybrid Club','Pozuelo Ergo Lab','Torrejón Night Run','Port Hybrid BCN','Tres Cantos Trail Club','Turia Running Club','Fuenlabrada Duo Team','Bilbao Iron Club','Rivas Fitness','Hybrid Sur Sevilla','Majadahonda Power','Muelle Uno Fitness','Murcia Hybrid Games','Retiro Urban Sport','Alicante Beach Training','Sierra Nevada Hybrid','Atlántico Fitness','Island Hybrid Palma'];
+/* [nombre, inicio, fin, localidad, provincia, sede, lat, lon, plantilla, metros, min, modalidades, niveles, precio desde, real, enlaces{f,i,ig}, organizador] */
+const RAW=[
+ ['Vallecas Hybrid Challenge','2026-12-13','','Madrid','Madrid','Box Vallekas',40.3925,-3.6589,'med',4800,55,'ID','O',35],
+ ['Chamartín Indoor Hybrid','2026-12-20','','Madrid','Madrid','Pabellón Chamartín',40.4627,-3.6766,'full',8000,85,'IDR','OP',49],
+ ['Toledo Hybrid Imperial','2026-12-19','','Toledo','Toledo','Polideportivo Santa Bárbara',39.8628,-4.0273,'med',4500,50,'ID','O',30],
+ ['Alcobendas Hybrid Race','2027-01-10','','Alcobendas','Madrid','Pabellón Amaya Valdemoro',40.5475,-3.642,'full',8000,80,'IR','O',40],
+ ['Guadalajara Hybrid Cup','2027-01-16','','Guadalajara','Guadalajara','Palacio Multiusos',40.6326,-3.1602,'med',4800,55,'ID','O',32],
+ ['Getafe Strength Run','2027-01-17','','Getafe','Madrid','Box Getafe Norte',40.3057,-3.7329,'str',3000,45,'ID','OP',35],
+ ['Leganés Hybrid Series','2027-01-24','','Leganés','Madrid','Pabellón Europa',40.3272,-3.7635,'med',4200,50,'IDR','O',30],
+ ['Las Rozas Endurance Hybrid','2027-01-31','','Las Rozas','Madrid','Dehesa de Navalcarbón',40.4929,-3.8737,'end',10000,75,'I','OP',38],
+ ['Móstoles Box Games','2027-02-07','','Móstoles','Madrid','Box Móstoles Centro',40.3223,-3.8649,'wod',1600,25,'ID','O',25],
+ ['Segovia Acueducto Race','2027-02-06','','Segovia','Segovia','Pabellón Pedro Delgado',40.9429,-4.1088,'end',8000,70,'ID','O',35],
+ ['Valladolid Hybrid Open','2027-02-13','','Valladolid','Valladolid','Polideportivo Pisuerga',41.6523,-4.7245,'full',8000,85,'ID','OP',45],
+ ['Alcalá Hybrid Classic','2027-02-14','','Alcalá de Henares','Madrid','Ciudad Deportiva del Val',40.4818,-3.3643,'med',4500,50,'ID','O',30],
+ ['Zaragoza Ebro Hybrid','2027-02-20','','Zaragoza','Zaragoza','Pabellón Siglo XXI',41.6488,-0.8891,'full',8000,85,'IDR','OP',45],
+ ['Pozuelo Ergo Battle','2027-02-21','','Pozuelo de Alarcón','Madrid','Box Pozuelo Estación',40.4352,-3.8136,'erg',3000,40,'I','OP',30],
+ ['Torrejón Night Hybrid','2027-02-28','','Torrejón de Ardoz','Madrid','Pabellón Jorge Garbajosa',40.4583,-3.4797,'med',4800,55,'ID','O',32],
+ ['Barcelona Port Hybrid','2027-03-06','','Barcelona','Barcelona','Moll de la Fusta',41.3851,2.1734,'full',8000,85,'IDR','OP',55],
+ ['Tres Cantos Trail Hybrid','2027-03-07','','Tres Cantos','Madrid','Parque Central',40.6007,-3.7084,'end',9000,70,'I','O',30],
+ ['Valencia Turia Race','2027-03-13','','Valencia','Valencia','Jardín del Turia',39.4699,-0.3763,'end',8000,75,'ID','OP',40],
+ ['Fuenlabrada Duo Race','2027-03-14','','Fuenlabrada','Madrid','Pabellón Fernando Martín',40.2842,-3.7942,'med',4200,50,'D','O',60],
+ ['Bilbao Iron Hybrid','2027-03-20','','Bilbao','Bizkaia','Bilbao Arena',43.263,-2.935,'str',4000,55,'ID','OP',42],
+ ['Rivas Hybrid Fest','2027-03-21','','Rivas-Vaciamadrid','Madrid','Polideportivo Cerro del Telégrafo',40.358,-3.5428,'wod',2000,30,'IDR','O',28],
+ ['Sevilla Hybrid Sur','2027-03-27','','Sevilla','Sevilla','Palacio de Deportes San Pablo',37.3891,-5.9845,'full',8000,85,'ID','OP',45],
+ ['Majadahonda Power Race','2027-04-04','','Majadahonda','Madrid','Box Majadahonda',40.473,-3.8723,'str',3200,45,'ID','OP',35],
+ ['Málaga Costa Hybrid','2027-04-10','','Málaga','Málaga','Paseo del Muelle Uno',36.7213,-4.4214,'med',5000,55,'IDR','O',38],
+ ['Murcia Hybrid Games','2027-04-17','','Murcia','Murcia','Palacio de los Deportes',37.9922,-1.1307,'erg',3500,45,'ID','O',30],
+ ['Retiro Urban Hybrid','2027-04-18','','Madrid','Madrid','Parque del Retiro',40.4153,-3.6845,'end',8000,70,'ID','OP',40],
+ ['Alicante Beach Hybrid','2027-04-24','','Alicante','Alicante','Playa del Postiguet',38.3452,-0.481,'wod',2400,35,'ID','O',35],
+ ['Granada Sierra Hybrid','2027-05-08','','Granada','Granada','Palacio de Deportes',37.1773,-3.5986,'end',7000,65,'I','O',32],
+ ['A Coruña Atlántico Race','2027-05-15','','A Coruña','A Coruña','Coliseum',43.3623,-8.4115,'full',8000,85,'ID','OP',42],
+ ['Palma Hybrid Island','2027-05-22','','Palma','Illes Balears','Son Moix',39.5696,2.6502,'str',4500,60,'ID','OP',48],
+ /* reales: series que puntúan en el ranking */
+ ['HYROX Bilbao','2027-02-06','2027-02-07','Barakaldo','Bizkaia','BEC Bilbao Exhibition Centre',43.2884,-2.9893,'full',8000,85,'IDR','OP',null,1,{f:'https://www.bizkaia.eus/es/kirolbidepro/agenda/-/evento-detalle/inscripcion-hyrox-bilbao-2027'},'HYROX Spain'],
+ ['HYROX Madrid','2027-03-17','2027-03-21','Madrid','Madrid','IFEMA Madrid',40.4636,-3.6164,'full',8000,85,'IDR','OP',null,1,{f:'https://www.esmadrid.com/agenda/hyrox-madrid-ifema-madrid',i:'https://hyrox.com/event/hyrox-madrid/'},'HYROX Spain'],
+ ['HYROX Málaga','2027-04-14','2027-04-18','Málaga','Málaga','FYCMA · Palacio de Ferias',36.6939,-4.4617,'full',8000,85,'IDR','OP',null,1,{f:'https://hyrox.com/event/hyrox-malaga/',i:'https://hyrox.com/event/hyrox-malaga/'},'HYROX Spain'],
+ ['DEKA Torremolinos','2027-02-27','2027-02-28','Torremolinos','Málaga','Sede por confirmar',36.6218,-4.4998,'deka',5000,50,'ID','OP',null,1,{f:'https://www.hybridracemap.com/'},'DEKA · Spartan Race España'],
+ ['DEKA Toledo','2027-03-06','2027-03-07','Toledo','Toledo','Sede por confirmar',39.8628,-4.0273,'deka',5000,50,'ID','OP',null,1,{f:'https://www.hybridracemap.com/'},'DEKA · Spartan Race España'],
+ ['DEKA Barcelona Primavera','2027-03-20','','Barcelona','Barcelona','Sede por confirmar',41.3851,2.1734,'deka',5000,50,'ID','OP',50,1,{f:'https://hybridracehub.com/calendario'},'DEKA · Spartan Race España'],
+ ['DEKA Valencia','2027-04-03','','Valencia','Valencia','Sede por confirmar',39.4699,-0.3763,'deka',5000,50,'ID','OP',50,1,{f:'https://hybridracehub.com/calendario'},'DEKA · Spartan Race España']
+];
+const C=RAW.map((r,i)=>{
+  const [n,d,d2,c,pv,sede,lat,lon,tp,m,dur,mods,niv,precio,real,links,org]=r, st=TPL[tp];
+  const w={c:.52*m/8000,a:.20*dur/85}, rest=1-w.c, cnt={F:0,R:0,E:0};st.forEach((s)=>cnt[s[2]]++);
+  w.f=rest*cnt.F/st.length;w.r=rest*cnt.R/st.length;w.e=rest*cnt.E/st.length;
+  return {i,n,d:new Date(d+'T12:00:00'),d2:d2?new Date(d2+'T12:00:00'):null,c,pv,sede,lat,lon,st,m,dur,mods,niv,precio,real:!!real,links:links||{},org:org||ORGS[i]||'Organizador local',w,cnt};
+});
+const KEYS=['c','f','r','e','a'];
+const MEAN={};KEYS.forEach((k)=>{MEAN[k]=C.reduce((s,c)=>s+c.w[k],0)/C.length;});
+const MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+const MODN={I:'Individual',D:'Dobles',R:'Relevos'};
+const modsTxt=(c)=>[...c.mods].map((x)=>MODN[x]).join(', ');
+const fechaLarga=(d)=>d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fechaC=(c)=>c.d2?`${c.d.getDate()}–${c.d2.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})}`:fechaLarga(c.d);
+const HOMES={'Madrid':[40.4168,-3.7038],'Sevilla':[37.3891,-5.9845],'Granada':[37.1773,-3.5986],'Málaga':[36.7213,-4.4214],'Valencia':[39.4699,-0.3763],'Barcelona':[41.3851,2.1734]};
+const kmTo=(c)=>{const H=HOMES[USER.pv]||HOMES.Madrid,R=6371,toR=Math.PI/180,dLa=(c.lat-H[0])*toR,dLo=(c.lon-H[1])*toR,h=Math.sin(dLa/2)**2+Math.cos(H[0]*toR)*Math.cos(c.lat*toR)*Math.sin(dLo/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)));};
+
+/* ---------- estado del atleta ---------- */
+let D=null, ME=-1, USER=null, PROF=null, BEST=null;
+const FORMS={};
+/* perfil de Miriam con sus parciales (metodología del 27-nov) */
+const PARC={
+ 7002:{nivel:.911,nota:{c:.54,f:-.96,r:-.56,e:-.19,a:-.01},src:'Con tus parciales'},
+ 10876:{nivel:.85,nota:{c:-.2,f:.3,r:-.3,e:.2,a:-1.5},src:'Con el formulario · provisional'},
+ 11891:{nivel:.32,nota:{c:-1.08,f:.01,r:1.19,e:-.12,a:-1.72},src:'Con tus parciales'},
+ 5524:{nivel:.52,nota:{c:.69,f:-.71,r:-.63,e:.65,a:-.05},src:'Con tus parciales'},
+ 16418:{nivel:.95,nota:{c:1.53,f:-1.12,r:-.13,e:-.28,a:-.77},src:'Con tus parciales'},
+ 22765:{nivel:.175,nota:{c:.78,f:-.38,r:.05,e:-.44,a:-.21},src:'Con tus parciales'}};
+let AUTOFORM=false;
+function afin(c){
+  if(!PROF)return null;
+  let dl=0;KEYS.forEach((k)=>{dl+=(c.w[k]-MEAN[k])*PROF.nota[k];});
+  const enc=Phi(dl/0.2);const v=Math.round(50+50*(0.5*PROF.nivel+0.5*enc));
+  return {v,t:v>=85?'A':v>=71?'M':'B',dl};
+}
+const AFN={A:'Alta',M:'Media',B:'Baja'};
+const afTag=(a)=>a?`<span class="af ${a.t}">Afinidad ${AFN[a.t].toLowerCase()}</span>`:'';
+
+/* ---------- navegación ---------- */
+const TABS=['competiciones','ranking','anadir','perfil'];
+function go(tab){
+  if(!TABS.includes(tab))tab='competiciones';
+  $$('.view').forEach((v)=>v.classList.toggle('on',v.id==='v-'+tab));
+  $$('nav button').forEach((b)=>{if(b.dataset.go===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
+  if(tab==='ranking'&&D&&ME>=0)recalc();
+}
+document.addEventListener('click',(e)=>{
+  const g=e.target.closest('[data-go]');if(g){$$('.layer.on').forEach((l)=>{if(l.id!=='who')l.classList.remove('on');});go(g.dataset.go);if(g.dataset.sub)setAdd(g.dataset.sub);return;}
+  if(e.target.closest('[data-soon]')){toast(SOON);return;}
+  if(e.target.closest('[data-story]')){$('#story').classList.add('on');return;}
+  if(e.target.closest('[data-form]')){openForm();return;}
+  const cl=e.target.closest('[data-close]');if(cl){$('#'+cl.dataset.close).classList.remove('on');if(cl.dataset.close==='msg'&&AUTOFORM){AUTOFORM=false;openForm();}return;}
+  const cp=e.target.closest('[data-comp]');if(cp){openComp(Number(cp.dataset.comp));}
+});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* ---------- competiciones ---------- */
+const CF={mode:'prov',prov:'',km:25,q:'',rk:false,mes:false,ind:false,dob:false,af:false};
+const provs=[...new Set(C.map((c)=>c.pv))].sort((a,b)=>a.localeCompare(b,'es'));
+$('#c-kms').innerHTML=[10,25,50,100].map((k)=>`<button type="button" data-km="${k}" aria-pressed="${k===25}">${k} km</button>`).join('');
+function compCard(c){
+  const a=afin(c);
+  return `<button type="button" class="comp${c.real?' real':''}" data-comp="${c.i}"><span class="date"><b>${c.d.getDate()}</b><span>${MES[c.d.getMonth()]}</span></span>
+  <span style="flex:1;display:flex;flex-direction:column;gap:5px">${c.real?'<span><span class="rk">★ Puntúa en el ranking</span></span>':''}<span class="cname">${esc(c.n)}</span><span class="meta">${esc(c.c)} · ${kmTo(c)} km · ${modsTxt(c)}</span>
+  <span class="tags">${afTag(a)}<span>${c.precio?'Desde '+c.precio+' €':'Precio por confirmar'}</span><span>${c.m/1000} km de carrera</span></span></span></button>`;
+}
+function drawComps(){
+  const q=norm(CF.q.trim());
+  let L=C.filter((c)=>(c.d2||c.d)>=TODAY);
+  if(CF.mode==='prov'&&CF.prov)L=L.filter((c)=>c.pv===CF.prov);
+  if(CF.mode==='near')L=L.filter((c)=>kmTo(c)<=CF.km);
+  if(q)L=L.filter((c)=>norm(c.n+' '+c.c+' '+c.pv).includes(q));
+  if(CF.rk)L=L.filter((c)=>c.real);
+  if(CF.mes)L=L.filter((c)=>c.d.getMonth()===TODAY.getMonth()&&c.d.getFullYear()===TODAY.getFullYear());
+  if(CF.ind)L=L.filter((c)=>c.mods.includes('I'));
+  if(CF.dob)L=L.filter((c)=>c.mods.includes('D'));
+  L.sort(CF.af&&PROF?(a,b)=>afin(b).v-afin(a).v||a.d-b.d:(a,b)=>a.d-b.d);
+  $('#c-sub').textContent=(CF.mode==='prov'?(CF.prov||'Toda España'):'A menos de '+CF.km+' km')+' · próximas';
+  $('#c-cta').hidden=!!PROF;$('#c-afchip').hidden=!PROF;
+  $('#c-list').innerHTML=L.length?L.map(compCard).join(''):'<p class="small" style="padding:20px 0;text-align:center">No hay competiciones con estos filtros. Prueba a ampliar la distancia o cambiar de provincia.</p>';
+}
+$$('[data-cm]').forEach((b)=>b.addEventListener('click',()=>{CF.mode=b.dataset.cm;$$('[data-cm]').forEach((x)=>x.setAttribute('aria-pressed',x===b));$('#c-provbox').hidden=CF.mode!=='prov';$('#c-kms').hidden=CF.mode!=='near';drawComps();}));
+$('#c-prov').addEventListener('change',(e)=>{CF.prov=e.target.value;drawComps();});
+$('#c-kms').addEventListener('click',(e)=>{const b=e.target.closest('[data-km]');if(!b)return;CF.km=Number(b.dataset.km);$$('#c-kms button').forEach((x)=>x.setAttribute('aria-pressed',x===b));drawComps();});
+$('#c-q').addEventListener('input',(e)=>{CF.q=e.target.value;drawComps();});
+$$('[data-cf]').forEach((b)=>b.addEventListener('click',()=>{const k=b.dataset.cf;CF[k]=!CF[k];b.setAttribute('aria-pressed',CF[k]);drawComps();}));
+const GN={F:'Fuerza',R:'Resistencia muscular',E:'Ergómetro'};
+const GL={c:'carrera',f:'fuerza',r:'resistencia muscular',e:'ergómetros',a:'duración (pesa más tu ritmo al final)'};
+function porque(c,a){
+  const parts=KEYS.map((k)=>({k,v:(c.w[k]-MEAN[k])*PROF.nota[k],dw:c.w[k]-MEAN[k]})).filter((x)=>Math.abs(x.dw)>.015);
+  const pro=parts.filter((x)=>x.v>.004).sort((x,y)=>y.v-x.v).slice(0,2).map((x)=>(x.dw>0?'más ':'menos ')+GL[x.k]);
+  const con=parts.filter((x)=>x.v<-.004).sort((x,y)=>x.v-y.v).slice(0,2).map((x)=>(x.dw>0?'más ':'menos ')+GL[x.k]);
+  let s=`Tu nivel cuenta la mitad${PROF.nivel>=.75?' y es alto':PROF.nivel>=.5?' y es medio':''}. `;
+  if(pro.length)s+=`Frente a la competición media del calendario tiene ${pro.join(' y ')}, y eso te favorece. `;
+  if(con.length)s+=`Te juega en contra que tiene ${con.join(' y ')}. `;
+  if(!pro.length&&!con.length)s+='Su formato es parecido a la media del calendario, así que el estilo apenas cambia el resultado. ';
+  return s;
+}
+let FCAT=0;
+function openComp(i){
+  const c=C[i], f=$('#ficha'), a=afin(c);
+  const P=c.niv.includes('P');
+  const cats=[];for(const m of c.mods){if(m==='R'){cats.push('Relevos (4 personas)');continue;}const b=m==='I'?'Individual':'Dobles';cats.push(b+' Open'+(m==='D'?' (hombres, mujeres y mixto)':' (hombres y mujeres)'));if(P)cats.push(b+(c.real&&c.st===TPL.deka?' Élite':' Pro'));}
+  const catOpts=P?CATN:CATN.slice(0,2);if(FCAT>=catOpts.length)FCAT=0;
+  const L=c.links, link=(u,t,ic)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${ic}${t}</a>`:`<button type="button" class="off" data-nolink>${ic}${t}</button>`;
+  const I1='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+  const I2='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+  const I3='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+  const ex=!c.real;
+  const ig=ex?'https://instagram.com/':L.ig;
+  f.innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Volver" data-close="ficha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>${c.real?'<span class="rk">★ Puntúa en el ranking</span>':''}<button type="button" class="ico" aria-label="Guardar" data-soon><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><p class="eye">${esc(fechaC(c))}</p><h1 style="font-size:34px">${esc(c.n)}</h1><p class="small" style="font-size:14px">${esc(c.sede)} · a ${kmTo(c)} km</p></div>
+  <div class="kv"><div><span class="eye">Precio</span><b>${c.precio?'Desde '+c.precio+' €':'Por confirmar'}</b></div><div><span class="eye">Carrera</span><b>${c.m/1000} km</b></div><div><span class="eye">Afinidad</span><b>${a?`<span class="af ${a.t}">${AFN[a.t]}</span>`:'—'}</b></div></div>
+  ${a?'':`<button type="button" class="cta" data-form><span style="flex:1"><b>¿Encaja contigo?</b><span>Añade tus marcas o cuéntanos qué te gusta y te lo decimos.</span></span></button>`}
+  <div class="info">
+    <div><span>Lugar</span><b style="font-weight:600">${esc(c.c)} (${esc(c.pv)})</b></div>
+    <div><span>Organiza</span><b style="font-weight:600">${esc(c.org)}</b></div>
+    <div><span>Categorías</span><b style="font-weight:600">${esc(cats.join(' · '))}</b></div>
+    <div><span>Formato</span><b style="font-weight:600">${c.m/1000} km de carrera · ${c.st.length} estaciones · ~${c.dur} min</b></div>
+  </div>
+  <section style="display:flex;flex-direction:column;gap:8px"><h2>Recorrido y pesos por categoría</h2>
+    <div class="chips" role="group" aria-label="Categoría">${catOpts.map((n,k)=>`<button type="button" class="chip" data-fcat="${k}" aria-pressed="${k===FCAT}">${n}</button>`).join('')}</div>
+    <div>${c.st.map((s,k)=>`<div class="st"><span class="t" style="width:22px;color:var(--dim);font-weight:700">${String(k+1).padStart(2,'0')}</span><span style="flex:1;font-weight:600">${esc(s[0])}<span class="small" style="display:block">${esc(s[1])}${KG[s[0]]?' · '+KG[s[0]][FCAT]:''}</span></span><em>${GN[s[2]]}</em></div>`).join('')}</div>
+    <p class="small">Pesos orientativos. Confírmalos en la web del organizador.</p></section>
+  <section style="display:flex;flex-direction:column;gap:8px"><h2>Enlaces</h2><div class="links">${link(ex?'#':L.f,'Fuente',I1)}${link(ex?'#':L.i,'Inscripción',I2)}${link(ig,'Instagram',I3)}</div></section>
+  <p class="small">${c.precio?'«Desde» es el precio más bajo publicado. Puede ser el de una categoría infantil o de equipo.':'El organizador aún no ha publicado el precio.'}${c.real?' Fechas tomadas de la web oficial o de calendarios públicos; confírmalas antes de inscribirte.':' Competición de ejemplo.'}</p>`;
+  f.classList.add('on');f.scrollTop=0;
+  $$('[data-fcat]',f).forEach((b)=>b.addEventListener('click',()=>{FCAT=Number(b.dataset.fcat);const y=f.scrollTop;openComp(i);f.scrollTop=y;}));
+  $$('a[href="#"]',f).forEach((x)=>x.addEventListener('click',(e)=>{e.preventDefault();toast('Enlace de ejemplo: esta competición es inventada.');}));
+  $$('[data-nolink]',f).forEach((x)=>x.addEventListener('click',()=>toast('El organizador aún no ha publicado este enlace.')));
+}
+
+/* ---------- formulario de afinidad ---------- */
+const PREF=[['Correr','c'],['Cargar peso','f'],['WOD intenso','r'],['Ergómetros (remo, SkiErg, bici)','e']];
+let FS=null;
+function openForm(){
+  const p=D.P[ME];
+  FS={sexo:p[1],edad:USER.edad,sc:{sled:null,wb:null,bp:null},nv:{sled:false,wb:false,bp:false},dias:'',ord:[0,1,2,3]};
+  drawForm();$('#form').classList.add('on');$('#form').scrollTop=0;
+}
+const mmss=(id,ph)=>`<input class="ctl mm" id="${id}m" inputmode="numeric" placeholder="${ph[0]}" aria-label="minutos"> min <input class="ctl mm" id="${id}s" inputmode="numeric" placeholder="${ph[1]}" aria-label="segundos"> s`;
+function scale(k,t){return `<div class="q"><b>${t}</b><div class="sc${FS.nv[k]?' off':''}" role="group" aria-label="${t}">${[1,2,3,4,5,6,7,8,9,10].map((n)=>`<button type="button" data-sc="${k}" data-v="${n}" aria-pressed="${FS.sc[k]===n}">${n}</button>`).join('')}</div><div class="top" style="min-height:0"><span class="small">1 punto débil · 10 punto fuerte</span><label class="ck"><input type="checkbox" data-nv="${k}" ${FS.nv[k]?'checked':''}>Nunca lo he hecho</label></div></div>`;}
+function drawForm(){
+  const keep={};$$('#form input.ctl').forEach((x)=>{keep[x.id]=x.value;});const kc={};$$('#form input[type=checkbox][id]').forEach((x)=>{kc[x.id]=x.checked;});
+  $('#form').innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Cerrar" data-close="form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="eye">2 minutos</span><span style="width:44px"></span></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><h1>Descubre tu perfil híbrido</h1><p class="small" style="font-size:14px">Con tus respuestas estimamos tu perfil y te decimos qué competiciones te van mejor. Si no sabes algo, marca «No lo sé».</p>${ST&&ST.ms.length&&ST.ms.every((m)=>m[4]!=='I')?'<p class="card" style="margin:4px 0 0;font-size:13px;color:var(--soft)">Tus marcas son en dobles: cuentan para el ranking, pero no sabemos qué hizo cada uno, así que no sirven para tu perfil. Con estas preguntas lo calculamos.</p>':''}</div>
+  <form id="f-f" novalidate>
+  <div class="q"><b>1. Sexo</b><div class="seg"><button type="button" data-fx="sexo" data-v="M" aria-pressed="${FS.sexo==='M'}">Hombre</button><button type="button" data-fx="sexo" data-v="F" aria-pressed="${FS.sexo==='F'}">Mujer</button></div></div>
+  <div class="q"><b>2. Edad</b><div class="row2"><input class="ctl mm" id="f-edad" inputmode="numeric" value="${FS.edad||''}" aria-label="Edad"> años</div></div>
+  <div class="q"><b>3. Tu mejor 5 km en los últimos 12 meses</b><div class="row2">${mmss('f-5k',['20','00'])}</div><label class="ck"><input type="checkbox" id="f-5kx">No lo sé</label></div>
+  <div class="q"><b>4. ¿Y tu mejor 10 km o media maratón?</b><div class="row2"><span class="small" style="width:100%">10 km</span>${mmss('f-10k',['45','00'])}</div><div class="row2"><span class="small" style="width:100%">Media maratón</span><input class="ctl mm" id="f-hmh" inputmode="numeric" placeholder="1" aria-label="horas"> h <input class="ctl mm" id="f-hmm" inputmode="numeric" placeholder="40" aria-label="minutos"> min</div><label class="ck"><input type="checkbox" id="f-10kx">No he hecho ninguna / No lo sé</label></div>
+  <div class="q"><b>5. ¿Cuánto tardas en 1.000 m de remo o SkiErg?</b><div class="row2">${mmss('f-er',['3','50'])}</div><label class="ck"><input type="checkbox" id="f-erx">No lo sé</label></div>
+  <p class="small" style="padding-top:12px">En las preguntas 6 a 8, puntúa comparado con el resto de tu forma física.</p>
+  ${scale('sled','6. ¿Qué tal se te dan los sled (empujar y arrastrar trineo)?')}
+  ${scale('wb','7. ¿Qué tal se te dan los wall balls?')}
+  ${scale('bp','8. ¿Qué tal se te dan los burpees?')}
+  <div class="q"><b>9. ¿Cuántos días a la semana entrenas?</b><div class="seg">${['1–2','3–4','5–6','7'].map((d)=>`<button type="button" data-fx="dias" data-v="${d}" aria-pressed="${FS.dias===d}">${d}</button>`).join('')}</div></div>
+  <div class="q"><b>10. Ordena de lo que más disfrutas a lo que menos</b><div class="ord">${FS.ord.map((k,j)=>`<div><b>${j+1}</b><span>${PREF[k][0]}</span><button type="button" data-up="${j}" aria-label="Subir" ${j===0?'disabled':''}>↑</button><button type="button" data-dn="${j}" aria-label="Bajar" ${j===3?'disabled':''}>↓</button></div>`).join('')}</div></div>
+  <p class="err" id="f-err" hidden></p>
+  <div style="padding-top:16px;display:flex;flex-direction:column;gap:10px"><button type="submit" class="btn">Ver mi perfil</button><p class="small" style="text-align:center">Tu perfil será provisional: en cuanto añadas un resultado con parciales, lo sustituimos por tus datos reales.</p></div>
+  </form>`;
+  for(const id in keep){const x=$('#'+id);if(x)x.value=keep[id];}for(const id in kc){const x=$('#'+id);if(x)x.checked=kc[id];}
+  const F=$('#form');
+  $$('[data-fx]',F).forEach((b)=>b.addEventListener('click',()=>{FS[b.dataset.fx]=b.dataset.v;drawForm();}));
+  $$('[data-sc]',F).forEach((b)=>b.addEventListener('click',()=>{FS.sc[b.dataset.sc]=Number(b.dataset.v);$$(`[data-sc="${b.dataset.sc}"]`,F).forEach((x)=>x.setAttribute('aria-pressed',x===b));}));
+  $$('[data-nv]',F).forEach((b)=>b.addEventListener('change',()=>{FS.nv[b.dataset.nv]=b.checked;b.closest('.q').querySelector('.sc').classList.toggle('off',b.checked);}));
+  $$('[data-up],[data-dn]',F).forEach((b)=>b.addEventListener('click',()=>{const j=Number(b.dataset.up??b.dataset.dn),k=b.dataset.up!=null?j-1:j+1;[FS.ord[j],FS.ord[k]]=[FS.ord[k],FS.ord[j]];const y=F.scrollTop;drawForm();F.scrollTop=y;}));
+  $('#f-f').addEventListener('submit',(e)=>{e.preventDefault();calcForm();});
+}
+const num=(id)=>{const v=$('#'+id).value.trim();return v===''?null:Number(v.replace(',','.'));};
+const tIn=(id)=>{const m=num(id+'m'),s=num(id+'s');if(m==null&&s==null)return null;return (m||0)*60+(s||0);};
+/* percentiles provisionales: log-normal sobre atletas HYROX, calibrada con el ejemplo del documento (pendiente de las distribuciones reales) */
+const DIST={run:{M:[320,.20],F:[355,.20]},erg:{M:[297,.095],F:[337,.095]}};
+const pct=(kind,sexo,t)=>{const [med,s]=DIST[kind][sexo];return Phi(Math.log(med/t)/s);};
+function calcForm(){
+  const err=(m)=>{const e=$('#f-err');e.textContent=m;e.hidden=false;e.scrollIntoView({block:'center'});};
+  const sx=FS.sexo||'M';
+  const t5=$('#f-5kx').checked?null:tIn('f-5k');
+  const t10=$('#f-10kx').checked?null:tIn('f-10k');
+  const hh=num('f-hmh'),hm=num('f-hmm'),thm=$('#f-10kx').checked||(hh==null&&hm==null)?null:(hh||0)*3600+(hm||0)*60;
+  const ter=$('#f-erx').checked?null:tIn('f-er');
+  if(t5!=null&&(t5<720||t5>3600))return err('Revisa el 5 km: debe estar entre 12 y 60 minutos.');
+  if(ter!=null&&(ter<150||ter>600))return err('Revisa el tiempo de 1.000 m: debe estar entre 2:30 y 10:00.');
+  if(t5==null&&ter==null&&!FS.dias)return err('Sin 5 km ni remo, dinos al menos cuántos días entrenas (pregunta 9).');
+  const pc=t5!=null?pct('run',sx,(t5/5)*1.10):null, pe=ter!=null?pct('erg',sx,ter*1.15):null;
+  const nivel=pc!=null&&pe!=null?.6*pc+.4*pe:pc!=null?pc:pe!=null?pe:{'1–2':.30,'3–4':.50,'5–6':.65,'7':.75}[FS.dias];
+  const sv=(k)=>FS.nv[k]?null:FS.sc[k];
+  const pf=sv('sled')!=null?sv('sled')/10:null;
+  const wb=sv('wb'),bp=sv('bp');const pr=wb!=null&&bp!=null?(wb+bp)/20:wb!=null?wb/10:bp!=null?bp/10:null;
+  const P={c:pc,f:pf,r:pr,e:pe};const kn=Object.values(P).filter((v)=>v!=null);const mean=kn.length?kn.reduce((s,v)=>s+v,0)/kn.length:0;
+  const nota={};['c','f','r','e'].forEach((k)=>{nota[k]=P[k]==null?0:(P[k]-mean)/.25;});
+  let ag=0;if(t5!=null&&(t10!=null||thm!=null)){const real=t10!=null?t10:thm,pred=t10!=null?t5*2.085:t5*4.60;ag=Math.max(-1.5,Math.min(1.5,-(real/pred-1)/.05));}
+  nota.a=ag;
+  [.3,.1,-.1,-.3].forEach((b,j)=>{nota[PREF[FS.ord[j]][1]]+=b;});
+  KEYS.forEach((k)=>{nota[k]=Math.round(nota[k]*100)/100;});
+  FORMS[ME]={nivel,nota,src:'Con el formulario · provisional'};PROF=FORMS[ME];
+  const F=$('#form');
+  const top=[...C].filter((c)=>(c.d2||c.d)>=TODAY).sort((a,b)=>afin(b).v-afin(a).v).slice(0,3);
+  F.innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Cerrar" data-close="form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="eye">Tu perfil</span><span style="width:44px"></span></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><span class="lab">Perfil provisional</span><h1>${nivel>=.75?'Nivel alto':nivel>=.5?'Nivel medio':'Nivel en construcción'}</h1><p class="small" style="font-size:14px">Estimado con tus respuestas. Cuando añadas un resultado con parciales lo cambiaremos por tus datos reales.</p></div>
+  <div style="display:flex;flex-direction:column;gap:10px">${bars(PROF)}</div>
+  <section style="display:flex;flex-direction:column;gap:8px"><h2>Las que más te van</h2>${top.map(compCard).join('')}</section>
+  <button type="button" class="btn" id="f-done">Ver todas las competiciones</button>`;
+  F.scrollTop=0;
+  $('#f-done').addEventListener('click',()=>{F.classList.remove('on');$('#ficha').classList.remove('on');go('competiciones');});
+  refreshAll();
+}
+function bars(pf){
+  const NB=[['Carrera','c'],['Fuerza','f'],['Resistencia muscular','r'],['Ergómetros','e'],['Ritmo al final','a']];
+  return NB.map(([n,k])=>{const v=pf.nota[k],w=Math.min(50,Math.abs(v)*35);const lab=v>.3?'Punto fuerte':v<-.3?'A mejorar':'En tu nivel';
+    return `<div class="bar"><span style="font-weight:600">${n}</span><span class="track"><i style="${v>=0?`left:50%;width:${w}%;background:var(--ac)`:`right:50%;width:${w}%;background:#B3B7BF`}"></i></span><span class="small" style="text-align:right">${lab}</span></div>`;}).join('');
+}
+
+/* ---------- añadir resultado (calcula puntos y puesto, sin guardar) ---------- */
+function setAdd(k){$$('[data-as]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.as===k));$('#a-res').style.display=k==='res'?'flex':'none';$('#a-comp-box').style.display=k==='comp'?'flex':'none';}
+$$('[data-as]').forEach((b)=>b.addEventListener('click',()=>setAdd(b.dataset.as)));
+let EVPR=null;
+function fillEv(){
+  const pr=Number($('#a-pr').value);
+  const evs=[...new Set(Object.keys(D.T).map((k)=>Number(k.split('|')[0])))].filter((e)=>EVPR[e]===pr).sort((a,b)=>D.EV[a].localeCompare(D.EV[b],'es'));
+  $('#a-ev').innerHTML=evs.map((e)=>`<option value="${e}">${esc(D.EV[e])}</option>`).join('');fillCat();
+}
+function fillCat(){
+  const ev=$('#a-ev').value;const cats=Object.keys(D.T).filter((k)=>k.split('|')[0]===ev).map((k)=>Number(k.split('|')[1])).sort((a,b)=>D.CAT[a].localeCompare(D.CAT[b],'es'));
+  $('#a-cat').innerHTML=cats.map((c)=>`<option value="${c}">${esc(D.CAT[c])}</option>`).join('');$('#a-out').hidden=true;
+}
+$('#a-pr').addEventListener('change',fillEv);$('#a-ev').addEventListener('change',fillCat);$('#a-cat').addEventListener('change',()=>{$('#a-out').hidden=true;});
+$('#a-ocr').addEventListener('click',()=>{
+  const m=D.M.filter((x)=>x[0]===ME).sort((a,b)=>b[8]-a[8])[0];
+  if(m){$('#a-pr').value=m[1];fillEv();$('#a-ev').value=m[2];fillCat();$('#a-cat').value=m[3];const t=Math.round(m[7]*.98);$('#a-time').value=hms(t);$('#a-run').value=mss(Math.round(t*.49));$('#a-st').value=mss(Math.round(t*.44));}
+  toast('Captura leída (simulado). Revisa los datos antes de seguir.');
+});
+const ptsOf=(ev,cat,x)=>{const k=D.T[ev+'|'+cat];if(!k)return null;const y=k[0]+k[1]*x;return Math.max(100,Math.round(y>0?y**1.8:0));};
+$('#a-res').addEventListener('submit',(e)=>{
+  e.preventDefault();const er=$('#a-err');er.hidden=true;$('#a-out').hidden=true;
+  const fail=(m)=>{er.textContent=m;er.hidden=false;};
+  const t=parseT($('#a-time').value),r=parseT($('#a-run').value),s=parseT($('#a-st').value);
+  if(!t)return fail('Escribe el tiempo final, por ejemplo 1:15:50.');
+  if(!r||!s)return fail('Faltan los parciales: carrera total y estaciones total son obligatorios.');
+  if(r+s>t)return fail('Carrera más estaciones no puede superar el tiempo final.');
+  const ev=Number($('#a-ev').value),cat=Number($('#a-cat').value),pts=ptsOf(ev,cat,t);
+  if(pts==null)return fail('No tenemos tabla de puntos para esta categoría.');
+  const old=BEST.get(ME)||0, nb=Math.max(old,pts);
+  const rank=(v)=>1+[...BEST.entries()].filter(([i,b])=>i!==ME&&b>v).length;
+  const p0=old?rank(old):null,p1=rank(nb);
+  const better=pts>old;
+  $('#a-out').innerHTML=`<p class="eye">${esc(D.EV[ev])} · ${esc(D.CAT[cat])}</p>
+  <div class="top" style="align-items:flex-end;min-height:0"><div><span class="n">${nf.format(pts)}</span> <span class="small">puntos</span></div><div style="text-align:right"><p class="eye">Puesto en España</p><b class="t" style="font-size:28px">#${nf.format(p1)}</b></div></div>
+  <p style="margin:0;font-size:14px;color:var(--soft)">${better?(p0?`Es tu mejor marca: <b class="ac">subirías ${nf.format(p0-p1)} puestos</b> (ahora estás el #${nf.format(p0)}).`:'Sería tu primera marca en el ranking.'):`Tu mejor marca sigue siendo de ${nf.format(old)} puntos, así que tu puesto no cambia. Sí sirve para afinar tu perfil.`}</p>
+  <button type="button" class="btn" data-soon>Guardar resultado</button><p class="v2">Guardar llegará con el registro. Ahora solo calculamos.</p>`;
+  $('#a-out').hidden=false;$('#a-out').scrollIntoView({block:'center',behavior:'smooth'});
+});
+$('#a-rev').addEventListener('submit',(e)=>{e.preventDefault();toast(SOON);});
+const SAMPLE=['Alcobendas Hybrid Race','Sáb 13 feb 2027 · 9:00','Pabellón Amaya Valdemoro, Alcobendas','Individual, Relevos','40 €',''];
+document.addEventListener('click',(e)=>{
+  const w=e.target.closest('[data-way]');if(!w)return;
+  const way=w.dataset.way, fill=way!=='mano';
+  ['r1','r2','r3','r4','r5','r6'].forEach((id,k)=>{$('#'+id).value=fill?SAMPLE[k]:'';});
+  if(way==='link')$('#r6').value=$('#a-url').value||'https://ejemplo.es/alcobendas-hybrid-race';
+  $('#a-poster').style.display=way==='foto'?'flex':'none';
+  $('#a-src').textContent=way==='foto'?'Leído del cartel (ejemplo)':way==='link'?'Leído del enlace (ejemplo)':'Añadir a mano';
+  $('#a-pick').style.display='none';$('#a-rev').style.display='flex';
+});
+$('#a-back').addEventListener('click',()=>{$('#a-rev').style.display='none';$('#a-pick').style.display='flex';});
+
+/* ---------- ranking ---------- */
+const RF={tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''};
+const pag={n:0}, open={id:null};let ROWS=[];
+const isReg=(s)=>s&&s[0]!=='~';
+const pname=(s)=>isReg(s)?s:s.slice(1);
+const iniTxt=(s)=>pname(s).split('').join('. ')+'.';
+function pass(pr,niv,mod){
+  if(RF.pr!==''&&pr!==Number(RF.pr))return false;
+  if(RF.niv&&niv!==RF.niv)return false;
+  if(mod!==null&&RF.mod&&(RF.mod==='DX'?mod==='I':mod!==RF.mod))return false;
+  return true;
+}
+function build(){
+  const groups=new Map();
+  if(RF.tipo==='ind'){
+    const pv=RF.pv===''?-2:Number(RF.pv), ag=RF.ag===''?-2:Number(RF.ag);
+    for(const m of D.M){
+      const p=D.P[m[0]];
+      if(RF.sexo&&p[1]!==RF.sexo)continue;
+      if(pv>-2&&D.PV[m[0]]!==pv)continue;
+      if(ag>-2&&D.PA[m[0]]!==ag)continue;
+      if(!pass(m[1],m[5],m[4]))continue;
+      let g=groups.get(m[0]);if(!g){g=[];groups.set(m[0],g);}g.push(m);
+    }
+  }else{
+    for(const x of D.X){
+      if(!pass(x[3],x[6],null))continue;
+      let g=groups.get(x[0]);if(!g){g=[];groups.set(x[0],g);}g.push(x);
+    }
+  }
+  const rows=[];
+  for(const [id,ms] of groups){ms.sort((a,b)=>b[8]-a[8]);rows.push({id,v:ms[0][8],ms,top:[ms[0]],d:RF.tipo==='ind'&&ms[0][4]!=='I'});}
+  rows.sort((a,b)=>b.v-a.v);
+  let pos=0;rows.forEach((r,i)=>{if(i===0||r.v!==rows[i-1].v)pos=i+1;r.pos=pos;r.txt=nf.format(r.v);});
+  return rows;
+}
+const regRow=(r)=>RF.tipo==='ind'?D.P[r.id][2]===1:(isReg(r.ms[0][1])&&isReg(r.ms[0][2]));
+const isMe=(r)=>RF.tipo==='ind'?r.id===ME:(r.ms[0][1]===D.P[ME][0]||r.ms[0][2]===D.P[ME][0]);
+function markTxt(m){return RF.tipo==='ind'?[D.CAT[m[3]],D.EV[m[2]],hms(m[7])].concat(m[6]?['con '+(isReg(m[6])?m[6]:iniTxt(m[6]))]:[]).join(' · '):[D.CAT[m[5]],D.EV[m[4]],hms(m[7])].join(' · ');}
+const LK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function rowHTML(r){
+  const me=isMe(r), reg=me||regRow(r), top=r.pos<=3?' top3':'';
+  const D_=r.d?'<span class="D" title="Dobles" aria-label="Dobles">D</span>':'';
+  let av,nm;
+  if(RF.tipo==='ind'){
+    const p=D.P[r.id];
+    av=reg?`<span class="av">${esc(ini(p[0]))}</span>`:`<span class="av lock" aria-hidden="true">${LK}</span>`;
+    nm=reg?`<span>${esc(p[0])}</span>${D_}${me?'<span class="ac" style="font-size:11px;letter-spacing:.1em">TÚ</span>':''}`:`<span class="fog" aria-label="Sin registrar">${esc(p[0].split('').join('. '))}.</span>${D_}`;
+  }else{
+    const x=r.ms[0], a=x[1], b=x[2];
+    const one=(s)=>isReg(s)?`<span class="av">${esc(ini(s))}</span>`:`<span class="av lock">${LK}</span>`;
+    av=`<span class="av2">${one(a)}${one(b)}</span>`;
+    const nmP=(s)=>isReg(s)?`<span>${esc(s)}</span>`:`<span class="fog">${esc(pname(s).split('').join('. '))}.</span>`;
+    nm=`${nmP(a)}<span style="color:var(--dim);font-weight:500">&amp;</span>${nmP(b)}${me?'<span class="ac" style="font-size:11px;letter-spacing:.1em">TÚ</span>':''}`;
+  }
+  const sub=reg?esc(markTxt(r.top[0])):'Sin registrar';
+  const ptsH=reg?`<span class="pts">${r.txt}</span>`:`<span class="pts fog">${r.txt}</span>`;
+  const li=`<li class="row${top}${me?' me':''}${reg?' btnrow':''}" ${reg?`tabindex="0" role="button" aria-expanded="${open.id===r.id}" data-row="${r.id}"`:''}><span class="pos">${pad(r.pos)}</span>${av}<span class="who"><span class="nm">${nm}</span><span class="sub">${sub}</span></span>${ptsH}</li>`;
+  if(!(reg&&open.id===r.id))return li;
+  const lst=r.ms.map((m)=>`<div><span>${esc(markTxt(m))}</span><b>${nf.format(m[8])}</b></div>`).join('');
+  return li+`<li class="det"><div><span>${r.ms.length===1?'1 marca':r.ms.length+' marcas'}</span></div>${lst}</li>`;
+}
+function draw(){
+  const q=norm(RF.q.trim());
+  const view=q?ROWS.filter((r)=>{if(!(isMe(r)||regRow(r)))return false;const n=RF.tipo==='ind'?D.P[r.id][0]:r.ms[0][1]+' '+r.ms[0][2];return norm(n).includes(q);}):ROWS;
+  const pages=Math.max(1,Math.ceil(view.length/50));pag.n=Math.max(0,Math.min(pag.n,pages-1));
+  const s=pag.n*50;
+  $('#r-list').innerHTML=view.slice(s,s+50).map(rowHTML).join('');
+  $('#r-pag').textContent=view.length?`${nf.format(s+1)}–${nf.format(Math.min(view.length,s+50))} de ${nf.format(view.length)}`:'—';
+  $$('[data-pg]').forEach((b)=>{b.disabled=b.dataset.pg==='-1'?pag.n<=0:pag.n>=pages-1;});
+  $('#r-msg').textContent=view.length?'':(q?'Solo se puede buscar a atletas registrados. Nadie con ese nombre cumple estos filtros.':'Nadie cumple estos filtros.');
+}
+function hero(){
+  const i=ROWS.findIndex(isMe), h=$('#r-hero');
+  const lab=RF.tipo==='ind'?'Tu posición':'Tu pareja mixta';
+  if(i<0){
+    const why=RF.tipo==='par'?'No tienes marcas en dobles mixto.':'Tu marca no cumple estos filtros.';
+    h.innerHTML=`<div class="hero-top"><div><p class="eye">${lab}</p><p class="big">—</p></div><div class="side"><span>de ${nf.format(ROWS.length)} ${RF.tipo==='ind'?'atletas':'parejas'}</span></div></div><div class="hero-bot"><span>${why}</span></div>`;return;
+  }
+  const r=ROWS[i], ahead=ROWS.slice(0,i).filter((x)=>!regRow(x)).length;
+  h.innerHTML=`<div class="hero-top"><div><p class="eye">${lab}</p><p class="big">#${nf.format(r.pos)}</p></div><div class="side"><span>de ${nf.format(ROWS.length)} ${RF.tipo==='ind'?'atletas':'parejas'}</span>${ahead?`<span><strong>${nf.format(ahead)}</strong> por delante sin registrar</span>`:''}</div></div>
+  <div class="hero-bot"><span><strong>${r.txt}</strong> pts · ${esc(D.EV[r.top[0][RF.tipo==='ind'?2:4]].replace(/ \(temp.*\)/,''))}</span><button type="button" class="chip" id="r-me" style="background:var(--ac);border-color:var(--ac);color:var(--bg)">Ver mi puesto</button></div>`;
+  $('#r-me').addEventListener('click',()=>{pag.n=Math.floor(i/50);RF.q='';$('#r-q').value='';draw();setTimeout(()=>{const el=$('.row.me');if(el)el.scrollIntoView({block:'center',behavior:'smooth'});},30);});
+}
+function recalc(){
+  ROWS=build();hero();draw();
+  const n=[RF.q,RF.pr,RF.niv,RF.mod,RF.pv,RF.ag].filter((x)=>x!=='').length;$('#r-nf').textContent=n?n+' activo'+(n>1?'s':''):'';
+  const ind=RF.tipo==='ind';
+  $('#r-sexo').style.display=ind?'':'none';['#r-modbox','#r-pvbox','#r-agbox'].forEach((s)=>{$(s).style.display=ind?'':'none';});
+  $('#r-pvnote').hidden=!(ind&&(RF.pv!==''||RF.ag!==''));
+  $('#r-eye').textContent=ind&&RF.pv!==''?'Ranking · '+D.PROV[Number(RF.pv)]:'Ranking nacional · España';
+}
+const setR=(o)=>{Object.assign(RF,o);pag.n=0;open.id=null;recalc();};
+$$('[data-rt]').forEach((b)=>b.addEventListener('click',()=>{$$('[data-rt]').forEach((x)=>x.setAttribute('aria-pressed',x===b));setR({tipo:b.dataset.rt});}));
+$$('[data-rs]').forEach((b)=>b.addEventListener('click',()=>{$$('[data-rs]').forEach((x)=>x.setAttribute('aria-pressed',x===b));setR({sexo:b.dataset.rs});}));
+let qt=null;$('#r-q').addEventListener('input',(e)=>{clearTimeout(qt);qt=setTimeout(()=>{RF.q=e.target.value;pag.n=0;draw();},200);});
+['pr','niv','mod','pv','ag'].forEach((k)=>$('#r-'+k).addEventListener('change',(e)=>setR({[k]:e.target.value})));
+$('#r-reset').addEventListener('click',()=>{['q','pr','niv','mod','pv','ag'].forEach((k)=>{$('#r-'+k).value='';});setR({q:'',pr:'',niv:'',mod:'',pv:'',ag:''});});
+$$('[data-pg]').forEach((b)=>b.addEventListener('click',()=>{pag.n+=Number(b.dataset.pg);draw();$('#r-list').scrollIntoView({block:'start'});}));
+const toggleRow=(t)=>{const r=t.closest('[data-row]');if(!r)return;const id=Number(r.dataset.row);open.id=open.id===id?null:id;draw();};
+$('#r-list').addEventListener('click',(e)=>toggleRow(e.target));
+$('#r-list').addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleRow(e.target);}});
+
+/* ---------- perfil ---------- */
+let ST=null;
+function stats(){
+  const mine=BEST.get(ME), all=[...BEST.entries()];
+  const sx=D.P[ME][1], pv=D.PV[ME];
+  const pos=1+all.filter(([,v])=>v>mine).length;
+  const posS=1+all.filter(([i,v])=>D.P[i][1]===sx&&v>mine).length, nS=all.filter(([i])=>D.P[i][1]===sx).length;
+  const posP=1+all.filter(([i,v])=>D.PV[i]===pv&&v>mine).length, nP=all.filter(([i])=>D.PV[i]===pv).length;
+  const pc=Math.floor(100*all.filter(([,v])=>v<mine).length/all.length);
+  const sorted=all.map(([,v])=>v).sort((a,b)=>b-a);
+  /* puestos subidos con la última marca: puesto con la marca anterior vs. actual */
+  const ms=D.M.filter((m)=>m[0]===ME).sort((a,b)=>b[8]-a[8]);
+  let up=0;if(ms.length>1){const prev=ms[1][8];up=all.filter(([i,v])=>i!==ME&&v>prev&&v<=mine).length;}
+  return {mine,pos,posS,nS,posP,nP,pc,sorted,ms,up,sx,n:all.length};
+}
+function perfil(){
+  const p=D.P[ME], s=ST, b=s.ms[0];
+  $('#p-av').textContent=ini(p[0]);$('#p-name').textContent=p[0];
+  $('#p-cat').textContent=`${D.CAT[b[3]]} · ${D.PROV[D.PV[ME]]} · ${D.AG[D.PA[ME]]} años`;
+  $('#p-stats').innerHTML=`<div><b>${nf.format(s.mine)}</b><span>Puntos</span></div><div><b>#${nf.format(s.pos)}</b><span>España</span></div><div><b class="ac">#${nf.format(s.posP)}</b><span>${esc(D.PROV[D.PV[ME]])}</span></div><div><b>#${nf.format(s.posS)}</b><span>${s.sx==='F'?'Mujeres':'Hombres'}</span></div>`;
+  $('#p-marks').innerHTML=s.ms.map((m,k)=>`<div class="mk"><span style="flex:1"><span style="display:flex;align-items:center;gap:6px;font-weight:600;flex-wrap:wrap">${esc(D.EV[m[2]].replace(/ \(temp.*\)/,''))}${m[4]!=='I'?'<span class="D">D</span>':''}${k===0?'<span style="padding:2px 8px;border-radius:999px;background:var(--ac);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:.06em">EN EL RANKING</span>':''}</span><span class="sub">${esc(D.CAT[m[3]])} · ${hms(m[7])}${m[6]?' · con '+esc(isReg(m[6])?m[6]:iniTxt(m[6])):''}</span></span><span class="t" style="font-weight:800;font-size:16px">${m[8]}</span></div>`).join('');
+  if(PROF){
+    $('#p-src').textContent=PROF.src;$('#p-bars').innerHTML=bars(PROF);
+    $('#p-bestbox').hidden=false;$('#p-best').innerHTML=[...C].filter((c)=>(c.d2||c.d)>=TODAY).sort((a,b)=>afin(b).v-afin(a).v).slice(0,3).map(compCard).join('');
+  }else{
+    $('#p-src').textContent='';$('#p-bestbox').hidden=true;
+    $('#p-bars').innerHTML=`<button type="button" class="cta" data-form><span style="flex:1"><b>Aún no tenemos tu perfil</b><span>Tus marcas no traen parciales. Añade un resultado con parciales o responde 10 preguntas y te diremos qué competiciones te van mejor.</span></span></button>`;
+  }
+  $('#s-pos').textContent='#'+nf.format(s.pos);$('#s-name').textContent=p[0];
+  $('#s-line').innerHTML=`<b class="t" style="font-size:14px">${nf.format(s.mine)}</b> <span style="color:var(--muted)">pts</span> · <span class="ac">Top ${Math.max(1,100-s.pc)} %</span>`;
+  $('#s-up').textContent=s.up>0?`↑ ${nf.format(s.up)} puestos con su última marca`:'';
+}
+
+/* ---------- mensaje del día ---------- */
+function mensaje(){
+  const s=ST, p=D.P[ME], first=p[0].split(' ')[0];
+  const best=s.ms[0];
+  const pool=[
+    {lab:'Ranking nacional',num:s.pc+' %',say:`Tienes más puntos que el ${s.pc} % de los atletas del ranking.`,sub:`Con tu marca de ${D.EV[best[2]].replace(/ \(temp.*\)/,'')}: ${hms(best[7])}.`},
+    {lab:'Ranking · '+(s.sx==='F'?'Mujeres':'Hombres'),num:'Nº '+nf.format(s.posS),say:`¡Enhorabuena, ${first}! Eres ${s.sx==='F'?'la':'el'} nº ${nf.format(s.posS)} de ${s.sx==='F'?'las mujeres':'los hombres'} del ranking.`,sub:`Entre ${nf.format(s.nS)} atletas.`},
+    {lab:'Ranking · '+D.PROV[D.PV[ME]],num:'Nº '+nf.format(s.posP),say:`Eres ${s.sx==='F'?'la':'el'} nº ${nf.format(s.posP)} de ${D.PROV[D.PV[ME]]} entre los atletas registrados.`,sub:`${nf.format(s.nP)} atletas de tu provincia en Sledox.`}
+  ];
+  if(s.ms.length>1)pool.push({lab:'Constancia',num:String(s.ms.length),say:`Ya llevas ${s.ms.length} competiciones en el ranking${s.ms.some((m)=>m[4]!=='I')?', alguna en dobles':''}.`,sub:s.ms.map((m)=>D.EV[m[2]].replace(/ \(temp.*\)/,'')).join(' · ')});
+  if(PROF){const rec=[...C].filter((c)=>(c.d2||c.d)>=TODAY&&(c.d-TODAY)/864e5<75).sort((a,b)=>afin(b).v-afin(a).v)[0];if(rec)pool.push({lab:'Hecha para ti',num:AFN[afin(rec).t],say:`${rec.n} encaja muy bien con tu perfil.`,sub:`${fechaC(rec)} · ${rec.c} · a ${kmTo(rec)} km.`,rec:rec.i});}
+  const m=pool[Math.floor(Math.random()*pool.length)];
+  $('#msg').innerHTML=`<div class="top"><p class="logo" style="font-size:15px">SLEDO<b>X</b></p><span class="eye">Hoy</span></div>
+  <div style="display:flex;flex-direction:column;gap:18px"><span class="lab">${esc(m.lab)}</span><p class="num">${esc(m.num)}</p><p class="say">${esc(m.say)}</p><p class="small" style="font-size:14px">${esc(m.sub)}</p></div>
+  <div style="display:flex;flex-direction:column;gap:10px"><p class="small" style="text-align:center">Este mensaje es solo de hoy</p>
+  ${m.rec!=null?`<button type="button" class="btn" id="m-a">Ver competición</button>`:`<button type="button" class="btn" data-story id="m-a">Compartir</button>`}
+  <button type="button" class="btn ghost" data-close="msg">Continuar</button></div>`;
+  if(m.rec!=null)$('#m-a').addEventListener('click',()=>{$('#msg').classList.remove('on');openComp(m.rec);});
+  else $('#m-a').addEventListener('click',()=>$('#msg').classList.remove('on'));
+  $('#msg').classList.add('on');
+  /* banner: distancia al siguiente corte */
+  const target=Math.floor((s.pos-1)/500)*500||Math.floor((s.pos-1)/100)*100;
+  if(target>0){const need=s.sorted[target-1]-s.mine+1;$('#banner-t').innerHTML=`<b>Tienes ${nf.format(s.mine)} puntos.</b> <span style="color:var(--muted)">Estás a ${nf.format(need)} del top ${nf.format(target)} de España.</span>`;$('#banner').hidden=false;}else $('#banner').hidden=true;
+}
+
+function refreshAll(){drawComps();perfil();if($('#v-ranking').classList.contains('on'))recalc();}
+
+/* ---------- entrar como un atleta ---------- */
+function enter(id){
+  ME=id;USER=(()=>{const u=D.U.find((x)=>x[0]===id);return {id,name:u[1],pv:u[2],ag:u[3],edad:u[4]};})();
+  PROF=FORMS[id]||PARC[id]||null;
+  ST=stats();
+  $('#hola').textContent='Hola, '+D.P[id][0].split(' ')[0];
+  CF.prov='';$('#c-prov').value='';
+  Object.assign(RF,{tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''});pag.n=0;open.id=null;
+  $$('[data-rt]').forEach((x)=>x.setAttribute('aria-pressed',x.dataset.rt==='ind'));$$('[data-rs]').forEach((x)=>x.setAttribute('aria-pressed',x.dataset.rs===''));
+  ['q','pr','niv','mod','pv','ag'].forEach((k)=>{$('#r-'+k).value='';});
+  $$('.layer').forEach((l)=>l.classList.remove('on'));$$('.view').forEach((v)=>{v.scrollTop=0;});$('#a-out').hidden=true;$('#a-err').hidden=true;
+  go('competiciones');refreshAll();recalc();mensaje();
+}
+$('#p-switch').addEventListener('click',()=>{$('#who').classList.add('on');});
+
+/* ---------- carga de datos ---------- */
+async function load(){
+  try{
+    const res=await fetch('data.json');
+    const total=Number(res.headers.get('Content-Length'))||0, rd=res.body.getReader(), parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#who-list').innerHTML=`<p class="small">Cargando atletas… ${(got/1048576).toFixed(1)} MB${total?' de '+(total/1048576).toFixed(1):''}</p>`;}
+    const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length;}
+    D=JSON.parse(new TextDecoder().decode(buf));
+  }catch(e){$('#who-list').innerHTML='<p class="small">No se han podido cargar los datos. Recarga la página.</p>';return;}
+  start();
+}
+function start(){
+  BEST=new Map();for(const m of D.M){if(m[8]>(BEST.get(m[0])||0))BEST.set(m[0],m[8]);}
+  EVPR={};for(const m of D.M)EVPR[m[2]]=m[1];
+  $('#r-pv').innerHTML='<option value="">Toda España</option>'+D.PROV.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join('');
+  $('#r-ag').innerHTML='<option value="">Todos</option>'+D.AG.map((a,i)=>`<option value="${i}">${esc(a)}</option>`).join('');
+  $('#c-prov').innerHTML='<option value="">Toda España</option>'+provs.map((p)=>`<option>${esc(p)}</option>`).join('');
+  fillEv();
+  const us=[...D.U].sort((a,b)=>a[1].localeCompare(b[1],'es'));
+  $('#who-list').innerHTML=us.map((u)=>{const b=BEST.get(u[0]);const m=D.M.filter((x)=>x[0]===u[0]).sort((a,c)=>c[8]-a[8])[0];return `<button type="button" data-who="${u[0]}"><span class="av" style="width:42px;height:42px;font-size:14px">${esc(ini(u[1]))}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b class="t" style="font-size:16px">${esc(u[1])}</b><span class="small">${esc(D.CAT[m[3]])} · ${esc(u[2])}</span>${u[0]===4244||u[0]===7831?'<span class="small ac" style="font-weight:700">Prueba formulario</span>':''}</span><span class="t" style="font-weight:800;font-size:17px">${nf.format(b)}<span class="small" style="display:block;text-align:right;font-weight:500">pts</span></span></button>`;}).join('');
+  $$('[data-who]').forEach((b)=>b.addEventListener('click',()=>enter(Number(b.dataset.who))));
+}
+if(window.__DATA__){D=window.__DATA__;start();}else load();
+}
+</script>
+</body>
+</html>
