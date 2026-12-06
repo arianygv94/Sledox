@@ -855,7 +855,7 @@ $('#p-switch').addEventListener('click',()=>{$('#who').classList.add('on');});
 /* ---------- carga de datos ---------- */
 async function load(){
   try{
-    const res=await fetch('data.json');
+    const res=await fetch('data.json?v=20261206r');
     const total=Number(res.headers.get('Content-Length'))||0, rd=res.body.getReader(), parts=[];let got=0;
     for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#who-list').innerHTML=`<p class="small">Cargando atletas… ${(got/1048576).toFixed(1)} MB${total?' de '+(total/1048576).toFixed(1):''}</p>`;}
     const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length;}
