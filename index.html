@@ -6,12 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
 <meta name="theme-color" content="#2B2C31">
-<title>Sledox V1.0 · Grafito</title>
+<title>XLED V1.0 · Grafito</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a sports app that makes the athlete feel important
-   IDEA the Sledox phone app V1.0, as shipped, with a "who are you" entry
+   IDEA the XLED phone app V1.0, as shipped, with a "who are you" entry
    COLOUR charcoal ground, white ink, one green accent for what is yours
    TYPE Inter Tight for numbers and titles + Inter for text */
 :root{color-scheme:dark;--bg:#2B2C31;--panel:#36373D;--line:#46474E;--row:#3D3E44;--fg:#FFFFFF;--soft:#D4D4D8;--muted:#A1A1A8;--dim:#A8A8AF;--ac:#3ECF6A;--mid:#E3C04D}
@@ -80,25 +80,28 @@ h2{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:u
 .cta span{font-size:13px;color:var(--soft)}
 </style>
 <section class="view on" id="v-competiciones" aria-label="Competiciones">
-  <div class="top"><p class="logo">SLEDO<b>X</b></p><span class="eye" id="hola">Hola</span></div>
-  <div class="banner" id="banner" hidden><span class="dot" aria-hidden="true"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><span style="font-size:13px;flex:1" id="banner-t"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--muted)" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></div>
-  <div><p class="eye" id="c-sub">Próximas</p><h1>Competiciones</h1></div>
-  <div class="seg" role="group" aria-label="Cómo buscar"><button type="button" data-cm="prov" aria-pressed="true">Por provincia</button><button type="button" data-cm="near" aria-pressed="false">Cerca de mí</button></div>
-  <label class="lbl" id="c-provbox">Provincia<select class="ctl" id="c-prov"></select></label>
-  <div class="kms" id="c-kms" role="group" aria-label="Distancia máxima" hidden></div>
-  <input class="ctl" type="search" id="c-q" placeholder="Buscar competición o ciudad" aria-label="Buscar competición o ciudad">
-  <div class="chips" role="group" aria-label="Filtros rápidos">
-    <button type="button" class="chip" data-cf="rk" aria-pressed="false">Puntúan en el ranking</button>
+  <div class="top"><p class="logo"><b>X</b>LED</p><span class="eye" id="hola">Hola</span></div>
+  <div class="banner" id="banner" hidden><span class="dot" aria-hidden="true"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px" id="banner-t"></span><span id="banner-g"></span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--muted)" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></div>
+  <div class="chead"><h1>Competiciones</h1><button type="button" class="ico" id="c-qbtn" aria-label="Buscar competición o ciudad" aria-expanded="false"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div>
+  <div id="c-qbox" hidden><input class="ctl" type="search" id="c-q" placeholder="Buscar competición o ciudad" aria-label="Buscar competición o ciudad"></div>
+  <div class="cfrow" role="group" aria-label="Dónde y filtros">
+    <button type="button" class="chip loc" id="c-loc" aria-haspopup="dialog"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span id="c-loc-t">Madrid · 50 km</span><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button type="button" class="chip" data-cf="af" aria-pressed="false" id="c-afchip">Me encajan</button>
+    <button type="button" class="chip" data-cf="rk" aria-pressed="false">Puntúan</button>
     <button type="button" class="chip" data-cf="mes" aria-pressed="false">Este mes</button>
     <button type="button" class="chip" data-cf="ind" aria-pressed="false">Individual</button>
     <button type="button" class="chip" data-cf="dob" aria-pressed="false">Dobles</button>
-    <button type="button" class="chip" data-cf="af" aria-pressed="false" id="c-afchip">Más afinidad</button>
+    <button type="button" class="chip" data-cf="pl" aria-pressed="false">Con plazas</button>
+    <button type="button" class="chip" data-cf="sv" aria-pressed="false">Guardadas</button>
   </div>
-  <button type="button" class="cta" id="c-cta" data-form hidden><span class="dot" aria-hidden="true"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V7.5a3 3 0 0 1 6 0V9"/><path d="M6 15a6 6 0 0 1 12 0c0 2-.6 3.6-1.6 5H7.6C6.6 18.6 6 17 6 15z"/></svg></span><span style="flex:1"><b>¿Qué competiciones encajan contigo?</b><span>Añade tus marcas o cuéntanos qué te gusta y te lo decimos. Son 2 minutos.</span></span></button>
-  <div id="c-list" style="display:flex;flex-direction:column;gap:10px"></div>
+  <button type="button" class="cta" id="c-cta" data-form hidden><span class="dot" aria-hidden="true"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 11.4 6.7 6.3a2 2 0 0 1 2-2.3h6.6a2 2 0 0 1 2 2.3l-.7 5.1" fill="none" stroke-width="2.2"/><path d="M12 8.6a6.6 6.6 0 0 1 5.2 10.7l-.4.5H7.2l-.4-.5A6.6 6.6 0 0 1 12 8.6z"/></svg></span><span style="flex:1"><b>Calcula tu afinidad</b><span>Añade tus marcas o contesta 2 minutos de preguntas y te decimos qué competiciones te encajan.</span></span><span id="c-cta-x" role="button" tabindex="0" aria-label="Ocultar"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></button>
+  <div id="c-list" style="display:flex;flex-direction:column"></div>
   <button type="button" class="btn ghost" data-go="anadir" data-sub="comp">¿Falta alguna? Añádela</button>
-  <p class="small">Las marcadas «Puntúa en el ranking» son reales, con fechas de las webs oficiales. El resto son de ejemplo.</p>
+  <p class="small">Las marcadas «★ Ranking» son reales, con fechas de las webs oficiales. El resto son de ejemplo.</p>
 </section>
+<div id="sheet"></div>
+<div id="push" role="status"></div>
+
 
 <!-- ============ RANKING ============ -->
 <style>
@@ -143,30 +146,38 @@ details.filt summary::-webkit-details-marker{display:none}
 .fgrid .full{grid-column:1/-1}
 </style>
 <section class="view" id="v-ranking" aria-label="Ranking">
-  <div class="top"><p class="logo">SLEDO<b>X</b></p><button type="button" class="ico" aria-label="Compartir mi puesto" data-story><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button></div>
-  <div class="top" style="min-height:0"><p class="eye" id="r-eye">Ranking nacional · España</p><span class="pill">Provisional</span></div>
-  <div class="card hero" id="r-hero"><p class="small">Cargando el ranking…</p></div>
-  <p class="small">Ranking provisional con las marcas que conocemos. Quien aún no está en Sledox aparece con sus iniciales.</p>
-  <div class="seg" role="group" aria-label="Tipo de ranking"><button type="button" data-rt="ind" aria-pressed="true">Individual</button><button type="button" data-rt="par" aria-pressed="false">Parejas mixtas</button></div>
-  <div class="seg" role="group" aria-label="Sexo" id="r-sexo"><button type="button" data-rs="" aria-pressed="true">Todos</button><button type="button" data-rs="M" aria-pressed="false">Hombres</button><button type="button" data-rs="F" aria-pressed="false">Mujeres</button></div>
-  <details class="filt"><summary><span><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Buscar y filtrar</span><span class="small" id="r-nf"></span></summary>
+  <div class="top"><p class="logo"><b>X</b>LED</p><button type="button" class="ico" aria-label="Compartir mi puesto" data-story><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button></div>
+  <div class="card hero" id="r-hero" aria-live="polite"><p class="small">Cargando el ranking…</p></div>
+  <div class="rtabs" role="tablist" aria-label="Tipo de ranking"><button type="button" role="tab" data-rt="ind" aria-pressed="true">Individual</button><button type="button" role="tab" data-rt="par" aria-pressed="false">Parejas mixtas</button><button type="button" class="rq" id="r-infoq" data-rinfo hidden aria-label="Cómo funciona el ranking"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></div>
+  <div class="rchips" role="group" aria-label="Buscar y filtrar">
+    <button type="button" class="chip ricon" id="r-qbtn" aria-label="Buscar atleta" aria-expanded="false"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button type="button" class="chip" id="r-fbtn" aria-haspopup="dialog"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Filtros<span id="r-fbtn-n"></span></button>
+    <span id="r-sexo" style="display:contents"><button type="button" class="chip" data-rs="" aria-pressed="true">Todos</button><button type="button" class="chip" data-rs="M" aria-pressed="false">Hombres</button><button type="button" class="chip" data-rs="F" aria-pressed="false">Mujeres</button></span>
+  </div>
+  <div id="r-qbox" hidden><input class="ctl" type="search" id="r-q" placeholder="Busca a alguien por nombre o apellidos" aria-label="Buscar atleta por nombre"></div>
+  <div class="ractive" id="r-active" hidden></div>
+  <button type="button" class="rinfo-card" id="r-infocard" data-rinfo><span class="q"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>¿Es justo comparar un HYROX con un DEKA?</b><span class="s">Sí. Te lo contamos en 1 minuto.</span></span><span class="rinfo-x" id="r-infox" role="button" tabindex="0" aria-label="Ocultar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></button>
+  <ol class="list" id="r-list"></ol>
+  <div class="msg" id="r-msg"></div>
+  <div class="pager2" id="r-pager"><button type="button" data-pg="-1" aria-label="Puestos anteriores">‹ Anteriores</button><span class="small" id="r-pag"></span><button type="button" data-pg="1" aria-label="Puestos siguientes">Siguientes ›</button></div>
+</section>
+<section class="rfs" id="r-fs" aria-label="Filtros del ranking" role="dialog">
+  <div class="sh-bg" data-fsx></div>
+  <div class="sh rfs-sh">
+    <div class="sh-h"><h3>Filtros</h3><button type="button" class="ico" data-fsx aria-label="Cerrar"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="fgrid">
-      <label class="lbl full">Buscar<input class="ctl" type="search" id="r-q" placeholder="Nombre o apellido"></label>
       <label class="lbl">Prueba<select class="ctl" id="r-pr"><option value="">Todas</option><option value="0">HYROX</option><option value="1">DEKA FIT</option><option value="2">Hybrid Day</option><option value="3">Hyatlón</option></select></label>
-      <label class="lbl">Nivel<select class="ctl" id="r-niv"><option value="">Todos</option><option value="P">Pro / Élite</option><option value="O">Open</option></select></label>
-      <label class="lbl full" id="r-modbox">Modalidad<select class="ctl" id="r-mod"><option value="">Todas</option><option value="I">Individual</option><option value="D">Dobles del mismo sexo</option><option value="X">Dobles mixto</option><option value="DX">Cualquier dobles</option></select></label>
+      <label class="lbl">Nivel (Open, Pro…)<select class="ctl" id="r-niv"><option value="">Todos</option><option value="P">Pro / Élite</option><option value="O">Open</option></select></label>
+      <label class="lbl full" id="r-modbox">Modalidad<select class="ctl" id="r-mod"><option value="">Todas</option><option value="I">Solo en solitario</option><option value="D">Dobles del mismo sexo</option><option value="X">Dobles mixtos</option><option value="DX">Cualquier dobles</option></select></label>
       <label class="lbl" id="r-pvbox">Provincia<select class="ctl" id="r-pv"><option value="">Toda España</option></select></label>
       <label class="lbl" id="r-agbox">Grupo de edad<select class="ctl" id="r-ag"><option value="">Todos</option></select></label>
       <p class="small full" id="r-pvnote" hidden>Con provincia o edad solo salen los atletas registrados: de los demás no sabemos estos datos.</p>
-      <button type="button" class="btn ghost full" id="r-reset" style="min-height:44px;font-size:14px">Quitar filtros</button>
     </div>
-  </details>
-  <div class="legend"><span><span class="av" style="width:12px;height:12px"></span>Registrado</span><span><span class="av lock" style="width:12px;height:12px"></span>Sin registrar</span><span><span class="D">D</span>Dobles</span></div>
-  <button type="button" class="rinfo-card" data-rinfo><span class="q"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><b>¿Qué es este ranking?</b><span class="s">Cómo se calculan los puntos y qué compara</span></span><svg class="ch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  <div class="pager"><span class="small" id="r-pag">—</span><span style="display:flex;gap:8px"><button type="button" data-pg="-1">Anteriores</button><button type="button" data-pg="1">Siguientes</button></span></div>
-  <ol class="list" id="r-list"></ol>
-  <p class="small" id="r-msg"></p>
+    <div class="rfs-foot"><button type="button" class="btn ghost" id="r-reset">Borrar</button><button type="button" class="btn" id="r-fs-go" data-fsx>Ver atletas</button></div>
+  </div>
 </section>
+<button type="button" class="mebar" id="r-mebar" aria-label="Ir a tu puesto"></button>
+
 
 <!-- ============ AÑADIR ============ -->
 <style>
@@ -186,7 +197,7 @@ details.filt summary::-webkit-details-marker{display:none}
 .err{font-size:13px;color:#FF9C8A;margin:0}
 </style>
 <section class="view" id="v-anadir" aria-label="Añadir">
-  <div class="top"><p class="logo">SLEDO<b>X</b></p></div>
+  <div class="top"><p class="logo"><b>X</b>LED</p></div>
   <div class="seg" role="group" aria-label="Qué quieres añadir"><button type="button" data-as="res" aria-pressed="true">Resultado</button><button type="button" data-as="comp" aria-pressed="false">Competición</button></div>
 
   <form id="a-res" style="display:flex;flex-direction:column;gap:14px" novalidate>
@@ -250,6 +261,7 @@ details.filt summary::-webkit-details-marker{display:none}
 <section class="view" id="v-perfil" aria-label="Perfil">
   <div class="top"><div style="display:flex;gap:12px;align-items:center"><span class="av" id="p-av" style="width:52px;height:52px;font-size:18px;background:var(--ac)"></span><div><h1 class="h2" id="p-name"></h1><p class="small" id="p-cat"></p></div></div><button type="button" class="ico" aria-label="Compartir perfil" data-story><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button></div>
   <div class="stats" id="p-stats"></div>
+  <details class="mycats" id="p-mycats"><summary><span class="mc-h"><b>Mis categorías</b><span class="mc-v"></span></span><span class="wy-ch" aria-hidden="true"></span></summary><div class="mc-list"></div><p class="mc-note">Te avisamos de plazas de HYROX en estas categorías, sean Open o Pro.</p></details>
   <section style="display:flex;flex-direction:column;gap:6px"><h2>Tus marcas</h2><p class="small" style="margin-top:-4px">En el ranking cuenta siempre tu mejor marca.</p><div id="p-marks"></div></section>
   <section class="pcard"><div class="pc-h"><h2>Tu perfil de atleta</h2><span id="p-src"></span></div><div id="p-bars" style="display:flex;flex-direction:column;gap:16px"></div></section>
   <section style="display:flex;flex-direction:column;gap:8px" id="p-bestbox"><h2>Las que más te van</h2><div id="p-best" style="display:flex;flex-direction:column;gap:8px"></div></section>
@@ -437,42 +449,46 @@ details.filt summary>span:first-child{display:flex;align-items:center;gap:8px}
 <section class="layer msg" id="msg" aria-label="Mensaje del día"></section>
 <section class="layer" id="story" aria-label="Compartir tu puesto">
   <div class="top"><button type="button" class="ico" aria-label="Cerrar" data-close="story"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span class="tt" style="font-size:18px">Comparte tu puesto</span><span style="width:44px"></span></div>
+  <div class="seg sts" role="group" aria-label="Qué puesto compartir"><button type="button" data-sts="es" aria-pressed="true">España</button><button type="button" data-sts="pv" aria-pressed="false">Mi provincia</button><button type="button" data-sts="ag" aria-pressed="false">Mi edad</button></div>
   <div class="storycard">
-    <div class="top" style="min-height:0"><span class="logo" style="font-size:12px">SLEDO<b>X</b></span><span class="eye">6 dic 2026</span></div>
-    <div style="display:flex;flex-direction:column;gap:10px"><span class="eye">Ranking nacional · España</span><span class="t" id="s-pos" style="font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:.85">#—</span><span style="font-size:18px" id="s-name"></span><span style="font-size:12px" id="s-line"></span><span style="font-size:12px;color:var(--soft)" id="s-up"></span></div>
-    <div class="top band" style="min-height:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:10px"><b>¿Cuál es tu puesto?</b><b class="ac">sledox.app</b></div>
+    <div class="top" style="min-height:0"><span class="logo" style="font-size:12px"><b>X</b>LED</span><span class="eye">6 dic 2026</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><span class="eye" id="s-eye">Ranking nacional de carreras híbridas</span><span class="t" id="s-pos" style="font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:.85">#—</span><span style="font-size:18px" id="s-name"></span><span style="font-size:12px" id="s-line"></span><span id="s-mark"></span><span style="font-size:12px;color:var(--soft)" id="s-up"></span></div>
+    <div class="top band" style="min-height:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:10px"><b>¿Y tú, qué puesto tienes?</b><b>xled.app</b></div>
   </div>
-  <div class="shr"><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/></svg></span>Stories</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>WhatsApp</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span>Guardar</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>Copiar enlace</button></div>
+  <div class="shr"><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/></svg></span>Instagram</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>WhatsApp</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span>Guardar imagen</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>Copiar enlace</button></div>
 </section>
 
 <section class="layer" id="rinfo" aria-label="Qué es este ranking">
   <div class="top"><button type="button" class="ico" aria-label="Cerrar" data-close="rinfo"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span class="pill">Ranking</span></div>
-  <div class="ri">
-    <h1>¡Bienvenido al primer ranking que une todas las carreras híbridas!</h1>
-    <p>Da igual qué prueba hagas: <b>HYROX, DEKA, Hybrid Day o Hyatlón</b>. Open o Pro, individual o dobles. Aquí, por primera vez, <b>todas se pueden comparar</b>.</p>
-    <p>Tu marca, sea de la prueba que sea, <b>se convierte en puntos</b>. Y tus puntos, en <b>un puesto en el ranking</b>, donde te medirás con todos, incluso con los mejores.</p>
-    <p><b>¿Te atreves a ver dónde estás?</b></p>
+    <div class="ri">
+    <h1>El primer ranking que une todas las carreras híbridas</h1>
+    <p><b>HYROX, DEKA, Hybrid Day o Hyatlón. Open o Pro. En solitario o en dobles.</b> Por primera vez, todas las marcas se pueden comparar.</p>
+    <p>Tu marca se convierte en puntos y tus puntos, en un puesto. Te mides con todos, también con los mejores.</p>
+    <div id="ri-case"></div>
     <h2>Cómo funciona</h2>
-    <p>Cada marca vale entre <b><span class="t">100</span> y <span class="t">1.000</span> puntos</b>. Los <span class="t">1.000</span> son el nivel de los mejores del mundo. <b>Cuanto mejor tu marca, más puntos.</b></p>
+    <p>Cada marca vale entre <b><span class="t">100</span> y <span class="t">1.000</span> puntos</b>. <span class="t">1.000</span> es el nivel de los mejores del mundo. Cuanto mejor tu marca, más puntos.</p>
+    <p>Cuenta <b>tu mejor marca de los últimos <span class="t">12</span> meses</b>. Si no la mejoras, a los 12 meses deja de contar y entra la siguiente.</p>
+    <p>Con los mismos puntos, mismo puesto.</p>
     <h2>Por qué es justo</h2>
-    <p>Un mismo tiempo no vale lo mismo en un DEKA que en un HYROX, en Open que en Pro, ni en dobles que en solitario. Por eso los puntos <b>ponen en la misma escala</b> pruebas distintas (HYROX, DEKA, Hybrid Day o Hyatlón), categorías distintas (Open o Pro), hombres y mujeres, individual y dobles.</p>
-    <p>Está calculado con <b>más de un millón de resultados reales</b>, para que los mismos puntos signifiquen <b>el mismo nivel, hagas la prueba que hagas</b>.</p>
+    <p>Una hora no vale lo mismo en un DEKA que en un HYROX, en Open que en Pro, ni en dobles que en solitario. Por eso los puntos ponen todo <b>en la misma escala</b>: pruebas, niveles, hombres y mujeres, solitario y dobles.</p>
+    <p>La tabla de puntos sale de <b>más de un millón de resultados reales</b>. Así, 800 puntos son el mismo nivel en cualquier prueba.</p>
     <h2>Qué vas a ver</h2>
     <ul>
-      <li><b>Tu puesto</b> en España, en tu provincia y entre los de tu género.</li>
-      <li><b>Tu mejor marca</b> de los últimos <span class="t">12</span> meses. Si es de dobles, lleva una <span class="D">D</span>.</li>
+      <li><b>Tu puesto</b> en España, en tu provincia, en tu grupo de edad y entre hombres o entre mujeres.</li>
+      <li><b>Dos clasificaciones:</b> Individual (cuenta tu mejor marca, en solitario o en dobles <span class="D">D</span>) y Parejas mixtas.</li>
+      <li><b>Atletas con iniciales y candado:</b> ya están en el ranking por sus resultados, pero aún no se han registrado. Si te registras, sales con tu nombre.</li>
       <li><b>Filtros</b> para compararte con quien quieras.</li>
     </ul>
     <h2>Para qué te sirve</h2>
-    <p>Para <b>saber tu nivel</b> y <b>compararte</b> con tus compañeros, <b>hagáis la carrera que hagáis.</b></p>
-    <p>Iremos añadiendo más pruebas. Nuestro objetivo: saber <b>quiénes son los mejores atletas de carreras híbridas</b>, corran la prueba que corran.</p>
-    <button type="button" class="btn" data-close="rinfo">Ver el ranking</button>
+    <p>Para saber tu nivel de verdad y compararte con tu gente, aunque cada uno corra una prueba distinta. Iremos sumando pruebas. Queremos saber quién es el mejor atleta híbrido de España.</p>
+    <button type="button" class="btn" data-close="rinfo" id="ri-go">Ver mi puesto</button>
   </div>
+
 </section>
 <section class="layer" id="form" aria-label="Descubre tu perfil híbrido"></section>
 
 <section class="layer on" id="who" aria-label="¿Quién eres?">
-  <div class="top"><p class="logo">SLEDO<b>X</b></p><span class="pill">Borrador V1.0</span></div>
+  <div class="top"><p class="logo"><b>X</b>LED</p><span class="pill">Borrador V1.0</span></div>
   <div style="display:flex;flex-direction:column;gap:8px;padding-top:8px"><h1>¿Quién eres?</h1><p class="small" style="font-size:14px">Elige tu nombre y la app se abrirá como si ya estuvieras registrado.</p></div>
   <div class="ppl" id="who-list"><p class="small">Cargando atletas…</p></div>
   <p class="small">Borrador para probar la app. Provincia y edad de cada atleta son de ejemplo.</p>
@@ -493,7 +509,7 @@ const ini=(s)=>{const t=String(s||'').replace(/\./g,' ').split(/\s+/).filter(Boo
 const pad=(n)=>n<100?String(n).padStart(2,'0'):nf.format(n);
 const norm=(s)=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 let tt=null;const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800);};
-const SOON='Disponible en la próxima versión de Sledox.';
+const SOON='Disponible en la próxima versión de XLED.';
 const erf=(x)=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;};
 const Phi=(x)=>0.5*(1+erf(x/Math.SQRT2));
 const parseT=(s)=>{s=String(s||'').trim().replace(/[.,']/g,':');if(!s)return null;const p=s.split(':').map(Number);if(p.some((x)=>!Number.isFinite(x)))return null;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:null;};
@@ -591,15 +607,17 @@ const PARC={
  22765:{nivel:.175,nota:{c:.78,f:-.38,r:.05,e:-.44,a:-.21},src:'Con tus parciales'},
  33561:{nivel:.999,nota:{c:.47,f:-.65,r:-.29,e:-.31,a:-.03},src:'Con tus parciales'}};
 let AUTOFORM=false;
+let AFC=null;
+function afRaw(c){let dl=0;KEYS.forEach((k)=>{dl+=(c.w[k]-MEAN[k])*PROF.nota[k];});const enc=Phi(dl/0.2);return {v:Math.round(50+50*(0.5*PROF.nivel+0.5*enc)),dl};}
+/* B3 · afinidad calibrada: alta = 25 % de tus próximas competiciones que más te encajan, baja = 30 % que menos */
 function afin(c){
   if(!PROF)return null;
-  let dl=0;KEYS.forEach((k)=>{dl+=(c.w[k]-MEAN[k])*PROF.nota[k];});
-  const enc=Phi(dl/0.2);const v=Math.round(50+50*(0.5*PROF.nivel+0.5*enc));
-  return {v,t:v>=85?'A':v>=71?'M':'B',dl};
+  if(!AFC||AFC.p!==PROF){const up=C.filter((x)=>(x.d2||x.d)>=TODAY).map((x)=>afRaw(x).v).sort((a,b)=>b-a),n=up.length;AFC={p:PROF,tA:up[Math.max(0,Math.ceil(n*.25)-1)],tB:up[Math.min(n-1,Math.floor(n*.70))]};}
+  const r=afRaw(c);return {v:r.v,t:r.v>=AFC.tA?'A':r.v<=AFC.tB?'B':'M',dl:r.dl};
 }
 const AFN={A:'Alta',M:'Media',B:'Baja'};
-const KB=(f)=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none"/><path d="M6 15a6 6 0 0 1 12 0c0 2-.6 3.6-1.6 5H7.6C6.6 18.6 6 17 6 15z"/></svg>`;
-const stars=(t)=>{const n=t==='A'?3:t==='M'?2:1;return `<span class="stars" aria-hidden="true">${[0,1,2].map((i)=>KB(i<n)).join('')}</span>`;};
+const KB=(f)=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 11.4 6.7 6.3a2 2 0 0 1 2-2.3h6.6a2 2 0 0 1 2 2.3l-.7 5.1" fill="none" stroke-width="2.2"/><path d="M12 8.6a6.6 6.6 0 0 1 5.2 10.7l-.4.5H7.2l-.4-.5A6.6 6.6 0 0 1 12 8.6z"/></svg>`;
+const stars=(t)=>{const n=t==='A'?3:t==='M'?2:t==='B'?1:0;return `<span class="stars" aria-hidden="true">${[0,1,2].map((i)=>KB(i<n)).join('')}</span>`;};
 const afTag=(a)=>a?`<span class="af ${a.t}">${stars(a.t)}Afinidad ${AFN[a.t].toLowerCase()}</span>`:'';
 
 /* ---------- navegación ---------- */
@@ -608,7 +626,7 @@ function go(tab){
   if(!TABS.includes(tab))tab='competiciones';
   $$('.view').forEach((v)=>v.classList.toggle('on',v.id==='v-'+tab));
   $$('nav button').forEach((b)=>{if(b.dataset.go===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
+  if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);setTimeout(meBarCheck,60);
   if(tab==='ranking'&&D&&ME>=0)recalc();
 }
 document.addEventListener('click',(e)=>{
@@ -622,36 +640,210 @@ document.addEventListener('click',(e)=>{
 });
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
-/* ---------- competiciones ---------- */
-const CF={mode:'prov',prov:'',km:25,q:'',rk:false,mes:false,ind:false,dob:false,af:false};
+/* ---------- competiciones (V1.0 · propuestas agentes 17-dic) ---------- */
+const CF={mode:'near',prov:'',km:50,q:'',rk:false,mes:false,ind:false,dob:false,af:false,pl:false,sv:false};
 const provs=[...new Set(C.map((c)=>c.pv))].sort((a,b)=>a.localeCompare(b,'es'));
-$('#c-kms').innerHTML=[10,25,50,100].map((k)=>`<button type="button" data-km="${k}" aria-pressed="${k===25}">${k} km</button>`).join('');
+const SAVED=new Set(), FOL={};
+const MYC_ALL=['Hombres','Mujeres','Dobles hombres','Dobles mujeres','Dobles mixto','Relevos'];let MYC=new Set();
+const grpOf=(n)=>/^Relevos/.test(n)?'Relevos':/^Dobles/.test(n)?(/mixto/.test(n)?'Dobles mixto':/mujeres/.test(n)?'Dobles mujeres':'Dobles hombres'):(/mujeres/.test(n)?'Mujeres':'Hombres');
+function myCatsDefault(){const b=ST&&ST.ms&&ST.ms[0],cn=b?D.CAT[b[3]]:'',sx=D.P[ME][1];const dob=/Dobles|Parejas/.test(cn);return new Set([dob?(/mixto/.test(cn)?'Dobles mixto':sx==='F'?'Dobles mujeres':'Dobles hombres'):(sx==='F'?'Mujeres':'Hombres')]);}
+const myCatsTxt=()=>MYC.size?[...MYC].join(', '):'ninguna categoría';let NOTIF=false, CTA_OFF=false;
+const NB='\u00A0';
+const kmF=(m)=>String(Math.round(m/100)/10).replace('.',',');
+const WDN=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const SVGI=(p,w=20,sw=2.2)=>`<svg class="i" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={
+  pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  save:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  route:'<path d="M3 11l19-9-9 19-2-8-8-2z"/>',
+  cal:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  share:'<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+  ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+};
+
+/* --- categorías, pesos y precio por categoría (A9) --- */
+const SXN={M:'hombres',F:'mujeres'};
+function catsOf(c){
+  const P=c.niv.includes('P'), out=[], p=c.precio, ex=!c.real;
+  const pr=(mult,add,unit)=>p?(ex?{v:Math.round(p*mult+add),u:unit,from:false}:{v:p,u:'',from:true}):null;
+  if(c.mods.includes('I')){
+    out.push({n:'Individual Open hombres',kg:0,pr:pr(1,0,'')},{n:'Individual Open mujeres',kg:1,pr:pr(1,0,'')});
+    if(P)out.push({n:'Individual Pro hombres',kg:2,pr:pr(1,10,'')},{n:'Individual Pro mujeres',kg:3,pr:pr(1,10,'')});
+  }
+  if(c.mods.includes('D')){
+    out.push({n:'Dobles Open hombres',kg:0,pr:pr(2,-5,'por pareja')},{n:'Dobles Open mujeres',kg:1,pr:pr(2,-5,'por pareja')},{n:'Dobles Open mixto',kg:'mix',pr:pr(2,-5,'por pareja')});
+    if(P)out.push({n:'Dobles Pro hombres',kg:2,pr:pr(2,10,'por pareja')},{n:'Dobles Pro mujeres',kg:3,pr:pr(2,10,'por pareja')});
+  }
+  if(c.mods.includes('R'))out.push({n:'Relevos hombres',kg:0,pr:pr(4,-20,'por equipo de 4')},{n:'Relevos mujeres',kg:1,pr:pr(4,-20,'por equipo de 4')},{n:'Relevos mixto',kg:'mix',pr:pr(4,-20,'por equipo de 4')});
+  if(c.real&&c.st===TPL.deka)out.forEach((x)=>{x.n=x.n.replace('Pro','Élite');});
+  return out;
+}
+function myCatIdx(c){
+  const L=catsOf(c);if(!L.length)return 0;
+  const b=ST&&ST.ms&&ST.ms[0], cn=b?D.CAT[b[3]]:'', sx=D.P[ME][1];
+  const dob=/Dobles|Parejas/.test(cn), pro=/Pro|lite/.test(cn), mix=/mixto/.test(cn);
+  const want=[(dob?'Dobles ':'Individual ')+(pro?'Pro ':'Open ')+(mix?'mixto':SXN[sx]),(dob?'Dobles Open ':'Individual Open ')+(mix?'mixto':SXN[sx]),'Individual Open '+SXN[sx]];
+  for(const w of want){const k=L.findIndex((x)=>x.n===w||x.n===w.replace('Pro','Élite'));if(k>=0)return k;}
+  return 0;
+}
+const prTxt=(x)=>x&&x.pr?(x.pr.from?'Desde ':'')+x.pr.v+NB+'€':'Por confirmar';
+const kgTxt=(s,x)=>{const K=KG[s];if(!K)return '';if(x.kg==='mix'){const pro=/Pro|Élite/.test(x.n);return `H ${K[pro?2:0]} · M ${K[pro?3:1]}`;}return K[x.kg];};
+
+/* --- aviso de entradas HYROX (estados simulados para la demo) --- */
+const TK={'HYROX Madrid':{st:'vuelven',cats:['Dobles mixto','Hombres'],at:'9:15'},'HYROX Bilbao':{st:'agotada'},'HYROX Málaga':{st:'pronto'}};
+const isHy=(c)=>!!TK[c.n];
+function tkState(c){
+  const t=TK[c.n];if(!t)return null;
+  if(t.st==='vuelven')return t.cats.some((x)=>MYC.has(x))?'vuelven':'otras';
+  if(FOL[c.i])return 'sigues';
+  return t.st;
+}
+const folTxt=()=>myCatsTxt();
+function tkTag(c){
+  const s=tkState(c);if(!s)return '';
+  const m={vuelven:['good','Plazas para ti'],otras:['warn','Plazas en otras categorías'],agotada:['bad','Agotada'],pronto:['neu','Aún no a la venta'],sigues:['neu','Te avisamos']}[s];
+  return `<span class="tk ${m[0]}">${s==='sigues'?SVGI(IC.bell,13,2.4):''}${m[1]}</span>`;
+}
+
+/* --- afinidad: pesas legibles (B4) y sin perfil (A7) --- */
+function locTxt(){return CF.mode==='near'?`${USER?USER.pv:'Madrid'} · ${CF.km}${NB}km`:CF.mode==='prov'?CF.prov:'Toda España';}
+function compLabel(c,a){
+  return `${c.n}. ${fechaC(c)}. ${c.c}, a ${kmTo(c)} kilómetros. ${a?'Afinidad '+AFN[a.t].toLowerCase()+'.':''}${c.real?' Puntúa en el ranking.':''}${SAVED.has(c.i)?' Guardada.':''}`;
+}
+function dateTile(c){
+  const d=c.d, wd=WDN[d.getDay()];
+  const two=c.d2&&c.d2>c.d;
+  const day=two?(c.d.getMonth()===c.d2.getMonth()?`${d.getDate()}-${c.d2.getDate()}`:`${d.getDate()}+`):String(d.getDate());
+  return `<span class="date${two?' two':''}"><span>${wd}</span><b>${day}</b></span>`;
+}
 function compCard(c){
   const a=afin(c);
-  return `<button type="button" class="comp${c.real?' real':''}" data-comp="${c.i}"><span class="date"><b>${c.d.getDate()}</b><span>${MES[c.d.getMonth()]}</span></span>
-  <span style="flex:1;display:flex;flex-direction:column;gap:5px">${c.real?'<span><span class="rk"><svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.24 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.24 8.91 8.26 12 2"/></svg>Puntúa en el ranking</span></span>':''}<span class="cname">${esc(c.n)}</span><span class="meta">${esc(c.c)} · ${kmTo(c)} km · ${modsTxt(c)}</span>
-  <span class="tags">${afTag(a)}<span>${c.precio?'Desde '+c.precio+' €':'Precio por confirmar'}</span><span>${c.m/1000} km de carrera</span></span></span></button>`;
+  const line=[c.precio?(c.real?'Desde ':'')+c.precio+NB+'€':'Precio por confirmar',kmF(c.m)+NB+'km de carrera',c.st.length+' estaciones'].join(' · ');
+  const af=a?afTag(a):`<span class="af N">${stars('N')}Calcula tu afinidad</span>`;
+  return `<div class="comp${c.real?' real':''}"><button type="button" class="cmain" data-comp="${c.i}" aria-label="${esc(compLabel(c,a))}">${dateTile(c)}
+  <span class="cbody">${c.real||isHy(c)?`<span class="ctop">${c.real?'<span class="rk">★ Ranking</span>':''}${tkTag(c)}</span>`:''}<span class="cname">${esc(c.n)}</span><span class="meta" data-b="1"><b>${esc(c.c)}</b> · a ${kmTo(c)}${NB}km · ${modsTxt(c)}</span>
+  <span class="cline">${line}</span>${af}</span></button>
+  <button type="button" class="save" data-save="${c.i}" aria-pressed="${SAVED.has(c.i)}" aria-label="${SAVED.has(c.i)?'Quitar de guardadas':'Guardar'} ${esc(c.n)}">${SVGI(IC.save,20,2.2)}</button></div>`;
+}
+function filtered(cf){
+  const q=norm(cf.q.trim());
+  let L=C.filter((c)=>(c.d2||c.d)>=TODAY);
+  if(cf.mode==='prov'&&cf.prov)L=L.filter((c)=>c.pv===cf.prov);
+  if(cf.mode==='near')L=L.filter((c)=>kmTo(c)<=cf.km);
+  if(q)L=L.filter((c)=>norm(c.n+' '+c.c+' '+c.pv).includes(q));
+  if(cf.rk)L=L.filter((c)=>c.real);
+  if(cf.mes)L=L.filter((c)=>c.d.getMonth()===TODAY.getMonth()&&c.d.getFullYear()===TODAY.getFullYear());
+  if(cf.ind)L=L.filter((c)=>c.mods.includes('I'));
+  if(cf.dob)L=L.filter((c)=>c.mods.includes('D'));
+  if(cf.af&&PROF)L=L.filter((c)=>afin(c).t==='A');
+  if(cf.pl)L=L.filter((c)=>{const s=tkState(c);return !s||s==='vuelven'||s==='otras';});
+  if(cf.sv)L=L.filter((c)=>SAVED.has(c.i));
+  return L.sort((a,b)=>a.d-b.d);
+}
+function emptyState(){
+  const anyF=CF.q||CF.rk||CF.mes||CF.ind||CF.dob||CF.af||CF.pl||CF.sv;
+  const opts=[];
+  if(CF.sv&&!SAVED.size)return `<div class="empty"><b>Aún no has guardado ninguna</b><span>Toca el marcador de una competición para guardarla. Te avisamos cuando abran inscripciones, una semana antes y la semana de la carrera.</span><button type="button" class="btn ghost" data-ce="clear">Ver todas</button></div>`;
+  if(CF.mode==='near'){const nx=[10,25,50,100,200,400].find((k)=>k>CF.km&&filtered({...CF,km:k}).length);if(nx)opts.push(`<button type="button" class="btn" data-ce="km" data-v="${nx}">Ver a ${nx}${NB}km</button>`);}
+  if(CF.mode==='prov')opts.push(`<button type="button" class="btn" data-ce="all">Ver toda España</button>`);
+  if(anyF)opts.push(`<button type="button" class="btn ghost" data-ce="clear">Quitar filtros</button>`);
+  return `<div class="empty"><b>Nada ${CF.mode==='near'?'a '+CF.km+NB+'km':CF.mode==='prov'?'en '+esc(CF.prov):'en España'}${anyF?' con estos filtros':''}</b><span>${CF.mode==='near'?'Amplía la distancia o quita algún filtro.':'Prueba con otra zona o quita algún filtro.'}</span>${opts.join('')}</div>`;
 }
 function drawComps(){
-  const q=norm(CF.q.trim());
-  let L=C.filter((c)=>(c.d2||c.d)>=TODAY);
-  if(CF.mode==='prov'&&CF.prov)L=L.filter((c)=>c.pv===CF.prov);
-  if(CF.mode==='near')L=L.filter((c)=>kmTo(c)<=CF.km);
-  if(q)L=L.filter((c)=>norm(c.n+' '+c.c+' '+c.pv).includes(q));
-  if(CF.rk)L=L.filter((c)=>c.real);
-  if(CF.mes)L=L.filter((c)=>c.d.getMonth()===TODAY.getMonth()&&c.d.getFullYear()===TODAY.getFullYear());
-  if(CF.ind)L=L.filter((c)=>c.mods.includes('I'));
-  if(CF.dob)L=L.filter((c)=>c.mods.includes('D'));
-  L.sort(CF.af&&PROF?(a,b)=>afin(b).v-afin(a).v||a.d-b.d:(a,b)=>a.d-b.d);
-  $('#c-sub').textContent=(CF.mode==='prov'?(CF.prov||'Toda España'):'A menos de '+CF.km+' km')+' · próximas';
-  $('#c-cta').hidden=!!PROF;$('#c-afchip').hidden=!PROF;
-  $('#c-list').innerHTML=L.length?L.map(compCard).join(''):'<p class="small" style="padding:20px 0;text-align:center">No hay competiciones con estos filtros. Prueba a ampliar la distancia o cambiar de provincia.</p>';
+  const L=filtered(CF);
+  $('#c-loc-t').textContent=locTxt();
+  $('#c-cta').hidden=!!PROF||CTA_OFF;$('#c-afchip').hidden=!PROF;
+  let h='',cur='';const cnt={};
+  L.forEach((c)=>{const k=c.d.getFullYear()+'-'+c.d.getMonth();cnt[k]=(cnt[k]||0)+1;});
+  L.forEach((c)=>{const k=c.d.getFullYear()+'-'+c.d.getMonth();if(k!==cur){if(cur)h+='</section>';cur=k;h+=`<section class="month" aria-label="${MESL[c.d.getMonth()]} ${c.d.getFullYear()}"><h2 class="mh">${MESL[c.d.getMonth()]} ${c.d.getFullYear()}</h2>`;}h+=compCard(c);});
+  if(cur)h+='</section>';
+  $('#c-list').innerHTML=L.length?h:emptyState();
+  $$('[data-cf]').forEach((b)=>b.setAttribute('aria-pressed',!!CF[b.dataset.cf]));
 }
-$$('[data-cm]').forEach((b)=>b.addEventListener('click',()=>{CF.mode=b.dataset.cm;$$('[data-cm]').forEach((x)=>x.setAttribute('aria-pressed',x===b));$('#c-provbox').hidden=CF.mode!=='prov';$('#c-kms').hidden=CF.mode!=='near';drawComps();}));
-$('#c-prov').addEventListener('change',(e)=>{CF.prov=e.target.value;drawComps();});
-$('#c-kms').addEventListener('click',(e)=>{const b=e.target.closest('[data-km]');if(!b)return;CF.km=Number(b.dataset.km);$$('#c-kms button').forEach((x)=>x.setAttribute('aria-pressed',x===b));drawComps();});
+function cfReset(){SAVED.clear();MYC=myCatsDefault();drawMyCats();Object.keys(FOL).forEach((k)=>delete FOL[k]);TK['HYROX Bilbao']={st:'agotada'};Object.assign(CF,{mode:'near',prov:USER?USER.pv:'',km:50,q:'',rk:false,mes:false,ind:false,dob:false,af:false,pl:false,sv:false});CTA_OFF=false;const q=$('#c-q');if(q)q.value='';$('#c-qbox').hidden=true;}
+$$('[data-cf]').forEach((b)=>b.addEventListener('click',()=>{const k=b.dataset.cf;CF[k]=!CF[k];drawComps();}));
 $('#c-q').addEventListener('input',(e)=>{CF.q=e.target.value;drawComps();});
-$$('[data-cf]').forEach((b)=>b.addEventListener('click',()=>{const k=b.dataset.cf;CF[k]=!CF[k];b.setAttribute('aria-pressed',CF[k]);drawComps();}));
+$('#c-qbtn').addEventListener('click',()=>{const bx=$('#c-qbox');bx.hidden=!bx.hidden;$('#c-qbtn').setAttribute('aria-expanded',!bx.hidden);if(!bx.hidden)$('#c-q').focus();else{CF.q='';$('#c-q').value='';drawComps();}});
+$('#c-cta-x').addEventListener('click',(e)=>{e.stopPropagation();CTA_OFF=true;drawComps();});
+
+/* --- hoja inferior genérica --- */
+function sheet(html,onReady){const S=$('#sheet');S.innerHTML=`<div class="sh-bg" data-shx></div><div class="sh" role="dialog" aria-modal="true">${html}</div>`;S.classList.add('on');if(onReady)onReady(S);const f=S.querySelector('button,select,input');if(f)f.focus();}
+const shClose=()=>$('#sheet').classList.remove('on');
+$('#sheet').addEventListener('click',(e)=>{if(e.target.closest('[data-shx]'))shClose();});
+
+/* ubicación (A2) */
+function locSheet(){
+  const city=USER?USER.pv:'Madrid';
+  sheet(`<div class="sh-h"><h3>Dónde buscar</h3><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>
+  <button type="button" class="opt2" data-lm="near" aria-pressed="${CF.mode==='near'}"><b>Cerca de mí</b><span>Desde ${esc(city)}</span></button>
+  <div class="kms" role="group" aria-label="Distancia máxima"${CF.mode==='near'?'':' hidden'} id="sh-kms">${[10,25,50,100].map((k)=>`<button type="button" data-km="${k}" aria-pressed="${CF.mode==='near'&&CF.km===k}">${k}${NB}km</button>`).join('')}</div>
+  <button type="button" class="opt2" data-lm="prov" aria-pressed="${CF.mode==='prov'}"><b>Una provincia</b><span>${CF.mode==='prov'?esc(CF.prov):'Elige cuál'}</span></button>
+  <select class="ctl" id="sh-prov" aria-label="Provincia"${CF.mode==='prov'?'':' hidden'}>${provs.map((p)=>`<option${p===CF.prov?' selected':''}>${esc(p)}</option>`).join('')}</select>
+  <button type="button" class="opt2" data-lm="all" aria-pressed="${CF.mode==='all'}"><b>Toda España</b><span>${C.filter((c)=>(c.d2||c.d)>=TODAY).length} competiciones</span></button>
+  <button type="button" class="btn" data-shx>Ver competiciones</button>`,(S)=>{
+    S.querySelectorAll('[data-lm]').forEach((b)=>b.addEventListener('click',()=>{CF.mode=b.dataset.lm;if(CF.mode==='prov'&&!CF.prov)CF.prov=S.querySelector('#sh-prov').value;drawComps();locSheet();}));
+    S.querySelectorAll('[data-km]').forEach((b)=>b.addEventListener('click',()=>{CF.km=Number(b.dataset.km);drawComps();locSheet();}));
+    S.querySelector('#sh-prov').addEventListener('change',(e)=>{CF.prov=e.target.value;drawComps();locSheet();});
+  });
+}
+$('#c-loc').addEventListener('click',locSheet);
+
+/* guardar (A11) */
+function toggleSave(i,silent){
+  const c=C[i];
+  if(SAVED.has(i)){SAVED.delete(i);if(!silent)toast('Quitada de guardadas.');}
+  else{SAVED.add(i);if(!silent)toast(c.real&&!(c.links&&c.links.i)?'Guardada. Te avisamos cuando abran inscripciones.':'Guardada. Te recordamos la inscripción y te avisamos la semana de la carrera.');}
+  drawComps();if($('#ficha').classList.contains('on')&&FI===i)openComp(i,true);
+}
+/* seguir una HYROX (aviso de entradas) */
+function followSheet(i){
+  const c=C[i], f=FOL[i];
+  sheet(`<div class="sh-h"><h3>${f?'Te avisamos':'Avísame si hay plazas'}</h3><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>
+  <p class="small" style="font-size:14px">${esc(c.n)}. Te avisamos si salen plazas de tus categorías:</p>
+  <p class="mycats-l">${[...MYC].map((x)=>`<span>${esc(x)}</span>`).join('')||'<em>Aún no has elegido ninguna</em>'}</p>
+  <button type="button" class="lnk" id="fo-cat">Cambiar mis categorías en el perfil</button>
+  ${f?'<button type="button" class="btn ghost" id="fo-off">Dejar de seguir</button>':`<button type="button" class="btn" id="fo-ok"${MYC.size?'':' disabled'}>Avísame</button>`}`,(S)=>{
+    S.querySelector('#fo-cat').addEventListener('click',()=>{shClose();$('#ficha').classList.remove('on');go('perfil');const d=$('#p-mycats');if(d){d.open=true;d.scrollIntoView({block:'center'});}});
+    const ok=S.querySelector('#fo-ok');if(ok)ok.addEventListener('click',()=>{
+      FOL[i]=true;shClose();
+      const done=()=>{toast(`Te avisamos si salen plazas de ${myCatsTxt()}.`);drawComps();openComp(i,true);if(TK[c.n].st==='agotada')setTimeout(()=>demoPush(i),2600);};
+      if(!NOTIF)permSheet(done);else done();
+    });
+    const off=S.querySelector('#fo-off');if(off)off.addEventListener('click',()=>{delete FOL[i];shClose();toast('Ya no sigues '+c.n+'.');drawComps();openComp(i,true);});
+  });
+}
+function permSheet(done){
+  sheet(`<div class="sh-ic">${SVGI(IC.bell,28,2)}</div><h3 style="text-align:center">Activa los avisos</h3>
+  <p class="small" style="font-size:14px;text-align:center">Las plazas que vuelven se agotan en horas. Te mandamos una notificación en cuanto las detectemos. Nada más.</p>
+  <button type="button" class="btn" id="pm-ok">Activar notificaciones</button><button type="button" class="btn ghost" id="pm-no">Ahora no</button>`,(S)=>{
+    S.querySelector('#pm-ok').addEventListener('click',()=>{NOTIF=true;shClose();done();});
+    S.querySelector('#pm-no').addEventListener('click',()=>{shClose();toast('Sin notificaciones verás el aviso solo al abrir la app.');drawComps();});
+  });
+}
+function demoPush(i){
+  const c=C[i];if(!FOL[i]||!MYC.size)return;
+  const g=[...MYC][0];
+  TK[c.n]={st:'vuelven',cats:[g],at:new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
+  const P=$('#push');P.innerHTML=`<span class="pu-ic">${SVGI(IC.ticket,18,2.2)}</span><span style="flex:1"><b>${esc(c.n)}: hay plazas para ti</b><span>Han salido plazas de ${esc(g)}. Vuelan rápido, entra ya.</span></span>`;
+  P.dataset.i=i;P.classList.add('on');drawComps();if($('#ficha').classList.contains('on')&&FI===i)openComp(i,true);
+  setTimeout(()=>P.classList.remove('on'),6500);
+}
+$('#push').addEventListener('click',()=>{const P=$('#push');P.classList.remove('on');openComp(Number(P.dataset.i));});
+
+document.addEventListener('click',(e)=>{
+  const s=e.target.closest('[data-save]');if(s){e.stopPropagation();toggleSave(Number(s.dataset.save));return;}
+  const ce=e.target.closest('[data-ce]');if(ce){const k=ce.dataset.ce;if(k==='km'){CF.km=Number(ce.dataset.v);}else if(k==='all'){CF.mode='all';}else{Object.assign(CF,{q:'',rk:false,mes:false,ind:false,dob:false,af:false,pl:false,sv:false});$('#c-q').value='';}drawComps();return;}
+  const fo=e.target.closest('[data-follow]');if(fo){followSheet(Number(fo.dataset.follow));return;}
+});
+
 const GN={F:'Fuerza',R:'Resistencia muscular',E:'Ergómetro'};
 const GL={c:'carrera',f:'fuerza',r:'resistencia muscular',e:'ergómetros',a:'duración (pesa más tu ritmo al final)'};
 function porque(c,a){
@@ -664,39 +856,109 @@ function porque(c,a){
   if(!pro.length&&!con.length)s+='Su formato es parecido a la media del calendario, así que el estilo apenas cambia el resultado. ';
   return s;
 }
-let FCAT=0;
-function openComp(i){
-  const c=C[i], f=$('#ficha'), a=afin(c);
-  const P=c.niv.includes('P');
-  const cats=[];for(const m of c.mods){if(m==='R'){cats.push('Relevos (4 personas)');continue;}const b=m==='I'?'Individual':'Dobles';cats.push(b+' Open'+(m==='D'?' (hombres, mujeres y mixto)':' (hombres y mujeres)'));if(P)cats.push(b+(c.real&&c.st===TPL.deka?' Élite':' Pro'));}
-  const catOpts=P?CATN:CATN.slice(0,2);if(FCAT>=catOpts.length)FCAT=0;
-  const L=c.links, link=(u,t,ic)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${ic}${t}</a>`:`<button type="button" class="off" data-nolink>${ic}${t}</button>`;
-  const I1='<svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
-  const I2='<svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>';
-  const I3='<svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/></svg>';
-  const ex=!c.real;
-  const ig=ex?'https://instagram.com/':L.ig;
-  f.innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Volver" data-close="ficha"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>${c.real?'<span class="rk"><svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.24 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.24 8.91 8.26 12 2"/></svg>Puntúa en el ranking</span>':''}<button type="button" class="ico" aria-label="Guardar" data-soon><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
-  <div style="display:flex;flex-direction:column;gap:6px"><p class="eye ic"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>${esc(fechaC(c))}</p><h1>${esc(c.n)}</h1><p class="small" style="font-size:14px">${esc(c.sede)} · a ${kmTo(c)} km</p></div>
-  <div class="kv"><div><span class="eye"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg>Precio</span>${c.precio?'<b>Desde '+c.precio+' €</b>':'<b class="txt">Por confirmar</b>'}</div><div><span class="eye"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Carrera</span><b>${c.m/1000} km</b></div><div><span class="eye"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V7.5a3 3 0 0 1 6 0V9"/><path d="M6 15a6 6 0 0 1 12 0c0 2-.6 3.6-1.6 5H7.6C6.6 18.6 6 17 6 15z"/></svg>Afinidad</span><b>${a?`<span class="af ${a.t}">${stars(a.t)}${AFN[a.t]}</span>`:'—'}</b></div></div>
-  ${a?'':`<button type="button" class="cta" data-form><span style="flex:1"><b>¿Encaja contigo?</b><span>Añade tus marcas o cuéntanos qué te gusta y te lo decimos.</span></span></button>`}
-  <div class="info">
-    <div><span><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Lugar</span><b style="font-weight:600">${esc(c.c)} (${esc(c.pv)})</b></div>
-    <div><span><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Organiza</span><b style="font-weight:600">${esc(c.org)}</b></div>
-    <div><span>Categorías</span><b style="font-weight:600">${esc(cats.join(' · '))}</b></div>
-    <div><span>Formato</span><b style="font-weight:600">${c.m/1000} km de carrera · ${c.st.length} estaciones</b></div>
-  </div>
-  <section style="display:flex;flex-direction:column;gap:8px"><h2>Recorrido y pesos por categoría</h2>
-    <div class="chips" role="group" aria-label="Categoría">${catOpts.map((n,k)=>`<button type="button" class="chip" data-fcat="${k}" aria-pressed="${k===FCAT}">${n}</button>`).join('')}</div>
-    <div>${c.st.map((s,k)=>`<div class="run"><span style="width:22px"></span>${ico('sneaker',18,1.8)}<span>Carrera <b class="t">${runTxt(c)}</b></span></div><div class="st"><span class="t" style="width:22px;color:var(--dim)">${String(k+1).padStart(2,'0')}</span>${STPIC[s[0]]?ico(STPIC[s[0]],22,1.8,'pic'):'<span style="width:22px"></span>'}<span style="flex:1;font-weight:600">${esc(s[0])}<span class="small" style="display:block">${esc(s[1])}${KG[s[0]]?' · '+KG[s[0]][FCAT]:''}</span></span></div>`).join('')}</div>
-    <p class="small">Pesos orientativos. Confírmalos en la web del organizador.</p></section>
-  <section style="display:flex;flex-direction:column;gap:8px"><h2>Enlaces</h2><div class="links">${link(ex?'#':L.f,'Fuente',I1)}${link(ex?'#':L.i,'Inscripción',I2)}${link(ig,'Instagram',I3)}</div></section>
-  <p class="small">${c.precio?'«Desde» es el precio más bajo publicado. Puede ser el de una categoría infantil o de equipo.':'El organizador aún no ha publicado el precio.'}${c.real?' Fechas tomadas de la web oficial o de calendarios públicos; confírmalas antes de inscribirte.':' Competición de ejemplo.'}</p>`;
-  f.classList.add('on');f.scrollTop=0;
-  $$('[data-fcat]',f).forEach((b)=>b.addEventListener('click',()=>{FCAT=Number(b.dataset.fcat);const y=f.scrollTop;openComp(i);f.scrollTop=y;}));
-  $$('a[href="#"]',f).forEach((x)=>x.addEventListener('click',(e)=>{e.preventDefault();toast('Enlace de ejemplo: esta competición es inventada.');}));
-  $$('[data-nolink]',f).forEach((x)=>x.addEventListener('click',()=>toast('El organizador aún no ha publicado este enlace.')));
+/* B2 · razones cortas */
+const GW={c:'correr',f:'la fuerza',r:'la resistencia muscular',e:'los ergómetros',a:'aguantar el ritmo al final'};
+function razones(c){
+  const R=[];
+  const parts=KEYS.map((k)=>({k,v:(c.w[k]-MEAN[k])*PROF.nota[k],dw:c.w[k]-MEAN[k],n:PROF.nota[k]})).filter((x)=>Math.abs(x.dw)>.012).sort((x,y)=>Math.abs(y.v)-Math.abs(x.v)).slice(0,3);
+  const what=(x)=>x.k==='c'?`${kmF(c.m)}${NB}km de carrera`:x.k==='a'?`Unos ${c.dur} min de prueba`:x.k==='f'?`${c.cnt.F} estaciones de fuerza`:x.k==='r'?`${c.cnt.R} estaciones de resistencia`:`${c.cnt.E} de ergómetro`;
+  parts.forEach((x)=>{
+    const strong=x.n>0, more=x.dw>0;
+    R.push({good:x.v>0,t:`${what(x)}: ${more?'más':'menos'} que la media, ${strong?'y '+GW[x.k]+' es tu punto fuerte':'y '+GW[x.k]+' no es tu punto fuerte'}`});
+  });
+  R.push({good:PROF.nivel>=.5,t:`Tu nivel pesa la mitad${PROF.nivel>=.75?' y es alto':PROF.nivel>=.5?' y es medio':' y te resta'}`});
+  return R;
 }
+
+function whyD(c,a){
+  const NB=[['Carrera','c','carrera'],['Fuerza','f','fuerza'],['Resistencia muscular','r','resistencia'],['Ergómetros','e','ergometros'],['Ritmo al final','a','ritmo']];
+  const nv=PROF.nivelP!=null?PROF.nivelP:PROF.nivel*100, base=25+.75*nv;
+  let ok=0,ko=0;
+  const rows=NB.map(([n,k,ic])=>{const v=PROF.nota[k],b=Math.min(100,Math.max(0,nv+12*v)),w=25+.75*b;
+    const rel=(c.w[k]-MEAN[k])/MEAN[k], line=Math.min(98,Math.max(10,base+40*rel));
+    const d=w-line, lab=d>=4?'Te sobra':d<=-4?'Te falta':'Justo';
+    if(d>=4)ok++;else if(d<=-4)ko++;
+    const dem=rel>.15?'pide mucho':rel<-.15?'pide poco':'pide lo normal';
+    return `<div class="pb wd"><div class="pb-r"><span class="pi ${ic}" aria-hidden="true"></span><span class="pn">${n}</span><span class="pl${d>=4?' up':d<=-4?' dn':''}">${lab}</span></div><div class="pt${d<=-4?' lo':''}" role="img" aria-label="${n}: esta prueba ${dem}; ${lab.toLowerCase()}"><i style="width:${w.toFixed(1)}%"></i><b style="left:${line.toFixed(1)}%"></b></div></div>`;}).join('');
+  const AF={A:'alta',M:'media',B:'baja'}[a.t];
+  const lv=PROF.nivel>=.75?'alto':PROF.nivel>=.5?'medio':'bajo';
+  return `<details class="wy wd-box"><summary><span class="wc-h"><span class="wy-t">Por qué te encaja</span><span class="wc-v">Afinidad ${AF}</span></span><span class="wy-ch" aria-hidden="true"></span></summary>
+  <div class="wd-list">${rows}</div>
+  <div class="pc-f wd-f"><span class="wd-k"><b></b>Lo que pide esta carrera</span><span class="wd-k"><i></i>Tú</span></div>
+  </details>`;
+}
+
+let FCAT=0, FI=-1;
+function icsFor(c){
+  const f=(d)=>d.toISOString().slice(0,10).replace(/-/g,'');
+  const end=new Date((c.d2||c.d).getTime()+864e5);
+  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//XLED//ES','BEGIN:VEVENT',`UID:sledox-${c.i}@sledox`,`DTSTART;VALUE=DATE:${f(c.d)}`,`DTEND;VALUE=DATE:${f(end)}`,`SUMMARY:${c.n}`,`LOCATION:${c.sede}, ${c.c}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  return URL.createObjectURL(new Blob([body],{type:'text/calendar'}));
+}
+function tkBlock(c){
+  const s=tkState(c);if(!s)return '';
+  const t=TK[c.n], L=c.links||{}, mine=catsOf(c)[myCatIdx(c)].n;
+  const at=`<span class="tk-at">Comprobado hoy a las ${t.at||'9:15'}</span>`;
+  const M={
+    pronto:['neu','Aún no a la venta','HYROX todavía no ha abierto las inscripciones de esta sede.',`<button type="button" class="btn" data-follow="${c.i}">${SVGI(IC.bell,18)}Avísame cuando salgan</button>`],
+    agotada:['bad','Agotada','Se agotaron. A veces vuelven a salir plazas semanas después, y duran poco.',`<button type="button" class="btn" data-follow="${c.i}">${SVGI(IC.bell,18)}Avísame si vuelven</button>`],
+    sigues:['neu','Te avisamos',`Vigilamos tus categorías: ${esc(myCatsTxt())}.`,`<button type="button" class="btn ghost" data-follow="${c.i}">Ver aviso</button>`],
+    vuelven:['good','¡Hay plazas para ti!',`Han salido plazas de ${esc((t.cats||[]).filter((x)=>MYC.has(x)).join(', '))}. Vuelan rápido.`,`<a class="btn" href="${esc(L.i||'https://hyrox.com/')}" target="_blank" rel="noopener">A por tu plaza${SVGI(IC.ext,16)}</a>`],
+    otras:['warn','Hay plazas, pero no de las tuyas',`Han salido plazas de ${esc((t.cats||[]).join(', '))}. Tus categorías: ${esc(myCatsTxt())}.`,`<button type="button" class="btn ghost" data-follow="${c.i}">Avísame si salen de las mías</button>`]
+  }[s];
+  return `<section class="tkb ${M[0]}" aria-live="polite"><div class="tkb-h">${SVGI(IC.ticket,18)}<span>Entradas</span></div><b>${M[1]}</b><span>${M[2]}</span>${s==='agotada'||s==='pronto'?'':at}${M[3]}</section>`;
+}
+function openComp(i,keep){
+  const c=C[i], f=$('#ficha'), a=afin(c), y0=f.scrollTop, wasOn=f.classList.contains('on')&&FI===i;
+  const cats=catsOf(c);
+  if(!keep||FI!==i)FCAT=myCatIdx(c);FI=i;if(FCAT>=cats.length)FCAT=0;
+  const my=myCatIdx(c), cat=cats[FCAT];
+  const L=c.links||{}, ex=!c.real;
+  const insc=ex?'#':L.i, web=ex?'#':L.f, ig=ex?null:L.ig;
+  const n=c.st.length;
+  const s=tkState(c);
+  /* barra fija (A1) */
+  let barBtn;
+  if(s==='pronto')barBtn=`<button type="button" class="btn" data-follow="${i}">Avísame cuando salgan</button>`;
+  else if(s==='agotada'||s==='otras')barBtn=`<button type="button" class="btn" data-follow="${i}">Avísame si vuelven</button>`;
+  else if(s==='sigues')barBtn=`<button type="button" class="btn ghost" data-follow="${i}">${SVGI(IC.check,18,2.6)}Te avisamos</button>`;
+  else if(s==='vuelven')barBtn=`<a class="btn" href="${esc(L.i||'https://hyrox.com/')}" target="_blank" rel="noopener">A por tu plaza</a>`;
+  else if(insc)barBtn=`<a class="btn" href="${esc(insc)}" target="_blank" rel="noopener">Inscríbete</a>`;
+  else barBtn=`<button type="button" class="btn" data-save="${i}">${SAVED.has(i)?'Te avisamos':'Avísame cuando abran'}</button>`;
+  const barL=s==='agotada'?'Agotada':s==='pronto'?'Aún no a la venta':(!insc&&!s)?'Inscripciones aún cerradas':prTxt(cat)+(cat.pr&&cat.pr.u?` <small>${cat.pr.u}</small>`:'');
+  f.innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Volver" data-close="ficha">${SVGI(IC.back)}</button>${c.real?'<span class="rk">★ Ranking</span>':''}<button type="button" class="ico" data-save="${i}" aria-pressed="${SAVED.has(i)}" aria-label="${SAVED.has(i)?'Quitar de guardadas':'Guardar'}">${SVGI(IC.save)}</button></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><p class="fdate">${esc(fechaC(c))}</p><h1>${esc(c.n)}</h1><p class="small" style="font-size:14px"><b style="color:var(--fg)">${esc(c.c)}</b> · ${esc(c.sede)} · a ${kmTo(c)}${NB}km</p></div>
+  <div class="kv2"><div><span>Precio</span><b>${prTxt(cat)}</b><small>${esc(cat.n)}${cat.pr&&cat.pr.u?' · '+cat.pr.u:''}</small></div><div><span>Carrera</span><b>${kmF(c.m)}${NB}km</b><small>${n} estaciones</small></div><button type="button" class="afbtn" id="f-why"><span>Afinidad</span>${a?`<b class="af ${a.t}">${stars(a.t)}${AFN[a.t]}</b>`:`<b class="af N">${stars('N')}—</b>`}<em class="afmore af ${a?a.t:'N'}">${a?'Ver por qué':'Calcúlala'}<i aria-hidden="true">›</i></em></button></div>
+  ${tkBlock(c)}
+  ${a?'':`<button type="button" class="cta" data-form><span class="dot" aria-hidden="true">${KB(false)}</span><span style="flex:1"><b>Calcula tu afinidad</b><span>Añade tus marcas o contesta 2 minutos de preguntas y te decimos cuánto te encaja.</span></span></button>`}
+  <section style="display:flex;flex-direction:column;gap:10px"><h2>Categoría, precio y pesos</h2>
+    <div class="chips fcats" role="group" aria-label="Categoría">${cats.map((x,k)=>`<button type="button" class="chip" data-fcat="${k}" aria-pressed="${k===FCAT}">${k===FCAT?SVGI(IC.check,14,3):''}${esc(x.n)}${k===my?' · Tu categoría':''}</button>`).join('')}</div>
+    <div class="catsum"><b>${esc(cat.n)}</b><span>${prTxt(cat)}${cat.pr&&cat.pr.u?' '+cat.pr.u:''}</span></div>
+    <p class="route">${SVGI('<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',18)}<span><b>${n} × ${runTxt(c)} de carrera</b> + ${n} estaciones</span></p>
+    <div>${c.st.map((s2,k)=>`<div class="st"><span class="t num">${k+1}</span>${STPIC[s2[0]]?ico(STPIC[s2[0]],22,1.8,'pic'):'<span style="width:22px"></span>'}<span style="flex:1;font-weight:600">${esc(s2[0])}<span class="small" style="display:block">${esc(s2[1])}</span></span><b class="kg">${esc(kgTxt(s2[0],cat))}</b></div>`).join('')}</div>
+    </section>
+  <div class="info">
+    <div><span>Organiza</span><b style="font-weight:600">${esc(c.org)}</b></div>
+    <div><span>Lugar</span><b style="font-weight:600">${esc(c.sede)}, ${esc(c.c)} (${esc(c.pv)})</b></div>
+  </div>
+  <div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}" target="_blank" rel="noopener">${SVGI(IC.route)}Cómo llegar</a><button type="button" id="f-share">${SVGI(IC.share)}Compartir</button></div>
+  <p class="links2">${web?`<a href="${esc(web)}" target="_blank" rel="noopener">Web oficial${SVGI(IC.ext,14)}</a>`:''}${ig?`<a href="${esc(ig)}" target="_blank" rel="noopener">Instagram${SVGI(IC.ext,14)}</a>`:''}</p>
+  ${c.real?`<p class="small">${c.precio?'«Desde» es el precio más bajo publicado. ':'El organizador aún no ha publicado el precio. '}Fechas de la web oficial o de calendarios públicos; confírmalas antes de inscribirte.</p>`:''}
+  <div class="fbar"><span class="fb-l"><small>${esc(cat.n)}</small><b>${barL}</b></span>${barBtn}</div>`;
+  if(keep&&wasOn)f.scrollTop=y0;else{f.classList.add('on');f.scrollTop=0;}
+  {const cs=f.querySelector('.fcats'),sel=cs&&cs.querySelector('[aria-pressed=true]');if(sel)cs.scrollLeft=Math.max(0,sel.offsetLeft-cs.offsetLeft-18);}
+  $$('[data-fcat]',f).forEach((b)=>b.addEventListener('click',()=>{FCAT=Number(b.dataset.fcat);openComp(i,true);}));
+  $$('a[href="#"]',f).forEach((x)=>x.addEventListener('click',(e)=>{e.preventDefault();toast('Enlace de ejemplo: esta competición es inventada.');}));
+  $('#f-why').addEventListener('click',()=>{if(!a){openForm();return;}sheet(`<div class="sh-h"><div><h3>Por qué te encaja</h3><p class="wc-v" style="margin:4px 0 0">Afinidad ${({A:'alta',M:'media',B:'baja'})[a.t]}</p></div><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>`+whyD(c,a).replace('<details class="wy wd-box"','<details open class="wy wd-box"'));});
+  $('#f-share').addEventListener('click',async()=>{const d={title:c.n,text:`${c.n} · ${fechaC(c)} · ${c.c}`,url:location.href.split('#')[0]};try{if(navigator.share){await navigator.share(d);return;}await navigator.clipboard.writeText(d.text+' '+d.url);toast('Enlace copiado.');}catch(e){}});
+}
+
+function drawMyCats(){
+  const box=$('#p-mycats');if(!box)return;
+  box.querySelector('.mc-v').textContent=myCatsTxt();
+  box.querySelector('.mc-list').innerHTML=MYC_ALL.map((x)=>`<label class="ckrow"><input type="checkbox" value="${x}"${MYC.has(x)?' checked':''}><span>${x}</span></label>`).join('');
+}
+$('#p-mycats').addEventListener('change',(e)=>{const x=e.target;if(!x.matches('input[type=checkbox]'))return;if(x.checked)MYC.add(x.value);else MYC.delete(x.value);$('#p-mycats .mc-v').textContent=myCatsTxt();drawComps();});
 
 /* ---------- formulario de afinidad ---------- */
 const PREF=[['Correr','c'],['Cargar peso','f'],['WOD intenso','r'],['Ergómetros (remo, SkiErg, bici)','e']];
@@ -832,9 +1094,10 @@ document.addEventListener('click',(e)=>{
 });
 $('#a-back').addEventListener('click',()=>{$('#a-rev').style.display='none';$('#a-pick').style.display='flex';});
 
-/* ---------- ranking ---------- */
+/* ---------- ranking (V1.0 · propuestas agentes 17-dic) ---------- */
 const RF={tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''};
 const pag={n:0}, open={id:null};let ROWS=[];
+const nfa=new Intl.NumberFormat('es-ES',{useGrouping:'always'});
 const isReg=(s)=>s&&s[0]!=='~';
 const pname=(s)=>isReg(s)?s:s.slice(1);
 const iniTxt=(s)=>pname(s).split('').join('. ')+'.';
@@ -844,96 +1107,290 @@ function pass(pr,niv,mod){
   if(mod!==null&&RF.mod&&(RF.mod==='DX'?mod==='I':mod!==RF.mod))return false;
   return true;
 }
-function build(){
-  const groups=new Map();
-  if(RF.tipo==='ind'){
-    const pv=RF.pv===''?-2:Number(RF.pv), ag=RF.ag===''?-2:Number(RF.ag);
+function build(rf){
+  const F=rf||RF, groups=new Map();
+  const ps=(pr,niv,mod)=>{if(F.pr!==''&&pr!==Number(F.pr))return false;if(F.niv&&niv!==F.niv)return false;if(mod!==null&&F.mod&&(F.mod==='DX'?mod==='I':mod!==F.mod))return false;return true;};
+  if(F.tipo==='ind'){
+    const pv=F.pv===''?-2:Number(F.pv), ag=F.ag===''?-2:Number(F.ag);
     for(const m of D.M){
       const p=D.P[m[0]];
-      if(RF.sexo&&p[1]!==RF.sexo)continue;
+      if(F.sexo&&p[1]!==F.sexo)continue;
       if(pv>-2&&D.PV[m[0]]!==pv)continue;
       if(ag>-2&&D.PA[m[0]]!==ag)continue;
-      if(!pass(m[1],m[5],m[4]))continue;
+      if(!ps(m[1],m[5],m[4]))continue;
       let g=groups.get(m[0]);if(!g){g=[];groups.set(m[0],g);}g.push(m);
     }
   }else{
     for(const x of D.X){
-      if(!pass(x[3],x[6],null))continue;
+      if(!ps(x[3],x[6],null))continue;
       let g=groups.get(x[0]);if(!g){g=[];groups.set(x[0],g);}g.push(x);
     }
   }
   const rows=[];
-  for(const [id,ms] of groups){ms.sort((a,b)=>b[8]-a[8]);rows.push({id,v:ms[0][8],ms,top:[ms[0]],d:RF.tipo==='ind'&&ms[0][4]!=='I'});}
+  for(const [id,ms] of groups){ms.sort((a,b)=>b[8]-a[8]);rows.push({id,v:ms[0][8],ms,top:[ms[0]],d:F.tipo==='ind'&&ms[0][4]!=='I'});}
   rows.sort((a,b)=>b.v-a.v);
-  let pos=0;rows.forEach((r,i)=>{if(i===0||r.v!==rows[i-1].v)pos=i+1;r.pos=pos;r.txt=nf.format(r.v);});
+  let pos=0;rows.forEach((r,i)=>{if(i===0||r.v!==rows[i-1].v)pos=i+1;r.pos=pos;r.txt=nfa.format(r.v);});
   return rows;
 }
 const regRow=(r)=>RF.tipo==='ind'?D.P[r.id][2]===1:(isReg(r.ms[0][1])&&isReg(r.ms[0][2]));
 const isMe=(r)=>RF.tipo==='ind'?r.id===ME:(r.ms[0][1]===D.P[ME][0]||r.ms[0][2]===D.P[ME][0]);
-function markTxt(m){return RF.tipo==='ind'?[D.CAT[m[3]],D.EV[m[2]],hms(m[7])].concat(m[6]?['con '+(isReg(m[6])?m[6]:iniTxt(m[6]))]:[]).join(' · '):[D.CAT[m[5]],D.EV[m[4]],hms(m[7])].join(' · ');}function markShort(m){return RF.tipo==='ind'?[D.CAT[m[3]],D.PR[m[1]],hms(m[7])].join(' · '):[D.CAT[m[5]],D.PR[m[3]],hms(m[7])].join(' · ');}
+/* categorías con un solo formato y concordancia (R7, R25) */
+function catFix(c){return String(c).replace('Dobles mixto','Dobles mixtos').replace('Parejas mixto','Parejas mixtas');}
+function catShort(c){
+  c=String(c);const pro=/^Pro |Pro$|Élite|Elite/.test(c)?(/Élite|Elite/.test(c)?'Élite':'Pro'):'';
+  const sx=/mixto/.test(c)?'mixtos':/mujeres/.test(c)?'M':'H';
+  const mod=/Dobles|Parejas/.test(c)?(/Parejas/.test(c)?'Parejas':'Dobles'):'';
+  if(mod==='Parejas'&&sx==='mixtos')return [pro,'Parejas mixtas'].filter(Boolean).join(' · ');
+  return [pro,(mod?mod+' ':'')+sx].filter(Boolean).join(' · ');
+}
+const evName=(e)=>String(D.EV[e]).replace(/ \(temp.*\)/,'');
+const mEv=(m)=>RF.tipo==='ind'?m[2]:m[4], mCat=(m)=>RF.tipo==='ind'?m[3]:m[5], mPr=(m)=>RF.tipo==='ind'?m[1]:m[3];
+/* puntos ⇄ tiempo con la misma tabla (no cambia el método) */
+function tFor(ev,cat,pts){const k=D.T[ev+'|'+cat];if(!k||!k[1])return null;return ((pts**(1/1.8))-k[0])/k[1];}
+function secsFor(m,gain){const ev=mEv(m),cat=mCat(m);const a=tFor(ev,cat,m[8]),b=tFor(ev,cat,m[8]+gain);if(a==null||b==null)return null;return Math.max(1,Math.round(Math.abs(a-b)));}
+const durTxt=(s)=>s<60?`${s} s`:`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const LK='<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
-function rowHTML(r){
+const RI={up:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',filt:'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',q:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'};
+const rsvg=(k,w=18,sw=2.3)=>`<svg class="i" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RI[k]}</svg>`;
+const MEDAL=['','oro','plata','bronce'];
+function rowLabel(r,reg,me){
+  const m=r.top[0];
+  let who;
+  if(RF.tipo==='ind')who=reg?D.P[r.id][0]:'Atleta sin registrar';
+  else who='Pareja: '+[r.ms[0][1],r.ms[0][2]].map((s)=>isReg(s)?s:'sin registrar').join(' y ');
+  return `Puesto ${r.pos}${r.pos<=3?', '+MEDAL[r.pos]:''}${me?', tú':''}. ${who}. ${r.v} puntos. ${D.PR[mPr(m)]}, ${catFix(D.CAT[mCat(m)])}${reg?', '+hms(m[7]).replace(/:/g,' '):''}${r.d?', marca en dobles':''}.${reg?' Toca para ver sus marcas.':' Toca si es tu puesto.'}`;
+}
+function rowHTML(r,prev){
   const me=isMe(r), reg=me||regRow(r), top=r.pos<=3?' top3 p'+r.pos:'';
-  const D_=r.d?'<span class="D" title="Dobles" aria-label="Dobles">D</span>':'';
+  const D_=r.d?'<span class="D" aria-hidden="true">D</span>':'';
+  const TU=me?'<span class="tu">TÚ</span>':'';
+  const tie=prev&&prev.pos===r.pos;
   let av,nm;
   if(RF.tipo==='ind'){
     const p=D.P[r.id];
     av=reg?`<span class="av">${esc(ini(p[0]))}</span>`:`<span class="av lock" aria-hidden="true">${LK}</span>`;
-    nm=reg?`<span>${esc(p[0])}</span>${D_}${me?'<span class="ac" style="font-size:11px;letter-spacing:.1em">TÚ</span>':''}`:`<span class="fog" aria-label="Sin registrar">${esc(p[0].split('').join('. '))}.</span>${D_}`;
+    nm=reg?`<span class="nm"><span class="n1">${esc(p[0])}</span>${D_}${TU}</span>`:`<span class="nm"><span class="n1 fog">${esc(p[0].split('').join('. '))}.</span>${D_}</span>`;
   }else{
     const x=r.ms[0], a=x[1], b=x[2];
     const one=(s)=>isReg(s)?`<span class="av">${esc(ini(s))}</span>`:`<span class="av lock">${LK}</span>`;
     av=`<span class="av2">${one(a)}${one(b)}</span>`;
-    const nmP=(s)=>isReg(s)?`<span>${esc(s)}</span>`:`<span class="fog">${esc(pname(s).split('').join('. '))}.</span>`;
-    nm=`${nmP(a)}<span style="color:var(--dim);font-weight:500">&amp;</span>${nmP(b)}${me?'<span class="ac" style="font-size:11px;letter-spacing:.1em">TÚ</span>':''}`;
+    const nmP=(s,amp)=>`<span class="n1${isReg(s)?'':' fog'}">${amp?'&amp; ':''}${esc(isReg(s)?s:pname(s).split('').join('. ')+'.')}</span>`;
+    nm=`<span class="nm nm2">${nmP(a)}${nmP(b,true)}</span>${TU?`<span class="nm">${TU}</span>`:''}`;
   }
-  const sub=reg?esc(markShort(r.top[0])):'Sin registrar';
-  const ptsH=reg?`<span class="pts">${r.txt}</span>`:`<span class="pts fog">${r.txt}</span>`;
-  const li=`<li class="row${top}${me?' me':''}${reg?' btnrow':''}" ${reg?`tabindex="0" role="button" aria-expanded="${open.id===r.id}" data-row="${r.id}"`:''}><span class="pos">${pad(r.pos)}</span>${av}<span class="who"><span class="nm">${nm}</span><span class="sub">${sub}</span></span>${ptsH}</li>`;
+  const m=r.top[0];
+  const sub=reg?`${esc(D.PR[mPr(m)])} · ${esc(catShort(D.CAT[mCat(m)]))}`:(RF.tipo==='par'&&(isReg(r.ms[0][1])||isReg(r.ms[0][2]))?`${esc([r.ms[0][1],r.ms[0][2]].filter((s)=>!isReg(s)).map(iniTxt)[0]||'')} sin registrar`:`Sin registrar · ${esc(D.PR[mPr(m)])}`);
+  const right=`<span class="rt"><span class="pts">${r.txt}</span>${reg?`<span class="tm">${hms(m[7])}</span>`:''}</span>`;
+  const attrs=reg?`tabindex="0" role="button" aria-expanded="${open.id===r.id}" data-row="${r.id}"`:`tabindex="0" role="button" data-lockrow="${r.id}"`;
+  const li=`<li class="row${top}${me?' me':''}${reg?' btnrow':' lockrow'}" ${attrs} aria-label="${esc(rowLabel(r,reg,me))}"><span class="pos${tie?' eq':''}">${tie?'=':(r.pos<10?pad(r.pos):nfa.format(r.pos))}</span>${av}<span class="who">${nm}<span class="sub">${sub}</span></span>${right}</li>`;
   if(!(reg&&open.id===r.id))return li;
-  const lst=r.ms.map((m)=>`<div><span>${esc(markTxt(m))}</span><b>${nf.format(m[8])}</b></div>`).join('');
-  return li+`<li class="det"><div><span>${r.ms.length===1?'1 marca':r.ms.length+' marcas'}</span></div>${lst}</li>`;
+  const lst=r.ms.map((mm,k)=>{
+    const ev=evName(mEv(mm)).replace(/\(temp\. (\d+)\/(\d+)\)/,'$1/$2');
+    const partner=RF.tipo==='ind'&&mm[6]?` · con ${esc(isReg(mm[6])?mm[6]:iniTxt(mm[6]))}${me&&!isReg(mm[6])?` <button type="button" class="inv" data-invite="${esc(iniTxt(mm[6]))}">Invítale</button>`:''}`:'';
+    return `<div class="mk2${k===0?' cnt':''}"><span class="mk-l"><b>${esc(ev)}</b><span>${hms(mm[7])} · ${esc(catFix(D.CAT[mCat(mm)]))}${partner}</span></span><span class="mk-r">${k===0?'<em>Cuenta</em>':''}<b>${nfa.format(mm[8])}</b></span></div>`;
+  }).join('');
+  return li+`<li class="det det2"><p class="det-h">${r.ms.length===1?'1 marca':r.ms.length+' marcas · cuenta la mejor'}</p>${lst}</li>`;
 }
+/* separadores de empate y motivación sobre tu fila (R5) */
+function tieInfo(view){const cnt=new Map();view.forEach((r)=>cnt.set(r.pos,(cnt.get(r.pos)||0)+1));return cnt;}
 function draw(){
   const q=norm(RF.q.trim());
   const view=q?ROWS.filter((r)=>{if(!(isMe(r)||regRow(r)))return false;const n=RF.tipo==='ind'?D.P[r.id][0]:r.ms[0][1]+' '+r.ms[0][2];return norm(n).includes(q);}):ROWS;
   const pages=Math.max(1,Math.ceil(view.length/50));pag.n=Math.max(0,Math.min(pag.n,pages-1));
-  const s=pag.n*50;
-  $('#r-list').innerHTML=view.slice(s,s+50).map(rowHTML).join('');
-  $('#r-pag').textContent=view.length?`${nf.format(s+1)}–${nf.format(Math.min(view.length,s+50))} de ${nf.format(view.length)}`:'—';
-  $$('[data-pg]').forEach((b)=>{b.disabled=b.dataset.pg==='-1'?pag.n<=0:pag.n>=pages-1;});
-  $('#r-msg').textContent=view.length?'':(q?'Solo se puede buscar a atletas registrados. Nadie con ese nombre cumple estos filtros.':'Nadie cumple estos filtros.');
+  const s=pag.n*50, slice=view.slice(s,s+50), cnt=tieInfo(view);
+  let h='';
+  slice.forEach((r,k)=>{
+    const prev=k>0?slice[k-1]:(s>0?view[s-1]:null);
+    const n=cnt.get(r.pos)||1;
+    if(isMe(r)&&!q){const g=gainLine(r);if(g)h+=`<li class="gainhd">${g}</li>`;}
+    h+=rowHTML(r,prev);
+  });
+  if(pag.n>0&&view.length)h=`<li class="rtop"><span>#${nfa.format(s+1)}–${nfa.format(Math.min(view.length,s+50))}</span><button type="button" data-pg="-1" aria-label="Puestos anteriores">‹ Anteriores</button><button type="button" class="go1" data-pgtop>${rsvg('up',16)}Ir al nº 1</button></li>`+h;
+  $('#r-list').innerHTML=h;
+  $('#r-pag').textContent=view.length?`Puestos ${nfa.format(s+1)}–${nfa.format(Math.min(view.length,s+50))} de ${nfa.format(view.length)}`:'';
+  $('#r-pager').hidden=pages<=1;
+  $$('[data-pg]').forEach((b)=>{b.disabled=b.dataset.pg==='-1'?pag.n<=0:pag.n>=pages-1;b.setAttribute('aria-disabled',b.disabled);});
+  if(view.length)$('#r-msg').innerHTML='';
+  else if(q)$('#r-msg').innerHTML=`<div class="rempty"><b>No encontramos a «${esc(RF.q.trim())}»</b><span>Puede que aún no se haya registrado y salga con sus iniciales.</span><button type="button" class="btn ghost" data-invite="">Invítale a XLED</button></div>`;
+  else $('#r-msg').innerHTML=`<div class="rempty"><b>Nadie cumple estos filtros</b><button type="button" class="btn ghost" data-rclear>Quitar filtros</button></div>`;
+  meBarCheck();
 }
+function gainLine(r){
+  const i=ROWS.indexOf(r);if(i<0)return '';
+  const tied=ROWS.filter((x)=>x.v===r.v).length-1;
+  const sec=secsFor(r.top[0],1);
+  if(tied>=1)return `Con <b>1 punto más</b> dejas atrás a <b>${nfa.format(tied)}</b> ${RF.tipo==='ind'?'atletas':'parejas'}`;
+  const up=ROWS.slice(0,i).reverse().find((x)=>x.v>r.v);if(!up)return '';
+  const need=up.v-r.v, s2=secsFor(r.top[0],need);
+  return `Te faltan <b>${need} pts</b> para el puesto #${nfa.format(up.pos)}`;
+}
+/* siguiente corte (R1) */
+const CUTS=[50,25,10,5,1];
+function nextCut(r){
+  const N=ROWS.length, pct=Math.max(1,Math.ceil(r.pos/N*100));
+  const cut=CUTS.find((c)=>c<pct&&c<=pct-1);if(!cut)return null;
+  const lim=Math.floor(N*cut/100);if(lim<1)return null;
+  const row=ROWS[lim-1];const need=Math.max(1,row.v-r.v+(row.pos<=lim?0:1));
+  const prevCut=[...CUTS].reverse().find((c)=>c>=pct)||100;const limP=Math.max(1,Math.floor(N*prevCut/100));
+  const lowV=ROWS[Math.min(N-1,limP-1)].v;
+  const prog=Math.max(4,Math.min(96,Math.round((r.v-lowV)/Math.max(1,(r.v+need)-lowV)*100)));
+  return {cut,need,secs:secsFor(r.top[0],need),prog};
+}
+function ctxLabel(){
+  if(RF.tipo==='par')return 'Tu puesto en parejas mixtas';
+  const parts=[];
+  if(RF.sexo)parts.push(RF.sexo==='M'?'entre hombres':'entre mujeres');
+  if(RF.pv!=='')parts.push(D.PROV[Number(RF.pv)]);
+  if(RF.ag!=='')parts.push(D.AG[Number(RF.ag)]+' años');
+  if(RF.pr!=='')parts.push(D.PR[Number(RF.pr)]);
+  if(RF.niv)parts.push(RF.niv==='P'?'Pro':'Open');
+  return parts.length?'Tu puesto '+parts.join(' · '):'Tu puesto en España';
+}
+function scopePos(o){const rows=build(Object.assign({},RF,{q:''},o));const r=rows.find((x)=>x.id===ME);return r?{pos:r.pos,n:rows.length}:null;}
 function hero(){
   const i=ROWS.findIndex(isMe), h=$('#r-hero');
-  const lab=RF.tipo==='ind'?'Tu posición':'Tu pareja mixta';
+  h.classList.toggle('none',i<0);
   if(i<0){
-    const why=RF.tipo==='par'?'No tienes marcas en dobles mixto.':'Tu marca no cumple estos filtros.';
-    h.innerHTML=`<div class="hero-top"><div><p class="eye">${lab}</p><p class="big">—</p></div><div class="side"><span>de ${nf.format(ROWS.length)} ${RF.tipo==='ind'?'atletas':'parejas'}</span></div></div><div class="hero-bot"><span>${why}</span></div>`;return;
+    const par=RF.tipo==='par';
+    h.innerHTML=`<p class="eye">${esc(ctxLabel())}</p><p class="none-t">${par?'Aún no tienes marcas en parejas mixtas':'No sales en esta lista'}</p><p class="small">${nfa.format(ROWS.length)} ${par?'parejas':'atletas'} en esta lista.${par?'':' Tu marca no cumple estos filtros.'}</p><button type="button" class="btn ghost" data-rclear="all">${par?'Ver el ranking individual':'Ver mi puesto en España'}</button>`;
+    return;
   }
-  const r=ROWS[i], ahead=ROWS.slice(0,i).filter((x)=>!regRow(x)).length;
-  h.innerHTML=`<div class="hero-top"><div><p class="eye">${lab}</p><p class="big">#${nf.format(r.pos)}</p></div><div class="side"><span>Top <b style="font-size:20px;color:var(--fg)">${Math.max(1,Math.ceil(r.pos/ROWS.length*100))} %</b></span></div></div>
-  <div class="hero-bot"><span><strong>${r.txt}</strong> pts · ${esc(D.EV[r.top[0][RF.tipo==='ind'?2:4]].replace(/ \(temp.*\)/,''))}</span><button type="button" class="chip" id="r-me" style="background:var(--ac);border-color:var(--ac);color:var(--bg)">Ver mi puesto</button></div>`;
-  $('#r-me').addEventListener('click',()=>{pag.n=Math.floor(i/50);RF.q='';$('#r-q').value='';draw();setTimeout(()=>{const el=$('.row.me');if(el)el.scrollIntoView({block:'center',behavior:'smooth'});},30);});
+  const r=ROWS[i], N=ROWS.length, pct=Math.max(1,Math.ceil(r.pos/N*100)), m=r.top[0];
+  const nc=nextCut(r);
+  const showUp=RF.tipo==='ind'&&!RF.sexo&&RF.pv===''&&RF.ag===''&&RF.pr===''&&!RF.niv&&!RF.mod&&ST&&ST.up>0;
+  let chips='';
+  if(RF.tipo==='ind'&&!RF.sexo&&RF.pv===''&&RF.ag===''){
+    const a=scopePos({pv:String(D.PV[ME])}), b=scopePos({ag:String(D.PA[ME])}), c=scopePos({sexo:D.P[ME][1]});
+    chips=`<div class="scope">${c?`<button type="button" class="chip sc" data-scope="sexo">${D.P[ME][1]==='F'?'Mujeres':'Hombres'} <b>#${nfa.format(c.pos)}</b></button>`:''}${a?`<button type="button" class="chip sc" data-scope="pv">${esc(D.PROV[D.PV[ME]])} <b>#${nfa.format(a.pos)}</b></button>`:''}${b?`<button type="button" class="chip sc" data-scope="ag">${esc(D.AG[D.PA[ME]])} <b>#${nfa.format(b.pos)}</b></button>`:''}</div>`;
+  }
+  const partner=RF.tipo==='par'?(()=>{const x=r.ms[0];const o=x[1]===D.P[ME][0]?x[2]:x[1];return ` · con ${esc(isReg(o)?o:iniTxt(o))}`;})():'';
+  h.innerHTML=`<div class="hero-top"><div><p class="eye">${esc(ctxLabel())}</p><p class="big">#${nfa.format(r.pos)}</p><p class="of">de ${nfa.format(N)}</p></div><div class="side"><span>Top</span><b class="topv">${pct}&nbsp;%</b>${showUp?`<span class="up">▲ ${nfa.format(ST.up)} puestos</span>`:''}</div></div>
+  <button type="button" class="mymark" id="r-mymark"><span><b>${r.txt} pts</b> · ${esc(evName(mEv(m)))}${partner} · ${esc(catFix(D.CAT[mCat(m)]))}${r.d?' <span class="D">D</span>':''} · ${hms(m[7])}</span><span aria-hidden="true">›</span></button>
+  ${chips}
+  <div class="hero-btns"><button type="button" class="btn" id="r-me">Ver mi puesto</button><button type="button" class="btn ghost" data-story>${rsvg('share',18)}Compartir</button></div>`;
+  const goMe=(expand)=>{pag.n=Math.floor(i/50);RF.q='';$('#r-q').value='';$('#r-qbox').hidden=true;if(expand)open.id=r.id;draw();setTimeout(()=>{const el=$('.row.me');if(el)el.scrollIntoView({block:'center',behavior:'smooth'});},30);};
+  $('#r-me').addEventListener('click',()=>goMe(false));
+  $('#r-mymark').addEventListener('click',()=>goMe(true));
+  $$('[data-scope]',h).forEach((b)=>b.addEventListener('click',()=>{const k=b.dataset.scope;if(k==='sexo'){$$('[data-rs]').forEach((x)=>x.setAttribute('aria-pressed',x.dataset.rs===D.P[ME][1]));setR({sexo:D.P[ME][1]});}else{const v=String(k==='pv'?D.PV[ME]:D.PA[ME]);$('#r-'+k).value=v;setR({[k]:v});}}));
+}
+function chipsActive(){
+  const L=[];
+  if(RF.pr!=='')L.push(['pr',D.PR[Number(RF.pr)]]);
+  if(RF.niv)L.push(['niv',RF.niv==='P'?'Pro / Élite':'Open']);
+  if(RF.mod)L.push(['mod',{I:'Individual',D:'Dobles mismo sexo',X:'Dobles mixtos',DX:'Cualquier dobles'}[RF.mod]]);
+  if(RF.pv!=='')L.push(['pv',D.PROV[Number(RF.pv)]]);
+  if(RF.ag!=='')L.push(['ag',D.AG[Number(RF.ag)]+' años']);
+  $('#r-active').innerHTML=L.map(([k,t])=>`<button type="button" class="chip on" data-rx="${k}" aria-label="Quitar filtro ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`).join('');
+  $('#r-active').hidden=!L.length;
+  $('#r-fbtn-n').textContent=L.length?' · '+L.length:'';
+  return L.length;
 }
 function recalc(){
   ROWS=build();hero();draw();
-  const n=[RF.q,RF.pr,RF.niv,RF.mod,RF.pv,RF.ag].filter((x)=>x!=='').length;$('#r-nf').textContent=n?n+' activo'+(n>1?'s':''):'';
+  chipsActive();
   const ind=RF.tipo==='ind';
-  $('#r-sexo').style.display=ind?'':'none';['#r-modbox','#r-pvbox','#r-agbox'].forEach((s)=>{$(s).style.display=ind?'':'none';});
+  $('#r-sexo').style.display=ind?'contents':'none';['#r-modbox','#r-pvbox','#r-agbox'].forEach((s)=>{$(s).style.display=ind?'':'none';});
   $('#r-pvnote').hidden=!(ind&&(RF.pv!==''||RF.ag!==''));
-  $('#r-eye').textContent=ind&&RF.pv!==''?'Ranking · '+D.PROV[Number(RF.pv)]:'Ranking nacional · España';
+  $('#r-fs-go').textContent=`Ver ${nfa.format(ROWS.length)} ${ind?'atletas':'parejas'}`;
 }
 const setR=(o)=>{Object.assign(RF,o);pag.n=0;open.id=null;recalc();};
 $$('[data-rt]').forEach((b)=>b.addEventListener('click',()=>{$$('[data-rt]').forEach((x)=>x.setAttribute('aria-pressed',x===b));setR({tipo:b.dataset.rt});}));
 $$('[data-rs]').forEach((b)=>b.addEventListener('click',()=>{$$('[data-rs]').forEach((x)=>x.setAttribute('aria-pressed',x===b));setR({sexo:b.dataset.rs});}));
 let qt=null;$('#r-q').addEventListener('input',(e)=>{clearTimeout(qt);qt=setTimeout(()=>{RF.q=e.target.value;pag.n=0;draw();},200);});
+$('#r-qbtn').addEventListener('click',()=>{const bx=$('#r-qbox');bx.hidden=!bx.hidden;$('#r-qbtn').setAttribute('aria-expanded',!bx.hidden);if(!bx.hidden)$('#r-q').focus();else{RF.q='';$('#r-q').value='';pag.n=0;draw();}});
 ['pr','niv','mod','pv','ag'].forEach((k)=>$('#r-'+k).addEventListener('change',(e)=>setR({[k]:e.target.value})));
-$('#r-reset').addEventListener('click',()=>{['q','pr','niv','mod','pv','ag'].forEach((k)=>{$('#r-'+k).value='';});setR({q:'',pr:'',niv:'',mod:'',pv:'',ag:''});});
-$$('[data-pg]').forEach((b)=>b.addEventListener('click',()=>{pag.n+=Number(b.dataset.pg);draw();$('#r-list').scrollIntoView({block:'start'});}));
+const clearF=()=>{['q','pr','niv','mod','pv','ag'].forEach((k)=>{$('#r-'+k).value='';});$('#r-qbox').hidden=true;setR({q:'',pr:'',niv:'',mod:'',pv:'',ag:''});};
+$('#r-reset').addEventListener('click',clearF);
+$('#r-fbtn').addEventListener('click',()=>{$('#r-fs').classList.add('on');});
+$('#r-fs').addEventListener('click',(e)=>{if(e.target.closest('[data-fsx]'))$('#r-fs').classList.remove('on');});
+document.addEventListener('click',(e)=>{const b=e.target.closest('#v-ranking [data-pg],#v-ranking [data-pgtop]');if(!b||b.disabled)return;
+  if(b.hasAttribute('data-pgtop'))pag.n=0;else pag.n+=Number(b.dataset.pg);draw();
+  if(pag.n===0)$('#v-ranking').scrollTo?($('#v-ranking').scrollTop=0):0; $('#r-list').scrollIntoView({block:'start'});});
 const toggleRow=(t)=>{const r=t.closest('[data-row]');if(!r)return;const id=Number(r.dataset.row);open.id=open.id===id?null:id;draw();};
-$('#r-list').addEventListener('click',(e)=>toggleRow(e.target));
-$('#r-list').addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleRow(e.target);}});
+/* fila sin registrar: «¿Es tu puesto?» (R6) */
+function lockSheet(id){
+  const r=ROWS.find((x)=>x.id===id);if(!r)return;const m=r.top[0];
+  const ini_=RF.tipo==='ind'?iniTxt(D.P[id][0]):[r.ms[0][1],r.ms[0][2]].filter((s)=>!isReg(s)).map(iniTxt).join(' y ');
+  sheet(`<div class="sh-h"><h3>¿Es tu puesto?</h3><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>
+  <div class="lk-card"><span class="lk-pos">#${nfa.format(r.pos)}</span><span><b>${esc(ini_)} · ${r.txt} pts</b><small>${esc(evName(mEv(m)))} · ${esc(catFix(D.CAT[mCat(m)]))}</small></span></div>
+  <p class="small" style="font-size:14px">Este puesto sale de resultados públicos. Si es tuyo, regístrate y:</p>
+  <ul class="lk-ul"><li>sal con tu nombre en el ranking,</li><li>ve todas tus marcas y cuál te da los puntos,</li><li>comparte tu puesto en Instagram.</li></ul>
+  <button type="button" class="btn" id="lk-mine">Es mi puesto</button><button type="button" class="btn ghost" data-invite="${esc(ini_)}">¿Le conoces? Invítale</button>`,(S)=>{
+    S.querySelector('#lk-mine').addEventListener('click',()=>{
+      sheet(`<div class="sh-h"><h3>Comprobamos que es tuyo</h3><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div><p class="small" style="font-size:14px">Escribe tu tiempo exacto en ${esc(evName(mEv(m)))}. Así sabemos que la marca es tuya antes de poner tu nombre.</p><input class="ctl" inputmode="numeric" placeholder="h:mm:ss" aria-label="Tu tiempo exacto"><button type="button" class="btn" data-shx id="lk-ok">Seguir</button>`,(S2)=>{S2.querySelector('#lk-ok').addEventListener('click',()=>toast('Aquí empezaría el registro con tu marca ya vinculada.'));});
+    });
+  });
+}
+$('#r-list').addEventListener('click',(e)=>{if(e.target.closest('[data-invite]'))return;const l=e.target.closest('[data-lockrow]');if(l){lockSheet(Number(l.dataset.lockrow));return;}toggleRow(e.target);});
+$('#r-list').addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const l=e.target.closest('[data-lockrow]');if(l)lockSheet(Number(l.dataset.lockrow));else toggleRow(e.target);}});
+document.addEventListener('click',(e)=>{
+  const iv=e.target.closest('[data-invite]');
+  if(iv){e.stopPropagation();const who=iv.dataset.invite;const txt=`${who?who+', ':''}estás en el ranking nacional de carreras híbridas. Regístrate en XLED para que salga tu nombre: xled.app`;(async()=>{try{if(navigator.share){await navigator.share({text:txt});return;}await navigator.clipboard.writeText(txt);toast('Mensaje copiado. Pégalo en WhatsApp.');}catch(_){toast('Mensaje copiado. Pégalo en WhatsApp.');}})();return;}
+  const cl=e.target.closest('[data-rclear]');if(cl){if(cl.dataset.rclear==='all'){$$('[data-rs]').forEach((x)=>x.setAttribute('aria-pressed',x.dataset.rs===''));$$('[data-rt]').forEach((x)=>x.setAttribute('aria-pressed',x.dataset.rt==='ind'));RF.tipo='ind';RF.sexo='';}clearF();return;}
+  const rx=e.target.closest('[data-rx]');if(rx){const k=rx.dataset.rx;$('#r-'+k).value='';setR({[k]:''});return;}
+  const ri=e.target.closest('[data-rinfo]');if(ri)fillRinfo();
+  const rix=e.target.closest('#r-infox');if(rix){e.stopPropagation();RINFO_SEEN=true;rinfoState();}
+});
+/* «¿Qué es este ranking?»: tarjeta hasta la primera vez, luego icono (R3) */
+let RINFO_SEEN=false;
+function rinfoState(){$('#r-infocard').hidden=RINFO_SEEN;$('#r-infoq').hidden=!RINFO_SEEN;}
+function fillRinfo(){
+  RINFO_SEEN=true;rinfoState();
+  const box=$('#ri-case');if(!box||!BEST)return;
+  const m=D.M.filter((x)=>x[0]===ME).sort((a,b)=>b[8]-a[8])[0];if(!m){box.innerHTML='';return;}
+  const pts=m[8], sx=D.P[ME][1]==='F'?'mujeres':'hombres';
+  const eq=[];
+  for(const [pr,want] of [[0,'Open '+sx],[0,'Pro '+sx],[1,'Individual '+sx],[3,'Individual '+sx],[2,'Individual '+sx]]){
+    const key=Object.keys(D.T).reverse().find((k)=>{const [e,c]=k.split('|').map(Number);return EVPR[e]===pr&&D.CAT[c]===want;});
+    if(!key)continue;const [e,c]=key.split('|').map(Number);const t=tFor(e,c,pts);if(!t||t<300)continue;
+    eq.push(`<div class="eqr"><span>${esc(D.PR[pr])} · ${esc(want.replace(' '+sx,'').replace('Individual','Individual'))}</span><b>${hms(Math.round(t))}</b></div>`);
+    if(eq.length>=4)break;
+  }
+  box.innerHTML=`<div class="ri-case"><p class="eye">Tu caso</p><p><b>${esc(evName(m[2]))} · ${esc(catFix(D.CAT[m[3]]))} · ${hms(m[7])}</b> → <b class="ac">${nfa.format(pts)} pts</b></p>${eq.length?`<p class="small">Esos ${nfa.format(pts)} puntos valen lo mismo que:</p>${eq.join('')}`:''}</div>`;
+}
+/* barra fija «Tú» (R17) */
+function meBarCheck(){
+  const bar=$('#r-mebar'), v=$('#v-ranking');if(!bar||!v)return;
+  const i=ROWS.findIndex(isMe);
+  if(i<0||!v.classList.contains('on')){bar.classList.remove('on');return;}
+  const r=ROWS[i], vr=v.getBoundingClientRect();
+  const vis=(el)=>{if(!el)return false;const b=el.getBoundingClientRect();return b.bottom>vr.top+10&&b.top<vr.bottom-10;};
+  const show=!vis($('#r-hero'))&&!vis($('.row.me'));
+  bar.innerHTML=`<span class="mb-av" aria-hidden="true"></span><span class="mb-t"><b>Tú · #${nfa.format(r.pos)}</b> · ${r.txt} pts</span><span aria-hidden="true">${($('.row.me')&&$('.row.me').getBoundingClientRect().top<vr.top)?'↑':'↓'}</span>`;
+  bar.setAttribute('aria-label',`Ir a tu puesto, ${r.pos}`);
+  bar.classList.toggle('on',show);
+}
+$('#v-ranking').addEventListener('scroll',()=>meBarCheck(),{passive:true});
+$('#r-mebar').addEventListener('click',()=>{const b=$('#r-me');if(b)b.click();});
+/* story: elegir qué puesto compartir (R10) */
+let STSCOPE='es';
+function storyFill(){
+  if(!D||ME<0||!ST)return;
+  const all=build({tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''});
+  const sc={es:{},pv:{pv:String(D.PV[ME])},ag:{ag:String(D.PA[ME])}}[STSCOPE];
+  const rows=STSCOPE==='es'?all:build(Object.assign({tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''},sc));
+  const r=rows.find((x)=>x.id===ME);if(!r)return;
+  const pct=Math.max(1,Math.ceil(r.pos/rows.length*100)), m=r.top[0];
+  const lab={es:'Ranking nacional de carreras híbridas',pv:'Ranking de carreras híbridas · '+D.PROV[D.PV[ME]],ag:'Ranking de carreras híbridas · '+D.AG[D.PA[ME]]+' años'}[STSCOPE];
+  $('#s-eye').textContent=lab;
+  $('#s-pos').textContent='#'+nfa.format(r.pos);
+  $('#s-name').textContent=D.P[ME][0];
+  $('#s-line').innerHTML=`<b class="t" style="font-size:14px">${r.txt}</b> <span style="color:var(--muted)">pts</span> · <span class="ac">Top ${pct}&nbsp;%</span> <span style="color:var(--muted)">de ${nfa.format(rows.length)}</span>`;
+  $('#s-mark').textContent=`${evName(m[2])} · ${catFix(D.CAT[m[3]])} · ${hms(m[7])}`;
+  $('#s-up').innerHTML=STSCOPE==='es'&&ST.up>0?`▲ Subes ${nfa.format(ST.up)} puestos con ${esc(evName(m[2]))}`:'';
+  $$('[data-sts]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.sts===STSCOPE));
+  if(typeof fitPos==='function')fitPos();
+}
+$$('[data-sts]').forEach((b)=>b.addEventListener('click',()=>{STSCOPE=b.dataset.sts;storyFill();}));
+document.addEventListener('click',(e)=>{if(e.target.closest('[data-story]'))setTimeout(storyFill,0);});
+/* aviso de puntos en Competiciones (R11) */
+function rkBanner(){
+  const all=build({tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''});
+  const save=ROWS;ROWS=all;const r=all.find((x)=>x.id===ME);if(!r){ROWS=save;return;}
+  const nc=nextCut(r);ROWS=save;
+  const extra=$('#banner-g');if(extra)extra.innerHTML=nc?`A ${nfa.format(nc.need)} pts del Top ${nc.cut}&nbsp;%`:'';
+}
+
+document.addEventListener('click',(e)=>{if(e.target.closest('#ri-go'))setTimeout(()=>{const b=$('#r-me');if(b)b.click();},80);});
 
 /* ---------- perfil ---------- */
 let ST=null;
@@ -976,12 +1433,12 @@ function mensaje(){
   const pool=[
     {lab:'Ranking nacional',num:s.pc+' %',say:`Tienes más puntos que el ${s.pc} % de los atletas del ranking.`,sub:`Con tu marca de ${D.EV[best[2]].replace(/ \(temp.*\)/,'')}: ${hms(best[7])}.`},
     {lab:'Ranking · '+(s.sx==='F'?'Mujeres':'Hombres'),num:'Nº '+nf.format(s.posS),say:`¡Enhorabuena, ${first}! Eres ${s.sx==='F'?'la':'el'} nº ${nf.format(s.posS)} de ${s.sx==='F'?'las mujeres':'los hombres'} del ranking.`,sub:`Entre ${nf.format(s.nS)} atletas.`},
-    {lab:'Ranking · '+D.PROV[D.PV[ME]],num:'Nº '+nf.format(s.posP),say:`Eres ${s.sx==='F'?'la':'el'} nº ${nf.format(s.posP)} de ${D.PROV[D.PV[ME]]} entre los atletas registrados.`,sub:`${nf.format(s.nP)} atletas de tu provincia en Sledox.`}
+    {lab:'Ranking · '+D.PROV[D.PV[ME]],num:'Nº '+nf.format(s.posP),say:`Eres ${s.sx==='F'?'la':'el'} nº ${nf.format(s.posP)} de ${D.PROV[D.PV[ME]]} entre los atletas registrados.`,sub:`${nf.format(s.nP)} atletas de tu provincia en XLED.`}
   ];
   if(s.ms.length>1)pool.push({lab:'Constancia',num:String(s.ms.length),say:`Ya llevas ${s.ms.length} competiciones en el ranking${s.ms.some((m)=>m[4]!=='I')?', alguna en dobles':''}.`,sub:s.ms.map((m)=>D.EV[m[2]].replace(/ \(temp.*\)/,'')).join(' · ')});
   if(PROF){const rec=[...C].filter((c)=>(c.d2||c.d)>=TODAY&&(c.d-TODAY)/864e5<75).sort((a,b)=>afin(b).v-afin(a).v)[0];if(rec)pool.push({lab:'Hecha para ti',num:AFN[afin(rec).t],say:`${rec.n} encaja muy bien con tu perfil.`,sub:`${fechaC(rec)} · ${rec.c} · a ${kmTo(rec)} km.`,rec:rec.i});}
   const m=pool[Math.floor(Math.random()*pool.length)];
-  $('#msg').innerHTML=`<div class="top"><p class="logo" style="font-size:15px">SLEDO<b>X</b></p><span class="eye">Hoy</span></div>
+  $('#msg').innerHTML=`<div class="top"><p class="logo" style="font-size:15px"><b>X</b>LED</p><span class="eye">Hoy</span></div>
   <div style="display:flex;flex-direction:column;gap:18px"><span class="lab">${esc(m.lab)}</span><p class="num">${esc(m.num)}</p><p class="say">${esc(m.say)}</p><p class="small" style="font-size:14px">${esc(m.sub)}</p></div>
   <div style="display:flex;flex-direction:column;gap:10px"><p class="small" style="text-align:center">Este mensaje es solo de hoy</p>
   ${m.rec!=null?`<button type="button" class="btn" id="m-a">Ver competición</button>`:`<button type="button" class="btn" data-story id="m-a">Compartir</button>`}
@@ -991,7 +1448,7 @@ function mensaje(){
   $('#msg').classList.add('on');
   /* banner: distancia al siguiente corte */
   const tot=s.sorted.length, pct=Math.max(1,Math.ceil(s.pos/tot*100));
-  if(tot){$('#banner-t').innerHTML=`<b>Tienes ${nf.format(s.mine)} puntos. Estás entre el ${pct} % mejor de España.</b>`;$('#banner').style.setProperty('--bar',(100-pct)+'%');$('#banner').hidden=false;}else $('#banner').hidden=true;
+  if(tot){$('#banner-t').innerHTML=`<b>Tienes ${nf.format(s.mine)} puntos. Estás entre el ${pct}&nbsp;% mejor de España.</b>`;$('#banner').style.setProperty('--bar',(100-pct)+'%');$('#banner').hidden=false;}else $('#banner').hidden=true;
 }
 
 function refreshAll(){drawComps();perfil();if($('#v-ranking').classList.contains('on'))recalc();}
@@ -1002,12 +1459,12 @@ function enter(id){
   PROF=withNivel(FORMS[id]||PARC[id]||null);
   ST=stats();
   $('#hola').textContent='Hola, '+D.P[id][0].split(' ')[0];
-  CF.prov='';$('#c-prov').value='';
+  cfReset();
   Object.assign(RF,{tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''});pag.n=0;open.id=null;
   $$('[data-rt]').forEach((x)=>x.setAttribute('aria-pressed',x.dataset.rt==='ind'));$$('[data-rs]').forEach((x)=>x.setAttribute('aria-pressed',x.dataset.rs===''));
   ['q','pr','niv','mod','pv','ag'].forEach((k)=>{$('#r-'+k).value='';});
   $$('.layer').forEach((l)=>l.classList.remove('on'));$$('.view').forEach((v)=>{v.scrollTop=0;});$('#a-out').hidden=true;$('#a-err').hidden=true;
-  go('competiciones');refreshAll();recalc();mensaje();
+  go('competiciones');refreshAll();recalc();mensaje();rkBanner();RINFO_SEEN=false;rinfoState();STSCOPE='es';
 }
 $('#p-switch').addEventListener('click',()=>{$('#who').classList.add('on');});
 
@@ -1022,12 +1479,12 @@ async function load(){
   }catch(e){$('#who-list').innerHTML='<p class="small">No se han podido cargar los datos. Recarga la página.</p>';return;}
   start();
 }
-function start(){
+function start(){D.EV=D.EV.map((e)=>String(e).replace(/(HYROX|Hybrid Day) Malaga/,'$1 Málaga'));
   BEST=new Map();for(const m of D.M){if(m[8]>(BEST.get(m[0])||0))BEST.set(m[0],m[8]);}
   EVPR={};for(const m of D.M)EVPR[m[2]]=m[1];
   $('#r-pv').innerHTML='<option value="">Toda España</option>'+D.PROV.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join('');
   $('#r-ag').innerHTML='<option value="">Todos</option>'+D.AG.map((a,i)=>`<option value="${i}">${esc(a)}</option>`).join('');
-  $('#c-prov').innerHTML='<option value="">Toda España</option>'+provs.map((p)=>`<option>${esc(p)}</option>`).join('');
+  
   fillEv();
   const us=[...D.U].sort((a,b)=>a[1].localeCompare(b[1],'es'));
   $('#who-list').innerHTML=us.map((u)=>{const b=BEST.get(u[0]);const m=D.M.filter((x)=>x[0]===u[0]).sort((a,c)=>c[8]-a[8])[0];return `<button type="button" data-who="${u[0]}"><span class="av" style="width:42px;height:42px;font-size:14px">${esc(ini(u[1]))}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b class="tt" style="font-size:17px">${esc(u[1])}</b><span class="small">${esc(D.CAT[m[3]])} · ${esc(u[2])}</span>${u[0]===4244||u[0]===7831?'<span class="small ac" style="font-weight:700">Prueba formulario</span>':''}</span><span class="t" style="font-weight:800;font-size:17px">${nf.format(b)}<span class="small" style="display:block;text-align:right;font-weight:500">pts</span></span></button>`;}).join('');
@@ -1103,5 +1560,333 @@ html body #r-list .who{min-width:0}
 html body #r-list .nm{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px;min-width:0;white-space:nowrap}html body #r-list .row{gap:8px!important}html body #r-list .pts{width:44px!important}html body #r-list .row .sub{font-size:12.5px!important}
 html body #r-list .nm>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 html body #r-list .nm>*:not(:first-child){flex:none}
-html body #r-list .row .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style><style id="fix13">html body #p-src{display:none!important}</style></body>
+html body #r-list .row .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style><style id="fix13">html body #p-src{display:none!important}</style><style id="comp-v1">html body{--selbg:#FFFFFF;--selfg:#1C1D20;--navfg:#C9CACE;--band:#ECECEE;--bandfg:#1C1D20;--gold:#E8CB86;--afA:#3ECF6A;--afAi:#3ECF6A;--afM:#F0BF50;--afMi:#F0BF50;--good:#3ECF6A;--goodbg:rgba(62,207,106,.16);--pushbg:#F4F4F6;--pushfg:#1C1D20}
+/* ===== Competiciones V1.0 · propuestas agentes 17-dic ===== */
+html body{--sel:var(--selbg)}
+/* tamaños mínimos y letra ≥12 px */
+html body .chip,html body .seg button,html body .kms button{min-height:44px!important;height:44px!important}
+html body .chip{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+html body .chip[aria-pressed=true]{background:var(--selbg)!important;color:var(--selfg)!important}
+html body .chip[aria-pressed=true]::before{content:'';width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+html body .fcats .chip[aria-pressed=true]::before{display:none}
+html body .kms button[aria-pressed=true]{background:var(--selbg)!important;border-color:var(--selbg)!important;color:var(--selfg)!important}
+html body .seg button{color:var(--soft)!important}
+html body nav button{font-size:12px!important;color:var(--navfg)!important}
+html body nav button[aria-current=page]{color:var(--ac)!important}
+/* cabecera compacta (A2) */
+html body #v-competiciones{gap:12px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chead h1{font-size:34px!important}
+html body .chip.loc{background:var(--panel)!important;color:var(--fg)!important;box-shadow:var(--sh);font-weight:700;padding:0 12px}
+html body .chip.loc::before{display:none}
+.chip.loc .i{flex:none}
+.cfrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px}
+.cfrow::-webkit-scrollbar{display:none}
+/* banner de puntos compacto (A3) */
+html body .banner{padding:10px 14px!important;gap:10px!important;align-items:center}
+html body .banner .dot{width:30px!important;height:30px!important}
+html body .banner:after{display:none!important}
+html body #banner-t{font-size:13.5px!important;line-height:1.3}
+/* cabeceras de mes fijas (A4) */
+.month{display:flex;flex-direction:column;gap:10px}
+.mh{position:sticky;top:-18px;z-index:2;margin:0 -18px!important;padding:10px 18px 8px!important;background:var(--bg);font:800 15px/1.2 var(--ft)!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--fg)!important}
+.mh span{color:var(--muted);font-weight:600}
+#c-list{gap:6px!important}
+/* tarjeta (A5, A11, B4-B7) */
+html body .comp{padding:0!important;display:flex;align-items:stretch;position:relative;box-shadow:var(--sh)!important}
+html body .comp:after{display:none!important}
+html body .comp.real{box-shadow:var(--sh)!important}
+html body .comp.real .date span{background:var(--band)!important;color:var(--bandfg)!important}
+.cmain{flex:1;display:flex;gap:14px;align-items:flex-start;padding:14px 52px 14px 14px;border:0;background:none;text-align:left;border-radius:20px;min-height:132px}
+.cbody{flex:1;display:flex;flex-direction:column;gap:4px}
+.ctop{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+html body .comp .date{width:54px;height:62px}
+html body .comp .date span{font-size:12px!important;padding:4px 0!important;background:var(--band)!important;color:var(--bandfg)!important}
+html body .comp .date.two b{font-size:20px!important;margin-top:10px!important;letter-spacing:-.03em}
+.cline{font-size:13px;color:var(--soft);font-weight:600}
+html body .comp .meta{font-size:13px;color:var(--muted)}
+html body .comp .meta b{color:var(--fg);font-weight:700}
+.save{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--muted);border-radius:999px}
+.save[aria-pressed=true]{color:var(--fg)}
+.save[aria-pressed=true] svg{fill:currentColor}
+html body .rk{border:0!important;background:none!important;padding:0!important;color:var(--gold)!important;font-size:12px!important;letter-spacing:.04em!important;font-weight:800!important;text-transform:none!important}
+/* afinidad (B4) */
+html body .af{gap:6px;font-size:13px;font-weight:700}
+html body .af .stars{gap:2px;margin-right:2px}
+html body .af .stars svg{width:17px!important;height:17px!important}
+html body .af.A{color:var(--afA)!important}html body .af.A .stars{color:var(--afAi)!important}
+html body .af.M{color:var(--afM)!important}html body .af.M .stars{color:var(--afMi)!important}
+html body .af.B{color:var(--muted)!important}html body .af.B .stars{color:var(--muted)!important}
+html body .af.N{color:var(--muted)!important;font-weight:600}html body .af.N .stars{color:var(--muted)!important}
+/* etiquetas de entradas */
+.tk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.tk.good{background:var(--goodbg);color:var(--good)}
+.tk.bad{background:var(--row);color:var(--fg)}
+.tk.neu{background:var(--row);color:var(--soft)}
+.tk.warn{background:var(--row);color:var(--fg)}
+/* CTA sin perfil (A7) */
+html body #c-cta{position:relative;padding-right:48px}
+#c-cta-x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+/* estados vacíos (A8) */
+.empty{display:flex;flex-direction:column;gap:10px;padding:22px 4px;text-align:center}
+.empty b{font:800 18px/1.2 var(--ft)}
+.empty span{font-size:14px;color:var(--muted)}
+/* hoja inferior */
+#sheet{position:absolute;inset:0;z-index:8;display:none}
+#sheet.on{display:block}
+.sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sh{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:16px 18px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.sh h3{margin:0;font:800 22px/1.15 var(--fd);letter-spacing:-.02em}
+.sh-h{display:flex;align-items:center;justify-content:space-between}
+.sh-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:999px;background:var(--row);margin:4px auto 0}
+.opt2{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border-radius:16px;border:2px solid var(--row);background:var(--bg);text-align:left}
+.opt2 b{font:700 16px var(--ft)}.opt2 span{font-size:13px;color:var(--muted)}
+.opt2[aria-pressed=true]{border-color:var(--selbg)}
+.cks{display:flex;flex-direction:column}
+.ckrow{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--row);font-size:15px;font-weight:600;cursor:pointer}
+.ckrow input{width:22px;height:22px;accent-color:var(--selbg);flex:none}
+.ckrow span{flex:1}
+.ckrow em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.lnk{align-self:flex-start;min-height:44px;border:0;background:none;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* notificación simulada */
+#push{position:absolute;left:10px;right:10px;top:10px;z-index:10;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--pushbg);color:var(--pushfg);box-shadow:0 12px 30px rgba(0,0,0,.35);transform:translateY(-140%);transition:transform .35s;cursor:pointer}
+#push.on{transform:none}
+#push b{display:block;font-size:14px}#push span span{display:block;font-size:13px;opacity:.85}#push em{display:block;font-style:normal;font-size:11.5px;opacity:.6;margin-top:3px}
+.pu-ic{width:34px;height:34px;border-radius:9px;background:#3ECF6A;color:#16171A;display:grid;place-items:center;flex:none}
+/* ficha */
+.fdate{margin:0;font-size:14px;font-weight:700;color:var(--soft);text-transform:capitalize}
+.kv2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv2>div{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;background:var(--panel);box-shadow:var(--sh)}
+.kv2 span{font-size:12px;font-weight:700;color:var(--muted)}
+.kv2 b{font:700 18px/1.15 var(--fn);white-space:normal;overflow-wrap:anywhere}
+.kv2 b.af{font:700 15px/1.2 var(--ft);flex-wrap:wrap;gap:4px}
+.kv2 small{font-size:12px;color:var(--muted);line-height:1.25}
+.tkb{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:var(--panel);box-shadow:var(--sh);border-left:4px solid var(--row2)}
+.tkb.good{border-left-color:var(--good)}
+.tkb.bad{border-left-color:var(--fg)}
+.tkb-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.tkb>b{font:800 19px/1.2 var(--ft)}
+.tkb.good>b{color:var(--good)}
+.tkb>span{font-size:14px;color:var(--soft)}
+.tkb .btn{margin-top:6px;min-height:48px}
+.tk-at{font-size:12.5px!important;color:var(--muted)!important}
+.tk-demo{font-size:12px!important;color:var(--muted)!important;font-style:italic}
+.why{display:flex;flex-direction:column;gap:8px}
+.why ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.why li{display:flex;gap:10px;font-size:14px;line-height:1.35}
+.why li span{flex:none;width:22px;height:22px;border-radius:999px;display:grid;place-items:center;font-weight:800;background:var(--row)}
+.why li.g span{background:var(--goodbg);color:var(--good)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.acts a,.acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;border-radius:16px;border:0;background:var(--panel);box-shadow:var(--sh);font-size:13px;font-weight:700;text-decoration:none;color:var(--fg)}
+html body .fcats .chip{background:var(--row)}
+.catsum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--row);font-size:15px}
+.catsum span{font-weight:700}
+.route{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--soft)}
+html body #ficha .st .num{width:22px;text-align:center;color:var(--muted);font-weight:700}
+html body #ficha .st .kg{font:700 14px var(--fn);white-space:nowrap;text-align:right}
+html body #ficha .info span{font-size:12px!important;letter-spacing:.06em!important;text-transform:none!important;font-weight:700!important}
+html body #ficha h2,html body .why h2{font-size:12px!important;letter-spacing:.1em!important}
+.links2{display:flex;gap:18px;margin:0}
+.links2 a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-underline-offset:3px}
+html body #ficha{padding-bottom:0!important}
+.fbar{position:sticky;bottom:0;z-index:3;margin:8px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:var(--panel);box-shadow:0 -6px 18px rgba(0,0,0,.14)}
+.fb-l{flex:1;display:flex;flex-direction:column;gap:1px}
+.fb-l small{font-size:12px;color:var(--muted);font-weight:600}
+.fb-l b{font:800 18px/1.15 var(--ft)}.fb-l b small{font-weight:600}
+.fbar .btn{width:auto;flex:none;padding:0 20px;min-height:50px;white-space:nowrap}
+html body .btn .i{flex:none}
+
+html body .toast{bottom:100px!important}
+.cmain{gap:12px;padding-right:46px}
+
+.wy{border-radius:18px;background:var(--panel);box-shadow:var(--sh);padding:0 14px}
+.wy summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 0;cursor:pointer}
+.wy summary::-webkit-details-marker{display:none}
+.wy-t{font:800 16px var(--ft)}
+.wc-h{flex:1;display:flex;flex-direction:column;gap:2px}
+.wc-v{font-size:13px;color:var(--soft);font-weight:600}
+.wy-ch{width:9px;height:9px;border-right:2.4px solid var(--muted);border-bottom:2.4px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0;transition:transform .2s}
+.wy[open] .wy-ch{transform:rotate(-135deg);margin-top:4px}
+.wy .pi{display:inline-block;flex:none;--pic:var(--soft);background:var(--pic);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.wd-list{display:flex;flex-direction:column;gap:16px;padding:4px 0 14px}
+.wd .pb-r{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.wd .pi{width:24px;height:24px}
+.wd .pn{display:flex;flex-direction:column;flex:1;font:600 14.5px/1.2 var(--ft)}
+.wd .pn small{font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.wd .pl{font:700 13px var(--ft);color:var(--muted)}
+.wd .pl.up{color:var(--good)}
+.wd .pl.dn{color:var(--fg)}
+.wd .pt{position:relative;height:10px;border-radius:999px;background:var(--row)}
+.wd .pt i{position:absolute;left:0;top:0;height:10px;border-radius:999px;background:var(--good)!important}
+.wd .pt.lo i{background:var(--muted)!important}
+.wd .pt b{position:absolute;top:-5px;width:3px;height:20px;margin-left:-1.5px;border-radius:2px;background:var(--fg)}
+.wd-f{margin-bottom:14px;justify-content:flex-start;gap:18px!important;border-top:1px solid var(--row)!important}
+.wd-k{display:flex;align-items:center;gap:7px}
+.wd-k b{width:3px;height:16px;border-radius:2px;background:var(--fg)}
+.wd-k i{width:22px;height:8px;border-radius:999px;background:var(--good)}
+.wd-n{margin:8px 0 14px;font-size:12.5px;color:var(--muted)}
+
+html body .comp .date.two b{width:100%;text-align:center;font-size:18px!important;letter-spacing:-.04em!important;margin-top:10px!important}
+html body .comp .date b{width:100%;text-align:center}
+.mycats{border-radius:18px;background:var(--panel);box-shadow:var(--sh);padding:0 14px}
+.mycats summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 0;cursor:pointer}
+.mycats summary::-webkit-details-marker{display:none}
+.mycats .mc-h{flex:1;display:flex;flex-direction:column;gap:2px}
+.mycats .mc-h b{font:800 16px var(--ft)}.mycats .mc-v{font-size:13px;color:var(--soft);font-weight:600}
+.mycats[open] .wy-ch{transform:rotate(-135deg);margin-top:4px}
+.mycats .mc-list{display:flex;flex-direction:column;padding-bottom:8px}
+.mycats .mc-note{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.mycats-l{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.mycats-l span{padding:6px 12px;border-radius:999px;background:var(--row);font-weight:700;font-size:14px}
+.btn[disabled]{opacity:.4}
+html body .comp .date{gap:0!important;row-gap:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important}
+html body .comp .date b,html body .comp .date.two b{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center;margin:0!important;padding:0!important;width:100%;line-height:1!important;text-align:center}
+
+.kv2>.afbtn{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;background:var(--panel);box-shadow:var(--sh);border:0;text-align:left;cursor:pointer;color:var(--fg)}
+.afbtn>span{font-size:12px;font-weight:700;color:var(--muted)}
+.afbtn b.af{font:700 15px/1.2 var(--ft);flex-wrap:wrap;gap:4px}
+.afmore{font-style:normal;font-size:12.5px!important;font-weight:800!important;display:inline-flex!important;gap:4px;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.afmore i{font-style:normal;font-size:16px;text-decoration:none}
+.sh .wy{box-shadow:none;background:none;padding:0}.sh .wy summary{display:none}
+</style>
+<style id="rk-v1">html body{--herosoft:#D6D7DB;--heroline:rgba(255,255,255,.14);--gtrack:rgba(255,255,255,.16);--chipsc:rgba(255,255,255,.12);--mebtn:#3ECF6A;--mebtnfg:#16171A;--tu:#7CE59C;--mebar:#52535A}
+/* ===== Ranking V1.0 · propuestas agentes 17-dic ===== */
+html body #v-ranking{gap:12px}
+/* cabecera de tu puesto */
+html body #r-hero{gap:10px;padding:16px}
+html body #r-hero .hero-top{align-items:flex-start}
+html body #r-hero .eye{color:var(--herosoft)!important;font-size:12px!important;letter-spacing:.04em!important;text-transform:none!important;font-weight:700!important}
+html body #r-hero .big{margin:4px 0 0;font-size:56px}
+html body #r-hero .of{margin:2px 0 0;font-size:13px;color:var(--herosoft);font-weight:600}
+html body #r-hero .side{color:var(--herosoft);font-size:13px;align-items:flex-end;gap:0}
+html body #r-hero .topv{font:700 28px/1 var(--fn);color:var(--fg)}
+html body #r-hero .up{margin-top:6px;font-size:13px;font-weight:800;color:var(--good)}
+.goal{display:flex;flex-direction:column;gap:6px}
+.goal p{margin:0;font-size:13.5px;color:var(--fg)}
+.gbar{display:block;height:6px;border-radius:3px;background:var(--gtrack)}
+.gbar i{display:block;height:100%;border-radius:3px;background:var(--good)}
+.mymark{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--heroline);background:none;text-align:left;font-size:13px;color:var(--herosoft)}
+.mymark b{color:var(--fg);font-family:var(--fn);font-size:15px}
+.mymark .D{width:18px;height:18px;font-size:12px;vertical-align:-3px}
+.scope{display:flex;gap:6px;flex-wrap:wrap}
+html body .chip.sc{min-height:36px!important;height:36px!important;padding:0 12px;font-size:13px;background:var(--chipsc)!important;color:var(--fg)!important}
+html body .chip.sc b{font-family:var(--fn);margin-left:4px}
+html body .chip.sc::before{display:none!important}
+.hero-btns{display:grid;grid-template-columns:1fr auto;gap:8px}
+.hero-btns .btn{min-height:44px;font-size:15px}
+html body #r-me{background:var(--mebtn)!important;color:var(--mebtnfg)!important}
+.hero-btns .btn.ghost{padding:0 16px;display:inline-flex;gap:6px}
+html body #r-hero.none{background:var(--panel)!important;border-color:transparent!important;box-shadow:var(--sh)}
+html body #r-hero.none .eye{color:var(--muted)!important}
+.none-t{margin:0;font:800 22px/1.2 var(--fd)}
+/* pestañas y chips */
+.rtabs{display:flex;align-items:flex-end;gap:22px;border-bottom:1px solid var(--row2)}
+.rtabs button[data-rt]{border:0;background:none;padding:10px 0 9px;min-height:44px;font:700 15px var(--ft);color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.rtabs button[aria-pressed=true]{color:var(--fg);border-bottom-color:var(--fg)}
+.rtabs .rq{margin-left:auto;border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:var(--muted)}
+.rchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px}
+.rchips::-webkit-scrollbar{display:none}
+html body .chip.ricon{width:44px;padding:0;justify-content:center}
+html body .chip.ricon::before,html body #r-fbtn::before{display:none!important}
+html body #r-fbtn{background:var(--row)!important;color:var(--fg)!important}
+.ractive{display:flex;gap:6px;flex-wrap:wrap}
+html body .ractive .chip{min-height:36px!important;height:36px!important;font-size:13px;background:var(--selbg)!important;color:var(--selfg)!important}
+html body .ractive .chip::before{display:none!important}
+/* tarjeta ¿Qué es? */
+html body #r-infocard{position:relative;padding-right:52px}
+.rinfo-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--muted)}
+html body .rinfo-card span.s{color:var(--soft)!important}
+html body .rinfo-card .ch{display:none}
+/* lista */
+html body #r-list .row{min-height:64px}
+html body #r-list .pos{width:46px!important;font-size:15px}
+html body #r-list .pos.eq{color:var(--muted);font-size:17px}
+html body #r-list .top3 .pos{font-size:17px}
+html body #r-list .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body #r-list .nm{display:flex!important;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap!important}
+html body #r-list .nm .n1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #r-list .nm2{flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+html body #r-list .nm2 .n1{max-width:100%;font-size:14px}
+html body #r-list .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--soft)!important}
+.rt{flex:none;width:58px;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+html body #r-list .rt .pts{width:auto!important;text-align:right}
+.rt .tm{font:600 12px var(--fn);color:var(--muted)}
+html body #r-list .pts.fog{filter:none!important}
+html body #r-list .D{width:20px;height:20px;font-size:12px!important;flex:none}
+.tu{font:800 12px var(--ft);letter-spacing:.08em;color:var(--tu)}
+html body #r-list .row.btnrow::after{right:-12px}
+html body #r-list .row.lockrow{cursor:pointer}
+html body #r-list .av2{display:flex;gap:2px}
+html body #r-list .av2 .av{width:30px!important;height:35px!important;padding-top:11px!important;font-size:10.5px!important;margin:0!important;box-shadow:none!important}
+.tiehd{list-style:none;margin:10px 0 0;padding:6px 0;font-size:12.5px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--row2)}
+.gainhd{list-style:none;margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:var(--panel);box-shadow:var(--sh);font-size:13.5px;color:var(--fg)}
+.gainhd b{font-weight:800}
+/* fila desplegada */
+.det2{padding:6px 12px 10px!important}
+.det-h{margin:6px 0 4px;font-size:12px;font-weight:700;color:var(--soft)}
+html body .det2 .mk2{display:flex!important;justify-content:space-between;gap:10px;padding:8px 0!important;border-top:1px solid var(--row)!important;font-size:13px!important;text-transform:none!important;letter-spacing:0!important}
+.mk-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk-l b{font-size:13.5px;color:var(--fg)}
+.mk-l span{font-size:12.5px;color:var(--soft)}
+.mk-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.mk-r b{font:700 15px var(--fn);color:var(--fg)!important}
+.mk-r em{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--row);color:var(--fg)}
+.inv{border:0;background:none;padding:0 0 0 4px;font-weight:800;text-decoration:underline;color:var(--fg);min-height:24px}
+/* vacío, paginación, barra Tú */
+.rempty{display:flex;flex-direction:column;gap:8px;padding:18px 2px;text-align:center}
+.rempty b{font:800 17px var(--ft)}.rempty span{font-size:14px;color:var(--muted)}
+.pager2{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+.pager2 button{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--row);font-size:13px;font-weight:700}
+.pager2 button:disabled{opacity:.3}
+.pager2 .small{text-align:center}
+.mebar{position:absolute;left:12px;right:12px;bottom:82px;z-index:4;display:none;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border:0;border-radius:16px;background:var(--mebar);color:var(--fg);box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:14px;text-align:left}
+.mebar.on{display:flex}
+.mebar .mb-t{flex:1}.mebar b{font-family:var(--fn)}
+.mb-av{width:22px;height:26px;background:var(--ac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.4 11.4 6.7 6.3a2 2 0 0 1 2-2.3h6.6a2 2 0 0 1 2 2.3l-.7 5.1' fill='none' stroke='black' stroke-width='2.2'/%3E%3Cpath d='M12 8.6a6.6 6.6 0 0 1 5.2 10.7l-.4.5H7.2l-.4-.5A6.6 6.6 0 0 1 12 8.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.4 11.4 6.7 6.3a2 2 0 0 1 2-2.3h6.6a2 2 0 0 1 2 2.3l-.7 5.1' fill='none' stroke='black' stroke-width='2.2'/%3E%3Cpath d='M12 8.6a6.6 6.6 0 0 1 5.2 10.7l-.4.5H7.2l-.4-.5A6.6 6.6 0 0 1 12 8.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* hoja de filtros */
+.rfs{position:absolute;inset:0;z-index:8;display:none}
+.rfs.on{display:block}
+.rfs .fgrid{padding-top:0}
+.rfs-foot{display:grid;grid-template-columns:auto 1fr;gap:8px;padding-top:6px}
+.rfs-foot .btn{min-height:48px}
+/* hoja «¿Es tu puesto?» */
+.lk-card{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:var(--bg)}
+.lk-pos{font:700 26px var(--fn)}
+.lk-card b{display:block;font-size:15px}.lk-card small{font-size:13px;color:var(--muted)}
+.lk-ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--soft)}
+/* ¿Qué es este ranking? */
+.ri-case{margin:6px 0;padding:14px;border-radius:16px;background:var(--panel);box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px}
+.ri-case p{margin:0}
+.eqr{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--row);font-size:14px}
+.eqr b{font-family:var(--fn)}
+html body #rinfo .top .pill{display:none}
+/* story */
+.sts{margin-bottom:-4px}
+#s-mark{font-size:12px;color:#D4D4D8}
+html body .storycard .band{background:#F4F4F6!important;color:#1C1D20!important}
+/* medallas visibles en el tema claro */
+html body #r-list .top3 .av::after{content:'';position:absolute;inset:0;z-index:-1}
+/* aviso de puntos en Competiciones */
+#banner-g{font-size:12.5px;font-weight:700;color:var(--soft)}
+
+html body #r-hero{gap:8px;padding:14px 16px}
+html body #r-hero .big{font-size:48px}
+.mymark span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mymark{min-height:40px;padding:6px 0}
+.scope{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.scope::-webkit-scrollbar{display:none}
+html body .chip.sc{min-height:34px!important;height:34px!important;flex:none}
+.hero-btns .btn{min-height:44px}
+.rchips{flex-wrap:nowrap}
+
+.rtop{display:flex;align-items:center;gap:8px;padding:8px 0 10px;list-style:none}
+.rtop span{flex:1;font-size:13px;font-weight:700;color:var(--herosoft)}
+.rtop button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--row);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:inherit}
+.rtop .go1{background:var(--mebtn);color:var(--mebtnfg,#16171A)}
+
+/* hueco al final para que la barra «Tú» no tape el paginador ni la última fila */
+html body #v-ranking:after{content:"";display:block;height:30px!important;min-height:30px!important}
+#r-msg:empty{display:none!important}
+</style>
+</body>
 </html>
