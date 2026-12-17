@@ -168,7 +168,7 @@ details.filt summary::-webkit-details-marker{display:none}
     <div class="fgrid">
       <label class="lbl">Prueba<select class="ctl" id="r-pr"><option value="">Todas</option><option value="0">HYROX</option><option value="1">DEKA FIT</option><option value="2">Hybrid Day</option><option value="3">Hyatlón</option></select></label>
       <label class="lbl">Nivel (Open, Pro…)<select class="ctl" id="r-niv"><option value="">Todos</option><option value="P">Pro / Élite</option><option value="O">Open</option></select></label>
-      <label class="lbl full" id="r-modbox">Modalidad<select class="ctl" id="r-mod"><option value="">Todas</option><option value="I">Solo en solitario</option><option value="D">Dobles del mismo sexo</option><option value="X">Dobles mixtos</option><option value="DX">Cualquier dobles</option></select></label>
+      <label class="lbl full" id="r-modbox">Modalidad (Singles, dobles…)<select class="ctl" id="r-mod"><option value="">Todos</option><option value="I">Singles</option><option value="D">Dobles</option><option value="X">Dobles mixto</option><option value="DX">Dobles y dobles mixto</option></select></label>
       <label class="lbl" id="r-pvbox">Provincia<select class="ctl" id="r-pv"><option value="">Toda España</option></select></label>
       <label class="lbl" id="r-agbox">Grupo de edad<select class="ctl" id="r-ag"><option value="">Todos</option></select></label>
       <p class="small full" id="r-pvnote" hidden>Con provincia o edad solo salen los atletas registrados: de los demás no sabemos estos datos.</p>
@@ -1186,7 +1186,7 @@ function rowHTML(r,prev){
   const lst=r.ms.map((mm,k)=>{
     const ev=evName(mEv(mm)).replace(/\(temp\. (\d+)\/(\d+)\)/,'$1/$2');
     const partner=RF.tipo==='ind'&&mm[6]?` · con ${esc(isReg(mm[6])?mm[6]:iniTxt(mm[6]))}${me&&!isReg(mm[6])?` <button type="button" class="inv" data-invite="${esc(iniTxt(mm[6]))}">Invítale</button>`:''}`:'';
-    return `<div class="mk2${k===0?' cnt':''}"><span class="mk-l"><b>${esc(ev)}</b><span>${hms(mm[7])} · ${esc(catFix(D.CAT[mCat(mm)]))}${partner}</span></span><span class="mk-r">${k===0?'<em>Cuenta</em>':''}<b>${nfa.format(mm[8])}</b></span></div>`;
+    return `<div class="mk2${k===0?' cnt':''}"><span class="mk-l"><b>${esc(ev)}</b><span>${hms(mm[7])} · ${esc(catFix(D.CAT[mCat(mm)]))}${partner}</span></span><span class="mk-r">${k===0?'<em>En el ranking</em>':''}<b>${nfa.format(mm[8])}</b></span></div>`;
   }).join('');
   return li+`<li class="det det2"><p class="det-h">${r.ms.length===1?'1 marca':r.ms.length+' marcas · cuenta la mejor'}</p>${lst}</li>`;
 }
@@ -1276,7 +1276,7 @@ function chipsActive(){
   const L=[];
   if(RF.pr!=='')L.push(['pr',D.PR[Number(RF.pr)]]);
   if(RF.niv)L.push(['niv',RF.niv==='P'?'Pro / Élite':'Open']);
-  if(RF.mod)L.push(['mod',{I:'Individual',D:'Dobles mismo sexo',X:'Dobles mixtos',DX:'Cualquier dobles'}[RF.mod]]);
+  if(RF.mod)L.push(['mod',{I:'Singles',D:'Dobles',X:'Dobles mixto',DX:'Dobles y dobles mixto'}[RF.mod]]);
   if(RF.pv!=='')L.push(['pv',D.PROV[Number(RF.pv)]]);
   if(RF.ag!=='')L.push(['ag',D.AG[Number(RF.ag)]+' años']);
   $('#r-active').innerHTML=L.map(([k,t])=>`<button type="button" class="chip on" data-rx="${k}" aria-label="Quitar filtro ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`).join('');
