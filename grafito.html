@@ -259,15 +259,14 @@ details.filt summary::-webkit-details-marker{display:none}
 .track::after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:14px;background:#6A6B72}
 </style>
 <section class="view" id="v-perfil" aria-label="Perfil">
-  <div class="top"><div style="display:flex;gap:12px;align-items:center"><span class="av" id="p-av" style="width:52px;height:52px;font-size:18px;background:var(--ac)"></span><div><h1 class="h2" id="p-name"></h1><p class="small" id="p-cat"></p></div></div><button type="button" class="ico" aria-label="Compartir perfil" data-story><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button></div>
-  <div class="stats" id="p-stats"></div>
-  <details class="mycats" id="p-mycats"><summary><span class="mc-h"><b>Mis categorías</b><span class="mc-v"></span></span><span class="wy-ch" aria-hidden="true"></span></summary><div class="mc-list"></div><p class="mc-note">Te avisamos de plazas de HYROX en estas categorías, sean Open o Pro.</p></details>
-  <section style="display:flex;flex-direction:column;gap:6px"><h2>Tus marcas</h2><p class="small" style="margin-top:-4px">En el ranking cuenta siempre tu mejor marca.</p><div id="p-marks"></div></section>
-  <section class="pcard"><div class="pc-h"><h2>Tu perfil de atleta</h2><span id="p-src"></span></div><div id="p-bars" style="display:flex;flex-direction:column;gap:16px"></div></section>
+  <div class="top"><div style="display:flex;gap:12px;align-items:center;min-width:0"><span class="av" id="p-av" style="width:52px;height:52px;font-size:18px;background:var(--ac)"></span><div style="min-width:0"><h1 class="h2" id="p-name"></h1><p class="pf-cat" id="p-cat"></p></div></div><button type="button" class="ico" aria-label="Compartir mi puesto" data-story><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button></div>
+  <div class="stats pf-stats" id="p-stats"></div>
+  <button type="button" class="btn ghost pf-share" data-story><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>Compartir mi puesto</button>
+  <section class="pcard"><div class="pc-h"><h2>Tu perfil de atleta</h2></div><p class="pf-src" id="p-src2" hidden></p><div id="p-bars" style="display:flex;flex-direction:column;gap:14px"></div><div class="pf-strong" id="p-strong" hidden></div></section>
   <section style="display:flex;flex-direction:column;gap:8px" id="p-bestbox"><h2>Las que más te van</h2><div id="p-best" style="display:flex;flex-direction:column;gap:8px"></div></section>
-  <button type="button" class="btn" data-story>Compartir mi puesto</button>
+  <section style="display:flex;flex-direction:column;gap:6px"><div class="pf-mh"><h2>Tus marcas</h2><div class="seg pf-ord" id="p-mord" role="group" aria-label="Orden de tus marcas"><button type="button" data-pord="best" aria-pressed="true">Mejores</button><button type="button" data-pord="rec" aria-pressed="false">Recientes</button></div></div><p class="small" style="margin-top:-2px">Los puntos comparan tu tiempo con el de tu categoría. En el ranking cuenta tu mejor marca.</p><div id="p-marks"></div></section>
+  <details class="mycats" id="p-mycats"><summary><span class="mc-bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="mc-h"><b>Avisos de plazas HYROX</b><span class="mc-v"></span></span><span class="wy-ch" aria-hidden="true"></span></summary><p class="mc-note">Si vuelven a salir plazas de una HYROX en estas categorías, sean Open o Pro, te avisamos.</p><div class="mc-list"></div></details>
   <button type="button" class="btn ghost" id="p-switch">Cambiar de atleta</button>
-  <p class="small">Provincia y edad son de ejemplo en este borrador.</p>
 </section>
 
 <!-- ============ NAV ============ -->
@@ -449,12 +448,13 @@ details.filt summary>span:first-child{display:flex;align-items:center;gap:8px}
 <section class="layer msg" id="msg" aria-label="Mensaje del día"></section>
 <section class="layer" id="story" aria-label="Compartir tu puesto">
   <div class="top"><button type="button" class="ico" aria-label="Cerrar" data-close="story"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span class="tt" style="font-size:18px">Comparte tu puesto</span><span style="width:44px"></span></div>
-  <div class="seg sts" role="group" aria-label="Qué puesto compartir"><button type="button" data-sts="es" aria-pressed="true">España</button><button type="button" data-sts="pv" aria-pressed="false">Mi provincia</button><button type="button" data-sts="ag" aria-pressed="false">Mi edad</button></div>
+  <div class="seg sts" role="group" aria-label="Qué puesto compartir"><button type="button" data-sts="es" aria-pressed="true">España</button><button type="button" data-sts="pv" aria-pressed="false">Provincia</button><button type="button" data-sts="sx" aria-pressed="false">Sexo</button><button type="button" data-sts="ag" aria-pressed="false">Edad</button></div>
   <div class="storycard">
     <div class="top" style="min-height:0"><span class="logo" style="font-size:12px"><b>X</b>LED</span><span class="eye">6 dic 2026</span></div>
     <div style="display:flex;flex-direction:column;gap:10px"><span class="eye" id="s-eye">Ranking nacional de carreras híbridas</span><span class="t" id="s-pos" style="font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:.85">#—</span><span style="font-size:18px" id="s-name"></span><span style="font-size:12px" id="s-line"></span><span id="s-mark"></span><span style="font-size:12px;color:var(--soft)" id="s-up"></span></div>
     <div class="top band" style="min-height:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:10px"><b>¿Y tú, qué puesto tienes?</b><b>xled.app</b></div>
   </div>
+  <div class="seg stt" role="group" aria-label="Color de la imagen"><button type="button" data-stt="dark" aria-pressed="true">Oscura</button><button type="button" data-stt="light" aria-pressed="false">Clara</button></div>
   <div class="shr"><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/></svg></span>Instagram</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>WhatsApp</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span>Guardar imagen</button><button type="button" data-soon><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>Copiar enlace</button></div>
 </section>
 
@@ -719,7 +719,7 @@ function compLabel(c,a){
   return `${c.n}. ${fechaC(c)}. ${c.c}, a ${kmTo(c)} kilómetros. ${a?'Afinidad '+AFN[a.t].toLowerCase()+'.':''}${c.real?' Puntúa en el ranking.':''}${SAVED.has(c.i)?' Guardada.':''}`;
 }
 function dateTile(c){
-  const d=c.d, wd=WDN[d.getDay()];
+  const d=c.d, wd=MESL[d.getMonth()].slice(0,3).toUpperCase(); /* C16: sin día de la semana; la banda lleva el mes */
   const two=c.d2&&c.d2>c.d;
   const day=two?(c.d.getMonth()===c.d2.getMonth()?`${d.getDate()}-${c.d2.getDate()}`:`${d.getDate()}+`):String(d.getDate());
   return `<span class="date${two?' two':''}"><span>${wd}</span><b>${day}</b></span>`;
@@ -955,10 +955,10 @@ function openComp(i,keep){
 
 function drawMyCats(){
   const box=$('#p-mycats');if(!box)return;
-  box.querySelector('.mc-v').textContent=myCatsTxt();
+  box.querySelector('.mc-v').textContent=MYC.size?`${myCatsTxt()} · te avisamos si salen plazas`:'Elige tus categorías para recibir avisos';
   box.querySelector('.mc-list').innerHTML=MYC_ALL.map((x)=>`<label class="ckrow"><input type="checkbox" value="${x}"${MYC.has(x)?' checked':''}><span>${x}</span></label>`).join('');
 }
-$('#p-mycats').addEventListener('change',(e)=>{const x=e.target;if(!x.matches('input[type=checkbox]'))return;if(x.checked)MYC.add(x.value);else MYC.delete(x.value);$('#p-mycats .mc-v').textContent=myCatsTxt();drawComps();});
+$('#p-mycats').addEventListener('change',(e)=>{const x=e.target;if(!x.matches('input[type=checkbox]'))return;if(x.checked)MYC.add(x.value);else MYC.delete(x.value);$('#p-mycats .mc-v').textContent=MYC.size?`${myCatsTxt()} · te avisamos si salen plazas`:'Elige tus categorías para recibir avisos';toast(x.checked?`Te avisaremos de plazas en ${x.value}.`:`Ya no te avisaremos de plazas en ${x.value}.`);drawComps();});
 
 /* ---------- formulario de afinidad ---------- */
 const PREF=[['Correr','c'],['Cargar peso','f'],['WOD intenso','r'],['Ergómetros (Row, SkiErg, bici)','e']];
@@ -968,17 +968,18 @@ function openForm(){
   FS={sexo:p[1],edad:USER.edad,sc:{sled:null,wb:null,bp:null},nv:{sled:false,wb:false,bp:false},dias:'',erg:'',ord:[0,1,2,3]};
   drawForm();$('#form').classList.add('on');$('#form').scrollTop=0;
 }
-const mmss=(id,ph)=>`<input class="ctl mm" id="${id}m" inputmode="numeric" placeholder="${ph[0]}" aria-label="minutos"> min <input class="ctl mm" id="${id}s" inputmode="numeric" placeholder="${ph[1]}" aria-label="segundos"> s`;
-function scale(k,t){return `<div class="q"><b>${t}</b><div class="sc${FS.nv[k]?' off':''}" role="group" aria-label="${t}">${[1,2,3,4,5,6,7,8,9,10].map((n)=>`<button type="button" data-sc="${k}" data-v="${n}" aria-pressed="${FS.sc[k]===n}">${n}</button>`).join('')}</div><div class="top" style="min-height:0"><span class="small">1 punto débil · 5 normal · 10 punto fuerte</span><label class="ck"><input type="checkbox" data-nv="${k}" ${FS.nv[k]?'checked':''}>Nunca lo he hecho</label></div></div>`;}
+const mmss=(id,ph)=>`<input class="ctl mm" id="${id}m" inputmode="numeric" aria-label="minutos"> min <input class="ctl mm" id="${id}s" inputmode="numeric" aria-label="segundos"> s<span class="f-ex">Ej.: ${ph[0]}:${ph[1]}</span>`;
+function scale(k,t){return `<div class="q"><b>${t}</b><div class="sc${FS.nv[k]?' off':''}" role="group" aria-label="${t}">${[1,2,3,4,5,6,7,8,9,10].map((n)=>`<button type="button" data-sc="${k}" data-v="${n}" aria-pressed="${FS.sc[k]===n}">${n}</button>`).join('')}</div><span class="small">1 = débil · 5 = normal · 10 = fuerte</span><label class="ck"><input type="checkbox" data-nv="${k}" ${FS.nv[k]?'checked':''}>Nunca lo he hecho</label></div>`;}
 function drawForm(){
   const keep={};$$('#form input.ctl').forEach((x)=>{keep[x.id]=x.value;});const kc={};$$('#form input[type=checkbox][id]').forEach((x)=>{kc[x.id]=x.checked;});
-  $('#form').innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Cerrar" data-close="form"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span class="eye">2 minutos</span><span style="width:44px"></span></div>
+  $('#form').innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Cerrar" data-close="form"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span class="eye">Unos 2 minutos</span><span style="width:44px"></span></div>
+  <div class="f-prog" aria-live="polite"><span id="f-pn"></span><i><b id="f-pb"></b></i></div>
   <div style="display:flex;flex-direction:column;gap:8px"><h1>Descubre tu perfil híbrido</h1><p class="small" style="font-size:14px">Con tus respuestas estimamos tu perfil y te recomendamos las competiciones que mejor te van. Si no sabes una respuesta, marca «No lo sé»: no pasa nada.</p>${ST&&ST.ms.length&&ST.ms.every((m)=>m[4]!=='I')?'<p class="card" style="margin:4px 0 0;font-size:13px;color:var(--soft)">Tus marcas son en dobles: cuentan para el ranking, pero no sabemos qué hizo cada uno, así que no sirven para tu perfil. Con estas preguntas lo calculamos.</p>':''}</div>
   <form id="f-f" novalidate>
   <div class="q"><b>1. Sexo</b><div class="seg"><button type="button" data-fx="sexo" data-v="M" aria-pressed="${FS.sexo==='M'}">Hombre</button><button type="button" data-fx="sexo" data-v="F" aria-pressed="${FS.sexo==='F'}">Mujer</button></div></div>
   <div class="q"><b>2. Edad</b><div class="row2"><input class="ctl mm" id="f-edad" inputmode="numeric" value="${FS.edad||''}" aria-label="Edad"> años</div></div>
   <div class="q"><b>3. ¿Qué tiempo tienes o crees que tienes en 5 km?</b><div class="row2">${mmss('f-5k',['20','00'])}</div><label class="ck"><input type="checkbox" id="f-5kx">No lo sé</label></div>
-  <div class="q"><b>4. ¿Qué tiempo tienes o crees que tienes en 10 km o media maratón?</b><div class="row2"><span class="small" style="width:100%">10 km</span>${mmss('f-10k',['45','00'])}</div><div class="row2"><span class="small" style="width:100%">Media maratón</span><input class="ctl mm" id="f-hmh" inputmode="numeric" placeholder="1" aria-label="horas"> h <input class="ctl mm" id="f-hmm" inputmode="numeric" placeholder="40" aria-label="minutos"> min</div><label class="ck"><input type="checkbox" id="f-10kx">No sé qué tiempo tengo en 10 km</label><label class="ck"><input type="checkbox" id="f-hmx">No sé qué tiempo tengo en media maratón</label></div>
+  <div class="q"><b>4. ¿Qué tiempo tienes o crees que tienes en 10 km o media maratón?</b><div class="row2"><span class="small" style="width:100%">10 km</span>${mmss('f-10k',['45','00'])}</div><div class="row2"><span class="small" style="width:100%">Media maratón</span><input class="ctl mm" id="f-hmh" inputmode="numeric" aria-label="horas"> h <input class="ctl mm" id="f-hmm" inputmode="numeric" aria-label="minutos"> min<span class="f-ex">Ej.: 1 h 40 min</span></div><label class="ck"><input type="checkbox" id="f-10kx">No sé qué tiempo tengo en 10 km</label><label class="ck"><input type="checkbox" id="f-hmx">No sé qué tiempo tengo en media maratón</label></div>
   <div class="q"><b>5. ¿Cuánto tardas en 1.000 m de Row o de SkiErg?</b><div class="row2">${mmss('f-er',['3','50'])}</div><div class="seg">${[['remo','Row'],['ski','SkiErg']].map(([v,t])=>`<button type="button" data-fx="erg" data-v="${v}" aria-pressed="${FS.erg===v}">${t}</button>`).join('')}</div><label class="ck"><input type="checkbox" id="f-erx">No lo sé</label></div>
   <p class="small" style="padding-top:12px">En las preguntas 6 a 8, puntúa <b>comparado con el resto de tu forma física</b>: 1 = es mi punto débil, 5 = normal, 10 = es mi punto fuerte.</p>
   ${scale('sled','6. ¿Qué tal se te dan los sled (empujar y arrastrar trineo)?')}
@@ -995,8 +996,18 @@ function drawForm(){
   $$('[data-sc]',F).forEach((b)=>b.addEventListener('click',()=>{FS.sc[b.dataset.sc]=Number(b.dataset.v);$$(`[data-sc="${b.dataset.sc}"]`,F).forEach((x)=>x.setAttribute('aria-pressed',x===b));}));
   $$('[data-nv]',F).forEach((b)=>b.addEventListener('change',()=>{FS.nv[b.dataset.nv]=b.checked;b.closest('.q').querySelector('.sc').classList.toggle('off',b.checked);}));
   $$('[data-up],[data-dn]',F).forEach((b)=>b.addEventListener('click',()=>{const j=Number(b.dataset.up??b.dataset.dn),k=b.dataset.up!=null?j-1:j+1;[FS.ord[j],FS.ord[k]]=[FS.ord[k],FS.ord[j]];const y=F.scrollTop;drawForm();F.scrollTop=y;}));
-  $('#f-f').addEventListener('submit',(e)=>{e.preventDefault();calcForm();});
+  $('#f-f').addEventListener('submit',(e)=>{e.preventDefault();$$('#form .q').forEach((q)=>q.classList.remove('miss'));const miss=fMiss();if(miss){miss.classList.add('miss');const er=$('#f-err');er.textContent='Falta una respuesta (marcada). Si no la sabes, marca «No lo sé».';er.hidden=false;miss.scrollIntoView({block:'center'});return;}calcForm();});
+  F.addEventListener('input',fProg);F.addEventListener('change',fProg);F.addEventListener('click',()=>setTimeout(fProg,0));fProg();
 }
+function fQs(){
+  const v=(id)=>{const x=$('#'+id);return !!(x&&x.value.trim());};const ck=(id)=>{const x=$('#'+id);return !!(x&&x.checked);};
+  const qs=$$('#f-f .q');
+  const ok=[!!FS.sexo,v('f-edad'),v('f-5km')||v('f-5ks')||ck('f-5kx'),v('f-10km')||v('f-10ks')||v('f-hmh')||v('f-hmm')||(ck('f-10kx')&&ck('f-hmx')),((v('f-erm')||v('f-ers'))&&!!FS.erg)||ck('f-erx'),FS.sc.sled!=null||FS.nv.sled,FS.sc.wb!=null||FS.nv.wb,FS.sc.bp!=null||FS.nv.bp,!!FS.dias,true];
+  return qs.map((q,j)=>[q,ok[j]]);
+}
+function fProg(){const r=fQs();const n=r.filter((x)=>x[1]).length;const t=$('#f-pn'),b=$('#f-pb');if(t)t.textContent=`${n} de 10 respondidas`;if(b)b.style.width=(n*10)+'%';}
+function fMiss(){const r=fQs().find((x)=>!x[1]);return r?r[0]:null;}
+
 const num=(id)=>{const v=$('#'+id).value.trim();return v===''?null:Number(v.replace(',','.'));};
 const tIn=(id)=>{const m=num(id+'m'),s=num(id+'s');if(m==null&&s==null)return null;return (m||0)*60+(s||0);};
 /* percentiles provisionales: log-normal sobre atletas HYROX, calibrada con el ejemplo del documento (pendiente de las distribuciones reales) */
@@ -1035,12 +1046,7 @@ function calcForm(){
   $('#f-done').addEventListener('click',()=>{F.classList.remove('on');$('#ficha').classList.remove('on');go('competiciones');});
   refreshAll();
 }
-function bars(pf){
-  const NB=[['Carrera','c','carrera'],['Fuerza','f','fuerza'],['Resistencia muscular','r','resistencia'],['Ergómetros','e','ergometros'],['Ritmo al final','a','ritmo']];
-  const nv=pf.nivelP!=null?pf.nivelP:pf.nivel*100, raya=25+.75*nv;
-  return NB.map(([n,k,ic])=>{const v=pf.nota[k],b=Math.min(100,Math.max(0,nv+12*v)),w=25+.75*b;const lab=v>.3?'Punto fuerte':v<-.3?'A mejorar':'En tu nivel';
-    return `<div class="pb"><div class="pb-r"><span class="pi ${ic}" aria-hidden="true"></span><span class="pn">${n}</span><span class="pl${v>.3?' up':''}">${lab}</span></div><div class="pt" role="img" aria-label="${n}: ${lab}"><i style="width:${w.toFixed(1)}%"></i><b style="left:${raya.toFixed(1)}%"></b></div></div>`;}).join('')+`<div class="pc-f"><b></b>Nivel medio de tus rivales</div>`;
-}
+
 
 /* ---------- añadir resultado (calcula puntos y puesto, sin guardar) ---------- */
 function setAdd(k){$$('[data-as]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.as===k));$('#a-res').style.display=k==='res'?'flex':'none';$('#a-comp-box').style.display=k==='comp'?'flex':'none';}
@@ -1135,7 +1141,7 @@ function build(rf){
 const regRow=(r)=>RF.tipo==='ind'?D.P[r.id][2]===1:(isReg(r.ms[0][1])&&isReg(r.ms[0][2]));
 const isMe=(r)=>RF.tipo==='ind'?r.id===ME:(r.ms[0][1]===D.P[ME][0]||r.ms[0][2]===D.P[ME][0]);
 /* categorías con un solo formato y concordancia (R7, R25) */
-function catFix(c){return String(c).replace('Dobles mixto','Dobles mixtos').replace('Parejas mixto','Parejas mixtas');}
+function catFix(c){return String(c).replace(/^Elite /,'Élite ').replace(/ Elite$/,' Élite');}
 function catShort(c){
   c=String(c);const pro=/^Pro |Pro$|Élite|Elite/.test(c)?(/Élite|Elite/.test(c)?'Élite':'Pro'):'';
   const sx=/mixto/.test(c)?'mixtos':/mujeres/.test(c)?'M':'H';
@@ -1366,11 +1372,12 @@ let STSCOPE='es';
 function storyFill(){
   if(!D||ME<0||!ST)return;
   const all=build({tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''});
-  const sc={es:{},pv:{pv:String(D.PV[ME])},ag:{ag:String(D.PA[ME])}}[STSCOPE];
+  const sc={es:{},pv:{pv:String(D.PV[ME])},sx:{sexo:D.P[ME][1]},ag:{ag:String(D.PA[ME])}}[STSCOPE];
+  {const L={pv:D.PROV[D.PV[ME]],sx:D.P[ME][1]==='F'?'Mujeres':'Hombres',ag:D.AG[D.PA[ME]]+' años'};$$('[data-sts]').forEach((b)=>{if(L[b.dataset.sts])b.textContent=L[b.dataset.sts];});}
   const rows=STSCOPE==='es'?all:build(Object.assign({tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''},sc));
   const r=rows.find((x)=>x.id===ME);if(!r)return;
   const pct=Math.max(1,Math.ceil(r.pos/rows.length*100)), m=r.top[0];
-  const lab={es:'Ranking nacional de carreras híbridas',pv:'Ranking de carreras híbridas · '+D.PROV[D.PV[ME]],ag:'Ranking de carreras híbridas · '+D.AG[D.PA[ME]]+' años'}[STSCOPE];
+  const lab={es:'Ranking nacional de carreras híbridas',pv:'Ranking de carreras híbridas · '+D.PROV[D.PV[ME]],sx:'Ranking de carreras híbridas · '+(D.P[ME][1]==='F'?'Mujeres':'Hombres'),ag:'Ranking de carreras híbridas · '+D.AG[D.PA[ME]]+' años'}[STSCOPE];
   $('#s-eye').textContent=lab;
   $('#s-pos').textContent='#'+nfa.format(r.pos);
   $('#s-name').textContent=D.P[ME][0];
@@ -1407,23 +1414,124 @@ function stats(){
   let up=0;if(ms.length>1){const prev=ms[1][8];up=all.filter(([i,v])=>i!==ME&&v>prev&&v<=mine).length;}
   return {mine,pos,posS,nS,posP,nP,pc,sorted,ms,up,sx,n:all.length};
 }
-function perfil(){
-  const p=D.P[ME], s=ST, b=s.ms[0];
-  $('#p-av').textContent=ini(p[0]);$('#p-name').textContent=p[0];
-  $('#p-cat').textContent=`${D.CAT[b[3]]} · ${D.PROV[D.PV[ME]]} · ${D.AG[D.PA[ME]]} años`;
-  $('#p-stats').innerHTML=`<div><b>${nf.format(s.mine)}</b><span>Puntos</span></div><div><b>#${nf.format(s.pos)}</b><span>España</span></div><div><b>#${nf.format(s.posP)}</b><span>${esc(D.PROV[D.PV[ME]])}</span></div><div><b>#${nf.format(s.posS)}</b><span>${s.sx==='F'?'Mujeres':'Hombres'}</span></div>`;
-  $('#p-marks').innerHTML=s.ms.map((m,k)=>`<div class="mk"><span style="flex:1"><span style="display:flex;align-items:center;gap:6px;font-weight:600;flex-wrap:wrap">${esc(D.EV[m[2]].replace(/ \(temp.*\)/,''))}${m[4]!=='I'?'<span class="D">D</span>':''}${k===0?'<span style="padding:2px 8px;border-radius:999px;background:var(--ac);color:var(--bg);font-size:11px;font-weight:700;letter-spacing:.1em">EN EL RANKING</span>':''}</span><span class="sub">${esc(D.CAT[m[3]])} · ${hms(m[7])}${m[6]?' · con '+esc(isReg(m[6])?m[6]:iniTxt(m[6])):''}</span></span><span class="t" style="font-weight:800;font-size:16px">${m[8]}</span></div>`).join('');
-  if(PROF){
-    $('#p-src').textContent=PROF.src;$('#p-bars').innerHTML=bars(PROF);
-    $('#p-bestbox').hidden=false;$('#p-best').innerHTML=[...C].filter((c)=>(c.d2||c.d)>=TODAY).sort((a,b)=>afin(b).v-afin(a).v).slice(0,3).map(compCard).join('');
-  }else{
-    $('#p-src').textContent='';$('#p-bestbox').hidden=true;
-    $('#p-bars').innerHTML=`<button type="button" class="cta" data-form><span style="flex:1"><b>Aún no tenemos tu perfil</b><span>Tus marcas no traen parciales. Añade un resultado con parciales o responde 10 preguntas y te diremos qué competiciones te van mejor.</span></span></button>`;
-  }
-  $('#s-pos').textContent='#'+nf.format(s.pos);$('#s-name').textContent=p[0];
-  $('#s-line').innerHTML=`<b class="t" style="font-size:14px">${nf.format(s.mine)}</b> <span style="color:var(--muted)">pts</span> · <span class="ac">Top ${Math.max(1,100-s.pc)} %</span>`;
-  $('#s-up').innerHTML=s.up>0?`${ico('tup',18,1.8)}${nf.format(s.up)} puestos con su última marca`:'';
+/* ---------- perfil (V1.0, revisión de agentes 18 dic: P1-P24) ---------- */
+/* Fechas aproximadas de cada competición, solo para la demo (en la app real vienen del resultado) */
+const EVD=[];
+function evDate(e){
+  if(EVD[e])return EVD[e];
+  const n=String(D.EV[e]);let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;
+  let y,m;
+  if(/26\/27/.test(n)){y=2026;m=8+h%4;}            /* sep-dic 2026 */
+  else if(/25\/26/.test(n)){const k=h%9;y=k<3?2025:2026;m=k<3?9+k:k-3;} /* oct 2025-jun 2026 */
+  else{y=2026;m=h%11;}
+  let d=new Date(y,m,1+h%27);if(d>TODAY)d=new Date(TODAY.getFullYear(),TODAY.getMonth()-1,1+h%27);
+  return EVD[e]=d;
 }
+const MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const mesAno=(d)=>`${MESC[d.getMonth()]} ${d.getFullYear()}`;
+let PF_ORD='best', PF_ALL=false;
+const QUAL={c:['Carrera','carrera','Tus tramos de carrera entre estaciones.'],f:['Fuerza','fuerza','Estaciones de carga: Sled Push, Sled Pull, Farmers Carry y Sandbag Lunges.'],r:['Resistencia muscular','resistencia','Estaciones de repeticiones: Wall Balls y Burpees.'],e:['Ergómetros','ergometros','SkiErg, Row y bici.'],a:['Ritmo al final','ritmo','Cuánto mantienes el ritmo de carrera en la segunda mitad.']};
+const QWHY={c:'Mucha carrera',f:'Mucha fuerza',r:'Mucha resistencia muscular',e:'Mucho ergómetro',a:'Larga'};
+function pfSrcMarks(){const ms=ST?ST.ms:[];const ind=ms.filter((m)=>m[4]==='I');return (ind.length?ind:ms).slice(0,3);}
+function pfSrcTxt(){
+  if(!PROF)return '';
+  if(/formulario/i.test(PROF.src))return 'Provisional · con tus respuestas al formulario';
+  const ms=pfSrcMarks();return 'Con tus parciales de '+ms.map((m)=>evName(m[2])).slice(0,2).join(' y ')+(ms.length>2?' y más':'');
+}
+/* motivo de cada recomendación (P11) */
+function pfWhy(c){
+  if(!PROF)return '';
+  let best=null;KEYS.forEach((k)=>{const rel=(c.w[k]-MEAN[k])/MEAN[k],v=PROF.nota[k];if(rel>.1&&v>-.3){const sc=rel*(v+.5);if(!best||sc>best.sc)best={k,sc,v};}});
+  if(!best)return '';
+  const what=best.k==='c'?`${kmF(c.m)}${NB}km de carrera`:QWHY[best.k];
+  return `${what}: ${best.v>.3?'tu punto fuerte':'estás en tu nivel'}`;
+}
+/* P17: subidas por ámbito */
+function pfUp(filter){
+  const ms=ST.ms;if(ms.length<2)return 0;const prev=ms[1][8],mine=ST.mine;let n=0;
+  for(const [i,v] of BEST){if(i!==ME&&v>prev&&v<=mine&&filter(i))n++;}return n;
+}
+function pfCard(c){
+  const a=afin(c);let h=compCard(c);
+  /* P10/C16: el mes ya va en la banda de la fecha (dateTile) */
+  const why=a&&a.t==='A'?pfWhy(c):'';
+  if(why)h=h.replace(/(<span class="af A">[\s\S]*?<\/span>)(<\/span><\/button>)/,`$1<span class="afw">${esc(why)}</span>$2`);
+  return h;
+}
+function perfil(){
+  const p=D.P[ME], s=ST, b=s.ms[0], sx=s.sx, pv=D.PV[ME];
+  $('#p-av').textContent=ini(p[0]);$('#p-name').textContent=p[0];
+  /* P4: categoría · provincia */
+  $('#p-cat').textContent=`${catFix(D.CAT[b[3]])} · ${D.PROV[pv]}`;
+  /* P5 + P17: cifras con contexto y progreso */
+  const pct=Math.max(1,Math.ceil(s.pos/s.n*100));
+  const upE=s.up, upP=pfUp((i)=>D.PV[i]===pv), upS=pfUp((i)=>D.P[i][1]===sx);
+  const upT=(n)=>n>0?`<em class="up">▲ ${nfa.format(n)}</em>`:'';
+  $('#p-stats').innerHTML=`<div class="st-main"><b>${nfa.format(s.mine)}</b><span>Puntos</span><em class="top">Top ${pct}&nbsp;%</em></div>
+   <div data-pgo="es"><b>#${nfa.format(s.pos)}</b><span>En España</span><small>de ${nfa.format(s.n)}</small>${upT(upE)}</div>
+   <div data-pgo="pv"><b>#${nfa.format(s.posP)}</b><span>En ${esc(D.PROV[pv])}</span><small>de ${nfa.format(s.nP)}</small>${upT(upP)}</div>
+   <div data-pgo="sx"><b>#${nfa.format(s.posS)}</b><span>Entre ${sx==='F'?'mujeres':'hombres'}</span><small>de ${nfa.format(s.nS)}</small>${upT(upS)}</div>`;
+  /* P6-P9: tus marcas */
+  let ms=[...s.ms];const top=ms[0];
+  if(PF_ORD==='rec')ms.sort((x,y)=>evDate(y[2])-evDate(x[2]));
+  const shown=PF_ALL?ms:ms.slice(0,3);
+  $('#p-mord').hidden=s.ms.length<2;
+  $$('#p-mord [data-pord]').forEach((x)=>x.setAttribute('aria-pressed',x.dataset.pord===PF_ORD));
+  $('#p-marks').innerHTML=shown.map((m)=>`<div class="mk"><span style="flex:1;min-width:0"><span class="mk-t">${esc(evName(m[2]))}${m[4]!=='I'?'<span class="dob">Dobles</span>':''}${m===top?'<span class="inrk">En el ranking</span>':''}</span><span class="sub">${esc(catFix(D.CAT[m[3]]))} · ${hms(m[7])} · ${mesAno(evDate(m[2]))}${m[6]?' · con '+esc(isReg(m[6])?m[6]:iniTxt(m[6])):''}</span></span><span class="t mk-p">${nfa.format(m[8])} <small>pts</small></span></div>`).join('')
+    +(s.ms.length>3?`<button type="button" class="pf-more" id="p-mall">${PF_ALL?'Ver menos':`Ver todas tus marcas (${s.ms.length})`}</button>`:'')
+    +`<button type="button" class="pf-link" data-pgo="add">+ ¿Falta una marca? Añádela</button>`;
+  /* P13, P19-P21: perfil de atleta */
+  if(PROF){
+    $('#p-src2').textContent=pfSrcTxt();$('#p-src2').hidden=false;
+    $('#p-bars').innerHTML=bars(PROF,true);
+    const strong=KEYS.filter((k)=>PROF.nota[k]>.3).sort((x,y)=>PROF.nota[y]-PROF.nota[x])[0];
+    $('#p-strong').innerHTML=`${strong?`<span>Tu punto fuerte: <b>${QUAL[strong][0].toLowerCase()}</b></span>`:`<span>Tu mejor cualidad: <b>${QUAL[KEYS.slice().sort((x,y)=>PROF.nota[y]-PROF.nota[x])[0]][0].toLowerCase()}</b></span>`}<button type="button" class="pf-link" data-pgo="af">Ver competiciones que te van ›</button>`;
+    $('#p-strong').hidden=false;
+    $('#p-best').innerHTML=[...C].filter((c)=>(c.d2||c.d)>=TODAY).sort((a,b)=>afin(b).v-afin(a).v).slice(0,3).map(pfCard).join('')+`<button type="button" class="pf-link" data-pgo="af">Ver todas las que te van ›</button>`;
+  }else{
+    $('#p-src2').hidden=true;$('#p-strong').hidden=true;
+    const why=s.ms.length&&s.ms.every((m)=>m[4]!=='I')?'Tus marcas son en dobles o no traen parciales, así que no sabemos qué hiciste tú.':'Tus marcas no traen parciales, así que aún no sabemos en qué destacas.';
+    $('#p-bars').innerHTML=`<div class="pf-empty"><b>Aún no tenemos tu perfil</b><span>${why} Descubre tu punto fuerte y qué competiciones te van.</span>
+      <button type="button" class="btn" data-form>Responder 10 preguntas · 2 min</button><button type="button" class="btn ghost" data-pgo="add">Añadir resultado con parciales</button></div>`;
+    $('#p-best').innerHTML=`<div class="pf-ghost">${stars('N')}<span>Responde 10 preguntas y aquí verás las competiciones que mejor te van.</span><button type="button" class="btn ghost" data-form>Responder 10 preguntas</button></div>`;
+  }
+  $('#p-bestbox').hidden=false;
+  drawMyCats();
+  $('#s-pos').textContent='#'+nfa.format(s.pos);$('#s-name').textContent=p[0];
+}
+function bars(pf,tap){
+  const nv=pf.nivelP!=null?pf.nivelP:pf.nivel*100, raya=25+.75*nv;
+  return `<p class="pc-leg"><b></b>Nivel medio de tus rivales</p>`+KEYS.map((k)=>{const [n,,]=QUAL[k],ic=QUAL[k][1],v=pf.nota[k],bb=Math.min(100,Math.max(0,nv+12*v)),w=25+.75*bb;const lab=v>.3?'Punto fuerte':v<-.3?'A mejorar':'En tu nivel';
+    const row=`<div class="pb-r"><span class="pi ${ic}" aria-hidden="true"></span><span class="pn">${n}</span><span class="pl${v>.3?' up':''}">${lab}</span>${tap?'<span class="pb-ch" aria-hidden="true">›</span>':''}</div><div class="pt"><i style="width:${w.toFixed(1)}%"></i><b style="left:${raya.toFixed(1)}%"></b></div>`;
+    return tap?`<button type="button" class="pb pbt" data-q="${k}" aria-label="${n}: ${lab}. Toca para ver qué mide">${row}</button>`:`<div class="pb" role="img" aria-label="${n}: ${lab}">${row}</div>`;}).join('')
+    +`<div class="pc-sc" aria-hidden="true"><span>Bajo</span><span>Alto</span></div>`;
+}
+/* P20: qué mide cada cualidad */
+function pfQual(k){
+  const [n,ic,t]=QUAL[k];
+  const src=/formulario/i.test(PROF.src)?'Calculado con tus respuestas al formulario (provisional).':'Calculado con tus parciales de '+pfSrcMarks().map((m)=>evName(m[2])).join(', ')+'.';
+  sheet(`<div class="sh-h"><div><h3>${n}</h3></div><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>
+  <div class="pf-q"><span class="pi ${ic}" aria-hidden="true"></span><p><b>Qué mide.</b> ${t} Se compara con atletas de tu mismo nivel.</p></div>
+  <p class="small" style="font-size:14px">${src}</p>
+  <button type="button" class="btn ghost" data-pgo="af" data-shx>Ver competiciones que te van</button>`);
+}
+document.addEventListener('click',(e)=>{
+  const q=e.target.closest('#v-perfil [data-q]');if(q){pfQual(q.dataset.q);return;}
+  const g=e.target.closest('[data-pgo]');if(g){const k=g.dataset.pgo;
+    if(k==='add'){go('anadir');if(typeof setAdd==='function')setAdd('res');return;}
+    if(k==='af'){$('#sheet').classList.remove('on');Object.assign(CF,{af:true});go('competiciones');drawComps();return;}
+    if(['es','pv','sx'].includes(k)&&g.closest('#p-stats')){go('ranking');setR({sexo:k==='sx'?D.P[ME][1]:'',pv:k==='pv'?String(D.PV[ME]):''});setTimeout(()=>{const b=$('#r-me');if(b)b.click();},60);return;}
+  }
+  if(e.target.closest('#p-mall')){PF_ALL=!PF_ALL;perfil();return;}
+  const o=e.target.closest('[data-pord]');if(o){PF_ORD=o.dataset.pord;perfil();return;}
+  if(e.target.closest('#v-perfil [data-save]'))setTimeout(perfil,0);
+});
+
+/* P27: tarjeta para compartir en versión oscura o clara; por defecto, la del tema de la app */
+function stTheme(t){const c=$('.storycard');if(!c)return;c.classList.toggle('lt',t==='light');$$('[data-stt]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.stt===t));}
+function appTheme(){const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[0,0,0];return (+m[0]*.299+ +m[1]*.587+ +m[2]*.114)>140?'light':'dark';}
+$$('[data-stt]').forEach((b)=>b.addEventListener('click',()=>stTheme(b.dataset.stt)));
+document.addEventListener('click',(e)=>{if(e.target.closest('[data-story],[data-share],.p-share,#p-share'))setTimeout(()=>stTheme(appTheme()),0);},true);
 
 function fitPos(){const el=$('#s-pos');if(!el)return;let f=96;el.style.setProperty('font-size',f+'px','important');const w=el.parentElement.clientWidth;while(el.scrollWidth>w&&f>48){f-=2;el.style.setProperty('font-size',f+'px','important');}}
 /* ---------- mensaje del día ---------- */
@@ -1479,7 +1587,7 @@ async function load(){
   }catch(e){$('#who-list').innerHTML='<p class="small">No se han podido cargar los datos. Recarga la página.</p>';return;}
   start();
 }
-function start(){D.EV=D.EV.map((e)=>String(e).replace(/(HYROX|Hybrid Day) Malaga/,'$1 Málaga'));
+function start(){D.EV=D.EV.map((e)=>String(e).replace(/(HYROX|Hybrid Day) Malaga/,'$1 Málaga'));{const ES={Athens:'Atenas',Berlin:'Berlín',Cologne:'Colonia',Copenhagen:'Copenhague',Geneva:'Ginebra',Istanbul:'Estambul',Izmir:'Esmirna','Emea London Olympia':'EMEA Londres Olympia','London Olympia':'Londres Olympia',Nice:'Niza','Paris Gp':'París',Rome:'Roma',Stockholm:'Estocolmo',Turin:'Turín',Vienna:'Viena',Warsaw:'Varsovia',Beijing:'Pekín',Shanghai:'Shanghái',Singapore:'Singapur',Cancun:'Cancún','Sao Paulo':'São Paulo','New York':'Nueva York','Washington Dc':'Washington D. C.','Cape Town':'Ciudad del Cabo','St Gallen':'San Galo',Bordeaux:'Burdeos',Bologna:'Bolonia',Mechelen:'Malinas',Taipei:'Taipéi',Jakarta:'Yakarta',Sydney:'Sídney',Johannesburg:'Johannesburgo',Gdansk:'Gdańsk'};D.EV=D.EV.map((e)=>String(e).replace(/^HYROX (.+?) \(temp/,(m,c)=>'HYROX '+(ES[c]||c)+' (temp').replace('DEKA FIT 2026 Switzerland','DEKA FIT Suiza 2026').replace('DEKA FIT 2026 Manchester Weekend','DEKA FIT Manchester 2026'));}
   BEST=new Map();for(const m of D.M){if(m[8]>(BEST.get(m[0])||0))BEST.set(m[0],m[8]);}
   EVPR={};for(const m of D.M)EVPR[m[2]]=m[1];
   $('#r-pv').innerHTML='<option value="">Toda España</option>'+D.PROV.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join('');
@@ -1889,6 +1997,81 @@ html body .chip.sc{min-height:34px!important;height:34px!important;flex:none}
 /* hueco al final para que la barra «Tú» no tape el paginador ni la última fila */
 html body #v-ranking:after{content:"";display:block;height:30px!important;min-height:30px!important}
 #r-msg:empty{display:none!important}
+</style>
+<style id="pf-v1">html body #p-cat.pf-cat{display:block!important;margin:2px 0 0;font-size:14px;font-weight:600;color:var(--soft)}
+.pf-stats{grid-template-columns:1fr 1fr 1fr!important}
+.pf-stats>div{display:flex;flex-direction:column;gap:1px;cursor:pointer}
+.pf-stats>div.st-main{grid-column:1/-1;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;cursor:default}
+.pf-stats>div.st-main b{font-size:44px!important;line-height:1}
+.pf-stats>div span{font-size:13px;font-weight:700;color:var(--soft)}
+.pf-stats>div small{font-size:12px;color:var(--muted);font-weight:600}
+.pf-stats em{font-style:normal;font-size:13px;font-weight:800}
+.pf-stats em.up{color:var(--good)}
+.pf-stats em.top{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.pf-share{display:flex;align-items:center;justify-content:center;gap:8px}
+.pf-src{margin:-6px 0 2px;font-size:13px;font-weight:600;color:var(--muted)}
+.pc-leg{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:13px;color:var(--muted)}
+.pc-leg b{width:3px;height:16px;border-radius:2px;background:var(--fg)}
+.pbt{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.pb-ch{color:var(--muted);font-size:18px;margin-left:6px;line-height:1}
+html body #p-bars .pb .pb-r{margin-bottom:4px}
+html body #p-bars .pt{height:10px}
+html body #p-bars .pt b{top:-6px!important;height:22px!important;width:3px!important;box-shadow:0 0 0 1.5px var(--panel)}
+.pc-sc{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-top:-6px}
+.pf-strong{display:flex;flex-direction:column;gap:4px;padding-top:12px;border-top:1px solid var(--row);font-size:14px}
+.pf-link{border:0;background:none;padding:10px 0;min-height:44px;text-align:left;font:700 14px var(--ft);color:var(--fg);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pf-empty{display:flex;flex-direction:column;gap:10px}
+.pf-empty b{font:800 16px var(--ft)}
+.pf-empty span{font-size:14px;color:var(--soft)}
+.pf-ghost{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:18px;border:1.5px dashed var(--row2,var(--row));color:var(--soft);font-size:14px}
+.pf-ghost .stars{opacity:.6}
+.pf-mh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pf-ord{margin:0}
+.pf-ord button{min-height:36px;padding:0 12px;font-size:13px}
+#p-marks .mk{display:flex;align-items:center;gap:10px}
+.mk-t{display:flex;align-items:center;gap:6px;font-weight:700;flex-wrap:wrap}
+.mk-t .dob,.mk-t .inrk{padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:0}
+.mk-t .dob{border:1.5px solid var(--muted);color:var(--soft)}
+.mk-t .inrk{background:var(--ac);color:var(--bg)}
+.mk-p{font-weight:800;font-size:16px;white-space:nowrap}
+.mk-p small{font-size:12px;font-weight:600;color:var(--muted)}
+.pf-more{min-height:44px;border:0;background:none;font:700 14px var(--ft);color:var(--fg);text-align:left;padding:8px 0;cursor:pointer}
+.date.mo{gap:0!important}
+.date.mo>span:last-child{font-size:12px;font-weight:800;letter-spacing:.04em;padding:2px 0 3px}
+.afw{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-top:2px}
+.mc-bell{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:var(--row);color:var(--fg);flex:none}
+.mycats summary{gap:12px!important}
+html body .mycats .mc-note{order:-1;margin:0 0 6px!important}
+.pf-q{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.pf-q .pi{width:28px;height:28px;flex:none;margin-top:2px}
+.save[aria-pressed=true]{color:var(--good)!important}
+/* formulario (P14, P15, P23) */
+.f-prog{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:6px;padding:8px 0 10px;background:var(--bg)}
+.f-prog span{font-size:13px;font-weight:700;color:var(--soft)}
+.f-prog i{display:block;height:6px;border-radius:999px;background:var(--row);overflow:hidden}
+.f-prog i b{display:block;height:100%;background:var(--good);border-radius:999px;transition:width .2s}
+.f-ex{font-size:13px;color:var(--soft);width:100%;margin-top:-2px}
+html body #form .sc{display:grid!important;grid-template-columns:repeat(5,1fr);gap:8px}
+html body #form .sc button{min-height:48px!important;height:48px!important;font-size:17px!important}
+.sc-leg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-size:12px;font-weight:600;color:var(--soft);margin-top:-2px}
+.sc-leg span:nth-child(3){text-align:center}.sc-leg span:last-child{text-align:right}
+html body #form .q .ck{min-height:44px;display:flex;align-items:center;gap:10px}
+html body #form .q.miss{outline:2px solid var(--mid);outline-offset:6px;border-radius:12px}
+html body .pf-stats>div:not(.st-main) b{font-size:26px!important}
+
+/* P25: tres cuadros iguales con línea fina */
+html body .pf-stats>div:not(.st-main){min-width:0;padding:12px 10px!important;border-top:1px solid var(--line)!important;border-left:1px solid var(--line)!important}
+html body .pf-stats>div:nth-child(2){border-left:0!important;padding-left:0!important}
+html body .pf-stats>div:not(.st-main) b{font-size:22px!important;white-space:nowrap}
+/* P27: selector y versión clara de la tarjeta */
+.seg.stt{align-self:center;margin-top:-4px}
+html body .storycard.lt{background:#FFFFFF!important;color:#1C1D20;--fg:#1C1D20;--soft:#3A3B41;--muted:#6B6B73;--line:#E4E4E8;box-shadow:0 0 0 1px #E4E4E8}
+html body .storycard.lt .logo,html body .storycard.lt #s-name,html body .storycard.lt #s-pos,html body .storycard.lt #s-line{color:#1C1D20!important}
+html body .storycard.lt .logo b,html body .storycard.lt #s-line .ac,html body .storycard.lt #s-up{color:#1E9E4A!important}
+html body .storycard.lt .eye,html body .storycard.lt #s-line span{color:#6B6B73!important}
+html body .storycard.lt .band{background:#1C1D20!important;color:#fff!important}
+html body .storycard.lt .band b{color:#fff!important}
+html body .storycard.lt #s-mark,html body .storycard.lt #s-mark *{color:#3A3B41!important}
 </style>
 </body>
 </html>
