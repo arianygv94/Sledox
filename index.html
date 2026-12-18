@@ -1445,7 +1445,7 @@ function mensaje(){
   <button type="button" class="btn ghost" data-close="msg">Continuar</button></div>`;
   if(m.rec!=null)$('#m-a').addEventListener('click',()=>{$('#msg').classList.remove('on');openComp(m.rec);});
   else $('#m-a').addEventListener('click',()=>$('#msg').classList.remove('on'));
-  $('#msg').classList.add('on');
+  /* mensaje inicial desactivado (18 dic) */
   /* banner: distancia al siguiente corte */
   const tot=s.sorted.length, pct=Math.max(1,Math.ceil(s.pos/tot*100));
   if(tot){$('#banner-t').innerHTML=`<b>Tienes ${nf.format(s.mine)} puntos. Estás entre el ${pct}&nbsp;% mejor de España.</b>`;$('#banner').style.setProperty('--bar',(100-pct)+'%');$('#banner').hidden=false;}else $('#banner').hidden=true;
