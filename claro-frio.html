@@ -200,49 +200,115 @@ details.filt summary::-webkit-details-marker{display:none}
   <div class="top"><p class="logo"><b>X</b>LED</p></div>
   <div class="seg" role="group" aria-label="Qué quieres añadir"><button type="button" data-as="res" aria-pressed="true">Resultado</button><button type="button" data-as="comp" aria-pressed="false">Competición</button></div>
 
-  <form id="a-res" style="display:flex;flex-direction:column;gap:14px" novalidate>
-    <h1>Añade tu resultado</h1>
-    <button type="button" class="opt hi" id="a-ocr"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><span style="flex:1"><span class="cname" style="display:flex;gap:8px;align-items:center">Sube una captura <span class="tag">Más rápido</span></span><span class="meta" style="display:block">De la web de resultados. Leemos el tiempo y los parciales.</span></span></button>
-    <p class="small" style="text-align:center">o rellénalo a mano</p>
-    <label class="lbl">Prueba<select class="ctl" id="a-pr"><option value="0">HYROX</option><option value="1">DEKA</option><option value="2">Hybrid Day</option><option value="3">Hyatlón</option></select></label>
-    <label class="lbl">Competición<select class="ctl" id="a-ev"></select></label>
-    <label class="lbl">Categoría<select class="ctl" id="a-cat"></select></label>
-    <label class="lbl">Tiempo final<input class="ctl time" id="a-time" inputmode="numeric" placeholder="1:15:50" autocomplete="off"></label>
-    <div class="two">
-      <label class="lbl">Carrera total<input class="ctl" id="a-run" inputmode="numeric" placeholder="38:20" autocomplete="off"></label>
-      <label class="lbl">Estaciones total<input class="ctl" id="a-st" inputmode="numeric" placeholder="31:10" autocomplete="off"></label>
-    </div>
-    <p class="small">Los parciales son obligatorios: con ellos calculamos tu perfil y tu afinidad con cada competición. No cuentan para el ranking.</p>
-    <p class="err" id="a-err" hidden></p>
-    <button type="submit" class="btn">Ver mis puntos</button>
-    <div class="card res" id="a-out" hidden></div>
-  </form>
-
-  <div id="a-comp-box" style="display:none;flex-direction:column;gap:14px">
-    <div id="a-pick" style="display:flex;flex-direction:column;gap:12px">
-      <h1>Añade una competición</h1>
-      <p class="small" style="font-size:14px">¿Conoces una que no está? Elige cómo nos la pasas. La revisamos antes de publicarla.</p>
-      <button type="button" class="opt hi" data-way="foto"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><span style="flex:1"><span class="cname" style="display:flex;gap:8px;align-items:center">Foto del cartel <span class="tag">Más rápido</span></span><span class="meta" style="display:block">Leemos fecha, lugar y formato del cartel.</span></span></button>
-      <div class="opt" style="flex-direction:column;align-items:stretch;gap:10px"><span style="display:flex;gap:14px;align-items:center"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span><span class="cname" style="display:block">Pega el enlace</span><span class="meta">De la web, la inscripción o un post de Instagram.</span></span></span>
-        <span style="display:flex;gap:8px"><input class="ctl" id="a-url" type="url" placeholder="https://" aria-label="Enlace de la competición"><button type="button" class="chip" data-way="link" style="height:46px;background:var(--inv);color:var(--bg);border-color:var(--inv)">Leer</button></span></div>
-      <button type="button" class="opt" data-way="mano"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span><span style="flex:1"><span class="cname" style="display:block">Añadir a mano</span><span class="meta">Rellena tú nombre, fecha, lugar y modalidades.</span></span></button>
-    </div>
-    <form id="a-rev" style="display:none;flex-direction:column;gap:12px">
-      <button type="button" class="chip ic" id="a-back" style="align-self:flex-start"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Volver</button>
-      <div style="display:flex;gap:16px;align-items:center"><div class="poster" id="a-poster" aria-hidden="true"><span>HYBRID RACE</span><span style="font-size:12px">13 FEB<br>ALCOBENDAS</span></div><div><p class="eye" id="a-src">Leído del cartel</p><h1 class="h2">Revisa los datos</h1><p class="small">Toca un campo para corregirlo.</p></div></div>
-      <div>
-        <label class="rv"><span>Nombre</span><input id="r1"></label>
-        <label class="rv"><span>Fecha</span><input id="r2"></label>
-        <label class="rv"><span>Lugar</span><input id="r3"></label>
-        <label class="rv"><span>Modalidad</span><input id="r4"></label>
-        <label class="rv"><span>Precio</span><input id="r5"></label>
-        <label class="rv"><span>Inscripción</span><input id="r6" placeholder="Enlace (opcional)"></label>
+  <!-- RESULTADO -->
+  <div id="a-res" class="an-box" style="display:flex">
+    <!-- R0: portada -->
+    <div id="an-r0" class="an-step">
+      <h1>Añade tu resultado</h1>
+      <div id="an-draft" class="an-draft" hidden></div>
+      <button type="button" class="opt hi" id="a-ocr"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><span style="flex:1"><span class="cname" style="display:flex;gap:8px;align-items:center">Sube una captura <span class="tag">Más rápido</span></span><span class="meta" style="display:block">De la web de resultados. Puedes elegir hasta 3 si tus parciales ocupan varias pantallas.</span></span></button>
+      <div class="opt an-link"><span style="display:flex;gap:14px;align-items:center"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span><span class="cname" style="display:block">Pega el enlace de tu resultado</span><span class="meta">De la web oficial de resultados.</span></span></span>
+        <span class="an-urlrow"><input class="ctl" id="an-rurl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://" aria-label="Enlace de tu resultado"><button type="button" class="btn sm" id="an-rread" disabled>Leer</button></span>
+        <button type="button" class="chip an-paste" data-paste="an-rurl">Pegar enlace copiado</button></div>
+      <p class="an-or">Sin captura: rellénalo a mano</p>
+      <div class="an-prs" role="group" aria-label="Prueba">
+        <button type="button" class="an-pr" data-fmt="hyrox"><b>HYROX</b><span>8 km · 8 estaciones</span></button>
+        <button type="button" class="an-pr" data-fmt="deka"><b>DEKA</b><span>FIT · MILE · STRONG</span></button>
+        <button type="button" class="an-pr" data-fmt="hy"><b>Hyatlón</b><span>H8 · H6</span></button>
+        <button type="button" class="an-pr" data-fmt="hd"><b>Hybrid Day</b><span>8 km · 8 estaciones</span></button>
+        <button type="button" class="an-pr wide" data-fmt="otra"><b>Otra competición</b><span>Montas tú el recorrido</span></button>
       </div>
-      <button type="submit" class="btn">Enviar para revisión</button>
-      <p class="v2">Enviar competiciones llegará en la próxima versión.</p>
+    </div>
+
+    <!-- R1: leyendo -->
+    <div id="an-read" class="an-step an-reading" hidden><div class="an-spin" aria-hidden="true"></div><p id="an-readtxt">Leyendo tu captura…</p></div>
+
+    <!-- R2: datos + parciales -->
+    <form id="an-r2" class="an-step" hidden novalidate>
+      <div class="an-head"><button type="button" class="chip ic" data-anback><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Volver</button><span class="eye" id="an-src"></span></div>
+      <div id="an-shot" class="an-shot" hidden></div>
+      <h1 class="h2" id="an-title">HYROX</h1>
+      <div id="an-sub" class="seg an-subfmt" role="group" aria-label="Formato" hidden></div>
+      <label class="lbl">Competición<span class="an-evwrap"><input class="ctl" id="an-evq" autocomplete="off" placeholder="Busca la competición" aria-label="Busca la competición"></span></label>
+      <div id="an-evrec" class="an-chips"></div>
+      <div id="an-evlist" class="an-evlist" hidden></div>
+      <div id="an-otra" hidden><label class="lbl">Nombre de la competición<input class="ctl" id="an-oname" autocomplete="off" placeholder="Nombre y ciudad"></label></div>
+      <div id="an-cats">
+        <p class="lbl0">Categoría</p>
+        <div class="an-chips" id="an-niv" role="group" aria-label="Nivel"></div>
+        <div class="an-chips" id="an-mod" role="group" aria-label="Modalidad"></div>
+        <div class="an-chips" id="an-sx" role="group" aria-label="Sexo"></div>
+        <p class="small" id="an-catn"></p>
+      </div>
+      <div id="an-dob" hidden><p class="small">Pon los tiempos del equipo, tal como salen en la web.</p><label class="lbl">Tu pareja <span class="opt0">(opcional)</span><input class="ctl" id="an-partner" autocomplete="off" placeholder="Nombre y apellidos"></label></div>
+      <p class="small an-why">Con tus parciales calculamos tu perfil de atleta y las competiciones que mejor te van. Para el ranking cuenta el tiempo total.</p>
+      <div class="an-sum" id="an-sum" aria-live="polite"></div>
+      <div class="an-tools"><button type="button" class="chip" id="an-pastet">Pegar tiempos de la web</button></div>
+      <div id="an-rows" class="an-rows"></div>
+      <div id="an-build" class="an-build" hidden><button type="button" class="chip" data-add="run">+ Carrera</button><button type="button" class="chip" data-add="st">+ Estación</button></div>
+      <div id="an-stpick" class="an-chips" hidden></div>
+      <p class="an-msg" id="an-msg" hidden></p>
+      <button type="submit" class="btn" id="an-save">Guardar y ver mis puntos</button>
     </form>
+
+    <!-- R3: confirmación -->
+    <div id="an-r3" class="an-step" hidden></div>
+    <div id="a-out" hidden></div><p id="a-err" hidden></p>
   </div>
+
+  <!-- COMPETICIÓN -->
+  <div id="a-comp-box" class="an-box" style="display:none">
+    <div id="a-pick" class="an-step">
+      <h1>Añade una competición</h1>
+      <p class="small" style="font-size:14px">¿Conoces una que no está? Elige cómo nos la pasas. La revisamos y la publicamos en un máximo de 48 h.</p>
+      <button type="button" class="opt hi" data-way="foto"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><span style="flex:1"><span class="cname" style="display:flex;gap:8px;align-items:center">Foto del cartel <span class="tag">Más rápido</span></span><span class="meta" style="display:block">Leemos fecha, lugar y formato del cartel.</span></span></button>
+      <div class="opt an-link"><span style="display:flex;gap:14px;align-items:center"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span><span class="cname" style="display:block">Pega el enlace</span><span class="meta">De la web, la inscripción o un post de Instagram.</span></span></span>
+        <span class="an-urlrow"><input class="ctl" id="a-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://" aria-label="Enlace de la competición"><button type="button" class="btn sm" data-way="link" id="a-read" disabled>Leer</button></span>
+        <button type="button" class="chip an-paste" data-paste="a-url">Pegar enlace copiado</button>
+        <p class="an-msg" id="a-urlmsg" hidden></p></div>
+      <button type="button" class="opt" data-way="mano"><span class="oi" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span><span style="flex:1"><span class="cname" style="display:block">Cuéntanosla con tus palabras</span><span class="meta">Escribe lo que sepas y nosotros la ordenamos.</span></span></button>
+    </div>
+
+    <form id="a-rev" class="an-step" hidden novalidate>
+      <div class="an-head"><button type="button" class="chip ic" data-cback><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Volver</button></div>
+      <div style="display:flex;gap:16px;align-items:center"><div class="poster" id="a-poster" aria-hidden="true"><span>HYBRID RACE</span><span style="font-size:12px">13 FEB<br>ALCOBENDAS</span></div><div><p class="eye" id="a-src">Leído del cartel</p><h1 class="h2">Revisa los datos</h1><p class="small">Toca un dato para corregirlo.</p></div></div>
+      <div id="a-dup" hidden></div>
+      <div id="a-fields"></div>
+      <button type="submit" class="btn">Enviar para revisión</button>
+      <p class="small" style="text-align:center">La revisamos y la publicamos en un máximo de 48 h.</p>
+    </form>
+
+    <form id="a-txt" class="an-step" hidden novalidate>
+      <div class="an-head"><button type="button" class="chip ic" data-cback><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Volver</button></div>
+      <h1 class="h2">Cuéntanos la competición</h1>
+      <p class="small">Escribe todo lo que sepas, como se lo contarías a un amigo. Nuestra IA lo ordena y el equipo lo revisa antes de publicarla.</p>
+      <textarea class="ctl an-ta" id="a-story" rows="8" placeholder="Ej.: El sábado 13 de febrero hay una hybrid race en el Pabellón Amaya de Alcobendas. 8 tramos de 500 m con estaciones tipo HYROX, individual y por parejas. 40 €, inscripción en su Instagram @…"></textarea>
+      <p class="lbl0">Lo que más nos ayuda</p>
+      <div class="an-hints" id="a-hints"></div>
+      <p class="an-msg" id="a-txtmsg" hidden></p>
+      <button type="submit" class="btn" id="a-txtsend" disabled>Enviar para revisión</button>
+      <p class="small" style="text-align:center">La revisamos y la publicamos en un máximo de 48 h.</p>
+    </form>
+
+    <div id="a-sent" class="an-step" hidden></div>
+  </div>
+
+  <!-- teclado de tiempos -->
+  <div id="an-kp" class="an-kp" hidden aria-label="Teclado de tiempos">
+    <div class="an-kph"><span id="an-kpn"></span><b id="an-kpv">–:––</b></div>
+    <div class="an-kpg">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <button type="button" data-k="prev" aria-label="Anterior">‹ Anterior</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Borrar">⌫</button>
+    </div>
+    <div class="an-kpf"><button type="button" class="chip" data-k="hide">Ocultar</button><button type="button" class="btn sm" data-k="next">Siguiente ›</button></div>
+  </div>
+
+  <!-- pegar tiempos -->
+  <div id="an-pastebox" class="an-sheet" hidden><div class="an-sheetin"><h2 class="h2" style="font-size:20px">Pega los tiempos</h2><p class="small">Copia en la web de resultados la lista de tiempos y pégala aquí. Los colocamos en orden.</p><textarea class="ctl an-ta" id="an-pastet-ta" rows="6" placeholder="1:14:19  4:21  4:02  3:10 …"></textarea><div style="display:flex;gap:10px"><button type="button" class="chip" data-pclose>Cancelar</button><button type="button" class="btn" id="an-pastego" style="flex:1">Colocar tiempos</button></div></div></div>
 </section>
+
 
 <!-- ============ PERFIL ============ -->
 <style>
@@ -266,6 +332,7 @@ details.filt summary::-webkit-details-marker{display:none}
   <section style="display:flex;flex-direction:column;gap:8px" id="p-bestbox"><h2>Las que más te van</h2><div id="p-best" style="display:flex;flex-direction:column;gap:8px"></div></section>
   <section style="display:flex;flex-direction:column;gap:6px"><div class="pf-mh"><h2>Tus marcas</h2><div class="seg pf-ord" id="p-mord" role="group" aria-label="Orden de tus marcas"><button type="button" data-pord="best" aria-pressed="true">Mejores</button><button type="button" data-pord="rec" aria-pressed="false">Recientes</button></div></div><p class="small" style="margin-top:-2px">Los puntos comparan tu tiempo con el de tu categoría. En el ranking cuenta tu mejor marca.</p><div id="p-marks"></div></section>
   <details class="mycats" id="p-mycats"><summary><span class="mc-bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="mc-h"><b>Avisos de plazas HYROX</b><span class="mc-v"></span></span><span class="wy-ch" aria-hidden="true"></span></summary><p class="mc-note">Si vuelven a salir plazas de una HYROX en estas categorías, sean Open o Pro, te avisamos.</p><div class="mc-list"></div></details>
+  <div id="p-sends" class="pf-sends" hidden></div>
   <button type="button" class="btn ghost" id="p-switch">Cambiar de atleta</button>
 </section>
 
@@ -1048,57 +1115,295 @@ function calcForm(){
 }
 
 
-/* ---------- añadir resultado (calcula puntos y puesto, sin guardar) ---------- */
-function setAdd(k){$$('[data-as]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.as===k));$('#a-res').style.display=k==='res'?'flex':'none';$('#a-comp-box').style.display=k==='comp'?'flex':'none';}
+/* ---------- Añadir V1.0 (18 dic 2026): recorridos conocidos ----------
+   Verificados con reglamentos y webs oficiales. r = metros de cada tramo de carrera antes de cada estación
+   (0 = sin carrera); st = [nombre, medida, icono]; rz = nombre del tiempo de transiciones; fin = tramo final
+   hasta meta (Hyatlón). Con esto se pintan los campos de parciales en el orden real de la carrera. */
+const HX8=[['SkiErg','1.000 m','skierg'],['Sled Push','50 m','sledpush'],['Sled Pull','50 m','sledpull'],['Burpee Broad Jump','80 m','burpee'],['Row','1.000 m','rower'],['Farmers Carry','200 m','farmers'],['Sandbag Lunges','100 m','sandbag'],['Wall Balls','100 reps','wallball']];
+const DK10=[['RAM Lunges','30 reps','sandbag'],['Row','500 m','rower'],['Box Jump Over','20 reps','boxjump'],['Med Ball Sit-Up Throw','20 reps','medball'],['SkiErg','500 m','skierg'],['Farmers Carry','100 m','farmers'],['Air Bike','25 cal','airbike'],['Dead Ball Wall Over','20 reps','deadball'],['Tank Push/Pull','5 × 10 m','sledpush'],['RAM Burpees','20 reps','burpee']];
+const FMT={
+  hyrox:{n:'HYROX',pr:0,r:1000,st:HX8,rz:'Roxzone'},
+  fit:{n:'DEKA FIT',pr:1,r:500,st:DK10,rz:'Transiciones',grp:'deka'},
+  mile:{n:'DEKA MILE',pr:1,r:160,st:DK10,rz:'Transiciones',grp:'deka'},
+  strong:{n:'DEKA STRONG',pr:1,r:0,st:DK10,rz:'Transiciones',grp:'deka'},
+  h8:{n:'Hyatlón H8',pr:3,r:1000,st:HX8,rz:'Transiciones',fin:'Sprint final',grp:'hy'},
+  h6:{n:'Hyatlón H6',pr:3,r:1000,st:[HX8[0],HX8[1],HX8[3],HX8[4],HX8[6],HX8[7]],rz:'Transiciones',fin:'Sprint final',grp:'hy'},
+  hd:{n:'Hybrid Day',pr:2,r:1000,st:HX8,rz:'Transiciones'},
+  otra:{n:'Otra competición',pr:null,r:0,st:[],rz:'Transiciones'}
+};
+const SUBS={deka:[['fit','FIT'],['mile','MILE'],['strong','STRONG']],hy:[['h8','H8'],['h6','H6']]};
+
+/* ---------- Añadir V1.0 (18 dic 2026, revisión con 5 agentes ciegos) ----------
+   Resultado: portada con 3 vías (captura, enlace, a mano). A mano: eliges la prueba y salen los parciales
+   en orden (carrera, estación, …, sprint final, Roxzone/Transiciones calculada). Teclado de tiempos propio
+   (dígitos desde la derecha, autoavance), suma en vivo y avisos neutros. Un solo botón: guardar y ver puntos.
+   Competición: foto del cartel, enlace o texto libre; revisión del equipo en un máximo de 48 h. */
+const AN={fmt:null,src:'manual',ev:null,cat:null,sel:{niv:'',mod:'',sx:''},rows:[],act:-1,buf:'',rzM:false,shot:false};
+let AN_DRAFT=null;const SENDS=[];
+const anSec=(t)=>t==null?'–:––':hms(t);
+const anLbl=(id)=>document.getElementById(id);
+function anShow(id){['an-r0','an-read','an-r2','an-r3'].forEach((x)=>{anLbl(x).hidden=x!==id;});kpClose();const v=anLbl('v-anadir');if(v)v.scrollTop=0;}
+function setAdd(k){$$('[data-as]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.as===k));$('#a-res').style.display=k==='res'?'flex':'none';$('#a-comp-box').style.display=k==='comp'?'flex':'none';kpClose();if(k==='res'&&!anLbl('an-r2').hidden)return;if(k==='res'){anDraftBanner();}}
 $$('[data-as]').forEach((b)=>b.addEventListener('click',()=>setAdd(b.dataset.as)));
-let EVPR=null;
-function fillEv(){
-  const pr=Number($('#a-pr').value);
-  const evs=[...new Set(Object.keys(D.T).map((k)=>Number(k.split('|')[0])))].filter((e)=>EVPR[e]===pr).sort((a,b)=>D.EV[a].localeCompare(D.EV[b],'es'));
-  $('#a-ev').innerHTML=evs.map((e)=>`<option value="${e}">${esc(D.EV[e])}</option>`).join('');fillCat();
+
+/* categorías: cada nombre de D.CAT se traduce a nivel, modalidad y sexo para elegirla con chips */
+function catInfo(n){n=String(n);return {niv:/Pro|lite/.test(n)?'P':'O',mod:/mixto/.test(n)?'X':/Dobles|Parejas/.test(n)?'D':'I',sx:/mixto/.test(n)?'X':/mujeres/.test(n)?'F':'M'};}
+const NIVL={O:'Open',P:'Pro / Élite'},MODL={I:'Individual',D:'Dobles'},SXL={M:'Hombres',F:'Mujeres',X:'Mixto'};
+function anCats(){
+  const box=anLbl('an-cats');let L=[];
+  if(AN.ev!=null)L=Object.keys(D.T).filter((k)=>k.split('|')[0]===String(AN.ev)).map((k)=>Number(k.split('|')[1]));
+  const infos=L.map((c)=>({c,...catInfo(D.CAT[c])}));
+  const avail=(f)=>AN.fmt==='otra'||!infos.length?true:infos.some(f);
+  const nivs=['O','P'].filter((v)=>avail((x)=>x.niv===v));
+  const mods=['I','D'].filter((v)=>avail((x)=>(v==='D'?x.mod!=='I':x.mod==='I')));
+  if(!nivs.includes(AN.sel.niv))AN.sel.niv=nivs[0]||'';
+  if(!mods.includes(AN.sel.mod))AN.sel.mod=mods[0]||'';
+  const sxs=(AN.sel.mod==='D'?['M','F','X']:['M','F']).filter((v)=>avail((x)=>x.sx===v&&(AN.sel.mod==='D'?x.mod!=='I':x.mod==='I')));
+  if(!sxs.includes(AN.sel.sx))AN.sel.sx=sxs.includes(D.P[ME][1])?D.P[ME][1]:(sxs[0]||'');
+  const chips=(id,opts,lab,key)=>{anLbl(id).innerHTML=opts.length>1?opts.map((v)=>`<button type="button" class="chip" data-ac="${key}" data-v="${v}" aria-pressed="${AN.sel[key]===v}">${lab[v]}</button>`).join(''):opts.length?`<span class="chip on1">${lab[opts[0]]}</span>`:'';};
+  chips('an-niv',nivs,NIVL,'niv');chips('an-mod',mods,MODL,'mod');chips('an-sx',sxs,SXL,'sx');
+  const hit=infos.find((x)=>x.niv===AN.sel.niv&&x.sx===AN.sel.sx&&(AN.sel.mod==='D'?x.mod!=='I':x.mod==='I'));
+  AN.cat=hit?hit.c:null;
+  anLbl('an-catn').textContent=AN.fmt==='otra'?'':AN.ev==null?'Elige primero la competición.':hit?D.CAT[hit.c]:'Esta competición no tiene esa categoría.';
+  anLbl('an-dob').hidden=AN.sel.mod!=='D';
+  $$('[data-ac]',box).forEach((b)=>b.addEventListener('click',()=>{AN.sel[b.dataset.ac]=b.dataset.v;anCats();}));
 }
-function fillCat(){
-  const ev=$('#a-ev').value;const cats=Object.keys(D.T).filter((k)=>k.split('|')[0]===ev).map((k)=>Number(k.split('|')[1])).sort((a,b)=>D.CAT[a].localeCompare(D.CAT[b],'es'));
-  $('#a-cat').innerHTML=cats.map((c)=>`<option value="${c}">${esc(D.CAT[c])}</option>`).join('');$('#a-out').hidden=true;
+
+/* competiciones de la prueba elegida, de la más reciente a la más antigua, con buscador */
+function anYear(n){const m=String(n).match(/temp\. (\d\d)\/(\d\d)/);if(m)return 2000+Number(m[2]);const y=String(n).match(/20\d\d/);return y?Number(y[0]):2026;}
+function anEvs(){
+  const f=FMT[AN.fmt];if(!f||f.pr==null)return [];
+  let L=[...new Set(Object.keys(D.T).map((k)=>Number(k.split('|')[0])))].filter((e)=>EVPR[e]===f.pr);
+  if(AN.fmt==='h6')L=L.filter((e)=>/H6/.test(D.EV[e]));if(AN.fmt==='h8')L=L.filter((e)=>/H8/.test(D.EV[e]));
+  if(AN.fmt==='mile'||AN.fmt==='strong')L=[];
+  return L.sort((a,b)=>anYear(D.EV[b])-anYear(D.EV[a])||D.EV[a].localeCompare(D.EV[b],'es'));
 }
-$('#a-pr').addEventListener('change',fillEv);$('#a-ev').addEventListener('change',fillCat);$('#a-cat').addEventListener('change',()=>{$('#a-out').hidden=true;});
-$('#a-ocr').addEventListener('click',()=>{
-  const m=D.M.filter((x)=>x[0]===ME).sort((a,b)=>b[8]-a[8])[0];
-  if(m){$('#a-pr').value=m[1];fillEv();$('#a-ev').value=m[2];fillCat();$('#a-cat').value=m[3];const t=Math.round(m[7]*.98);$('#a-time').value=hms(t);$('#a-run').value=mss(Math.round(t*.49));$('#a-st').value=mss(Math.round(t*.44));}
-  toast('Captura leída (simulado). Revisa los datos antes de seguir.');
-});
-const ptsOf=(ev,cat,x)=>{const k=D.T[ev+'|'+cat];if(!k)return null;const y=k[0]+k[1]*x;return Math.max(100,Math.round(y>0?y**1.8:0));};
-$('#a-res').addEventListener('submit',(e)=>{
-  e.preventDefault();const er=$('#a-err');er.hidden=true;$('#a-out').hidden=true;
-  const fail=(m)=>{er.textContent=m;er.hidden=false;};
-  const t=parseT($('#a-time').value),r=parseT($('#a-run').value),s=parseT($('#a-st').value);
-  if(!t)return fail('Escribe el tiempo final, por ejemplo 1:15:50.');
-  if(!r||!s)return fail('Faltan los parciales: carrera total y estaciones total son obligatorios.');
-  if(r+s>t)return fail('Carrera más estaciones no puede superar el tiempo final.');
-  const ev=Number($('#a-ev').value),cat=Number($('#a-cat').value),pts=ptsOf(ev,cat,t);
-  if(pts==null)return fail('No tenemos tabla de puntos para esta categoría.');
-  const old=BEST.get(ME)||0, nb=Math.max(old,pts);
+function anEvDraw(){
+  const q=norm(anLbl('an-evq').value.trim()),all=anEvs(),box=anLbl('an-evlist');
+  if(AN.fmt==='mile'||AN.fmt==='strong'){box.hidden=false;box.innerHTML=`<p class="small" style="padding:10px 4px">Todavía no tenemos competiciones de ${FMT[AN.fmt].n} en el ranking. Puedes guardarla en «Otra competición».</p>`;anLbl('an-evrec').innerHTML='';return;}
+  const mine=[...new Set(D.M.filter((m)=>m[0]===ME&&all.includes(m[2])).map((m)=>m[2]))].slice(0,3);
+  anLbl('an-evrec').innerHTML=AN.ev==null&&mine.length?`<span class="small" style="width:100%">Tus competiciones</span>`+mine.map((e)=>`<button type="button" class="chip" data-aev="${e}">${esc(evName(e))}</button>`).join(''):'';
+  if(AN.fmt==='otra'||(AN.ev!=null&&(!q||anLbl('an-evq').value===evName(AN.ev)))){box.hidden=true;return;}
+  const L=(q?all.filter((e)=>norm(D.EV[e]+' '+evName(e)).includes(q)):all).slice(0,8);
+  box.hidden=false;box.innerHTML=L.length?L.map((e)=>`<button type="button" data-aev="${e}">${esc(evName(e))}</button>`).join(''):'<p class="small" style="padding:10px 4px">No la encontramos. Prueba con la ciudad.</p>';
+}
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-aev]');if(!b)return;AN.ev=Number(b.dataset.aev);anLbl('an-evq').value=evName(AN.ev);anLbl('an-evlist').hidden=true;anEvDraw();anCats();anDraft();});
+
+/* filas de parciales según el recorrido */
+function anRowsFor(k){
+  const f=FMT[k],R=[{k:'tot',n:'Tiempo total',m:'h:mm:ss',t:'tot',v:null,max:14400,lo:1200,hi:14400}];
+  if(k==='otra')return R.concat([{k:'rz',n:'Transiciones',m:'calculada',t:'rz',v:null,max:3600,lo:0,hi:1800}]);
+  const rm=f.r>=1000?[150,900]:f.r>=500?[70,480]:[20,180];
+  f.st.forEach((s,i)=>{
+    if(f.r)R.push({k:'r'+i,n:'Carrera '+(i+1),m:(f.r>=1000?'1.000 m':f.r+' m'),t:'run',ic:'run',v:null,max:f.r>=1000?1200:600,lo:rm[0],hi:rm[1]});
+    R.push({k:'s'+i,n:s[0],m:s[1],t:'st',ic:s[2],v:null,max:1800,lo:15,hi:1200});
+  });
+  if(f.fin)R.push({k:'fin',n:f.fin,m:'hasta meta',t:'fin',ic:'run',v:null,max:600,lo:10,hi:300});
+  R.push({k:'rz',n:f.rz,m:'calculada',t:'rz',v:null,max:3600,lo:60,hi:1500});
+  return R;
+}
+const RUNI='<path d="M13 4a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0"/><path d="m7 21 3-6 3 2v4"/><path d="M6 12l3-4 4 1 3 3 3 1"/><path d="m10 15-1-4"/>';
+const ZI='<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>';
+function anRowIco(r){if(r.t==='tot')return SVGI('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/>',22);if(r.t==='rz')return SVGI(ZI,22);if(r.t==='run'||r.t==='fin')return SVGI(RUNI,22);return STPIC_ICO(r.ic);}
+function STPIC_ICO(k){try{return ico(k,22,1.8,'pic');}catch(e){return '<span style="width:22px"></span>';}}
+function anCalc(){
+  const tot=AN.rows.find((r)=>r.t==='tot'),rz=AN.rows.find((r)=>r.t==='rz');
+  const parts=AN.rows.filter((r)=>r.t!=='tot'&&r.t!=='rz');
+  const sum=parts.reduce((a,r)=>a+(r.v||0),0),filled=parts.filter((r)=>r.v!=null).length;
+  if(!AN.rzM){rz.v=tot.v!=null&&filled===parts.length&&parts.length&&tot.v-sum>=0?tot.v-sum:null;}
+  return {tot,rz,parts,sum,filled};
+}
+function anWarn(r){if(r.v==null)return '';if(r.bad)return 'Revisa los segundos';if(r.flag)return 'Revisa: no lo leímos claro';if(r.t!=='rz'&&(r.v<r.lo||r.v>r.hi))return 'Poco habitual, ¿lo dejas así?';if(r.t==='rz'&&r.v>r.hi)return 'Poco habitual, ¿lo dejas así?';return '';}
+function anDraw(){
+  const {tot,rz,parts,sum,filled}=anCalc();
+  anLbl('an-rows').innerHTML=AN.rows.map((r,i)=>{const w=anWarn(r);const calc=r.t==='rz'&&!AN.rzM;
+    return `<button type="button" class="an-row${r.t==='tot'?' tot':''}${i===AN.act?' act':''}${w?' warn':''}${calc?' calc':''}" data-ar="${i}" aria-label="${esc(r.n)}, ${r.v==null?'vacío':anSec(r.v)}"><span class="an-ri">${anRowIco(r)}</span><span class="an-rn"><b>${esc(r.n)}</b><span>${esc(calc?(r.v==null?'se calcula sola':'calculada · toca para cambiarla'):r.m)}${w?` · <em>${w}</em>`:''}</span></span><span class="an-rv${r.v==null?' empty':''}">${i===AN.act?anFmtBuf(AN.buf,r):anSec(r.v)}</span>${AN.fmt==='otra'&&r.t!=='tot'&&r.t!=='rz'?`<span class="an-del" data-adel="${i}" aria-label="Quitar">×</span>`:''}</button>`;}).join('');
+  const s=anLbl('an-sum');const n=parts.length;
+  let st='';const all=tot.v!=null&&filled===n&&n;
+  if(all){const diff=tot.v-sum-(AN.rzM?rz.v||0:0);
+    if(!AN.rzM&&tot.v-sum<0)st=`<span class="an-st no">La suma pasa del total en ${hms(sum-tot.v)}. Revisa los tramos marcados.</span>`;
+    else if(AN.rzM&&Math.abs(diff)>5)st=`<span class="an-st no">${diff>0?'Faltan':'Sobran'} ${hms(Math.abs(diff))} para cuadrar con el total.</span>`;
+    else st='<span class="an-st ok">Cuadra ✓</span>';}
+  else st=`<span class="an-st">${filled+(tot.v!=null?1:0)} de ${n+1} tiempos</span>`;
+  s.innerHTML=`<span>Suma <b>${anSec(sum)}</b> de <b>${anSec(tot.v)}</b></span><span>${esc(rz.n)} <b>${anSec(rz.v)}</b></span>${st}`;
+  anLbl('an-build').hidden=AN.fmt!=='otra';
+}
+function anFmtBuf(b,r){if(!b)return '<i>–:––</i>';const d=b.replace(/^0+/,'')||'0';const s=d.padStart(3,'0');const sec=s.slice(-2),min=s.slice(-4,-2).replace(/^0(?=\d)/,''),h=s.length>4?s.slice(0,-4):'';return h?`${h}:${min.padStart(2,'0')}:${sec}`:`${min||'0'}:${sec}`;}
+function anBufVal(b){if(!b)return null;const n=b.replace(/^0+/,'');if(!n)return 0;const s=n.padStart(3,'0');const sec=Number(s.slice(-2)),min=Number(s.slice(-4,-2)||0),h=Number(s.length>4?s.slice(0,-4):0);return {v:h*3600+min*60+sec,bad:sec>59||(s.length>4&&min>59)};}
+
+/* teclado propio: dígitos desde la derecha («412» → 4:12) y salto al siguiente cuando ya no cabe un dígito más */
+function kpOpen(i){if(i<0||i>=AN.rows.length){kpClose();return;}AN.act=i;const r=AN.rows[i];AN.buf='';if(r.t==='rz')AN.rzM=true;
+  anLbl('an-kp').hidden=false;anLbl('v-anadir').classList.add('kp-on');anLbl('an-kpn').textContent=r.n+(r.m&&r.t!=='rz'?' · '+r.m:'');kpHead();anDraw();
+  const el=document.querySelector(`[data-ar="${i}"]`);if(el)el.scrollIntoView({block:'center',behavior:'smooth'});}
+function kpHead(){const r=AN.rows[AN.act];if(!r)return;anLbl('an-kpv').innerHTML=AN.buf?anFmtBuf(AN.buf,r):anSec(r.v);}
+function kpClose(){AN.act=-1;AN.buf='';const k=anLbl('an-kp');if(k)k.hidden=true;const v=anLbl('v-anadir');if(v)v.classList.remove('kp-on');if(AN.rows.length&&!anLbl('an-r2').hidden)anDraw();}
+function kpCommit(){const r=AN.rows[AN.act];if(!r||!AN.buf)return;const x=anBufVal(AN.buf);r.v=x.v;r.bad=x.bad;r.flag=false;AN.buf='';anDraft();}
+function kpNext(d){kpCommit();let i=AN.act+d;if(i>=0&&i<AN.rows.length&&AN.rows[i].t==='rz'&&!AN.rzM&&d>0)i++;if(i<0||i>=AN.rows.length){kpClose();return;}kpOpen(i);}
+anLbl('an-kp').addEventListener('click',(e)=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,r=AN.rows[AN.act];if(!r)return;
+  if(k==='next')return kpNext(1);if(k==='prev')return kpNext(-1);if(k==='hide'){kpCommit();return kpClose();}
+  if(k==='del'){AN.buf=AN.buf.slice(0,-1);if(!AN.buf){r.v=null;}}
+  else{if(AN.buf.length>=6)return;AN.buf+=k;const now=anBufVal(AN.buf);const more=anBufVal(AN.buf+'0');
+    if(AN.buf.replace(/^0+/,'').length>=3&&more&&more.v>r.max&&!now.bad){kpHead();anDraw();if(navigator.vibrate)try{navigator.vibrate(8);}catch(_){};setTimeout(()=>kpNext(1),120);return;}}
+  kpHead();anDraw();});
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-ar]');if(!b)return;const d=e.target.closest('[data-adel]');
+  if(d){AN.rows.splice(Number(d.dataset.adel),1);kpClose();anDraw();return;}
+  if(AN.act>=0)kpCommit();kpOpen(Number(b.dataset.ar));});
+
+/* abrir el formulario de parciales */
+function anStart(k,src,fill){
+  AN.fmt=k;AN.src=src||'manual';AN.ev=null;AN.cat=null;AN.rzM=false;AN.act=-1;AN.buf='';AN.shot=false;
+  const best=D.M.filter((m)=>m[0]===ME).sort((a,b)=>b[8]-a[8])[0];
+  AN.sel={niv:best?best[5]:'O',mod:best?(best[4]==='I'?'I':'D'):'I',sx:D.P[ME][1]};
+  AN.rows=anRowsFor(k);
+  const f=FMT[k];anLbl('an-title').textContent=f.grp==='deka'?'DEKA':f.grp==='hy'?'Hyatlón':f.n;
+  const sub=SUBS[f.grp];const sb=anLbl('an-sub');sb.hidden=!sub;
+  if(sub)sb.innerHTML=sub.map(([v,t])=>`<button type="button" data-asub="${v}" aria-pressed="${v===k}">${t}</button>`).join('');
+  anLbl('an-src').textContent=AN.src==='shot'?'Leído de tu captura':AN.src==='link'?'Leído del enlace':'A mano';
+  anLbl('an-otra').hidden=k!=='otra';$('#an-evq').closest('.lbl').hidden=k==='otra';anLbl('an-evrec').hidden=k==='otra';
+  anLbl('an-evq').value='';anLbl('an-evlist').hidden=true;anLbl('an-msg').hidden=true;anLbl('an-partner').value='';anLbl('an-oname').value='';
+  anLbl('an-shot').hidden=true;anLbl('an-pastet').hidden=AN.src!=='manual';
+  if(fill)fill();
+  anEvDraw();anCats();anDraw();anShow('an-r2');
+}
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-asub]');if(!b)return;const keep=AN.rows.map((r)=>r.v);const k=b.dataset.asub;anStart(k);});
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-fmt]');if(!b)return;const k=b.dataset.fmt;anStart(k==='deka'?'fit':k==='hy'?'h8':k);});
+anLbl('an-evq').addEventListener('input',()=>{AN.ev=null;anEvDraw();anCats();});
+anLbl('an-evq').addEventListener('focus',()=>{kpClose();anEvDraw();});
+$$('[data-anback]').forEach((b)=>b.addEventListener('click',()=>{anDraft();anShow('an-r0');anDraftBanner();}));
+const STNAMES=[...new Map([...HX8,...DK10].map((x)=>[x[0],x])).values()];
+function anAddRow(row){AN.rows.splice(AN.rows.length-1,0,row);anLbl('an-stpick').hidden=true;anDraw();kpOpen(AN.rows.length-2);}
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-add]');if(!b)return;
+  if(b.dataset.add==='run'){const n=AN.rows.filter((r)=>r.t==='run').length+1;anAddRow({k:'r'+Date.now(),n:'Carrera '+n,m:'tramo de carrera',t:'run',ic:'run',v:null,max:1800,lo:20,hi:1500});return;}
+  const p=anLbl('an-stpick');p.hidden=!p.hidden;kpClose();
+  p.innerHTML=STNAMES.map((x,i)=>`<button type="button" class="chip" data-stn="${i}">${esc(x[0])}</button>`).join('')+'<button type="button" class="chip" data-stn="-1">Otra estación</button>';});
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-stn]');if(!b)return;const i=Number(b.dataset.stn),x=STNAMES[i]||['Estación','','']; 
+  anAddRow({k:'s'+Date.now(),n:x[0],m:x[1]||'estación',t:'st',ic:x[2],v:null,max:1800,lo:10,hi:1500});});
+/* borrador: si sales a mitad, lo guardamos y te ofrecemos seguir */
+function anDraft(){if(!AN.rows.length||AN.src!=='manual'){return;}const n=AN.rows.filter((r)=>r.v!=null).length;AN_DRAFT=n||AN.ev!=null?{fmt:AN.fmt,ev:AN.ev,sel:{...AN.sel},rows:AN.rows.map((r)=>({...r})),n}:null;}
+function anDraftBanner(){const b=anLbl('an-draft');if(!b)return;if(!AN_DRAFT){b.hidden=true;return;}const d=AN_DRAFT;
+  b.hidden=false;b.innerHTML=`<span><b>Tienes un resultado a medias</b><span class="small" style="display:block">${esc(FMT[d.fmt].n)}${d.ev!=null?' · '+esc(evName(d.ev)):''} · ${d.n} tiempos</span></span><button type="button" class="chip" data-adr="go">Seguir</button><button type="button" class="chip ghost" data-adr="x" aria-label="Descartar">×</button>`;}
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-adr]');if(!b)return;if(b.dataset.adr==='x'){AN_DRAFT=null;anDraftBanner();return;}
+  const d=AN_DRAFT;anStart(d.fmt);AN.ev=d.ev;AN.sel=d.sel;AN.rows=d.rows;if(d.ev!=null)anLbl('an-evq').value=evName(d.ev);anEvDraw();anCats();anDraw();});
+
+/* captura y enlace de resultado: simulación de lectura con tu mejor marca */
+function anFake(m){
+  const k=m[1]===0?'hyrox':m[1]===1?'fit':m[1]===2?'hd':(/H6/.test(D.EV[m[2]])?'h6':'h8');
+  return ()=>{AN.ev=m[2];AN.sel={niv:m[5],mod:m[4]==='I'?'I':'D',sx:catInfo(D.CAT[m[3]]).sx==='X'?'X':D.P[ME][1]};
+    const T=Math.round(m[7]*.98),f=FMT[k];const rows=AN.rows;const runs=rows.filter((r)=>r.t==='run'),sts=rows.filter((r)=>r.t==='st'),fin=rows.find((r)=>r.t==='fin');
+    const W={skierg:1.05,sledpush:.75,sledpull:1.05,burpee:1.0,rower:1.1,farmers:.42,sandbag:1.0,wallball:1.4,boxjump:.8,medball:.7,airbike:.7,deadball:.7};
+    const runT=T*(f.r>=1000?.5:.36),stT=T*(f.r>=1000?.43:.56),finT=fin?40:0;
+    runs.forEach((r,i)=>{r.v=Math.round(runT/runs.length*(i===0?.93:i>5?1.05:1));});
+    const ws=sts.reduce((a,r)=>a+(W[r.ic]||1),0);sts.forEach((r)=>{r.v=Math.round(stT*(W[r.ic]||1)/ws);});
+    if(fin)fin.v=finT;const tot=rows.find((r)=>r.t==='tot');tot.v=T;const sum=rows.filter((r)=>r.t!=='tot'&&r.t!=='rz').reduce((a,r)=>a+r.v,0);
+    const rz=rows.find((r)=>r.t==='rz');rz.v=T-sum;AN.rzM=true;
+    if(sts[2])sts[2].flag=true;if(runs[5])runs[5].flag=true;
+    anLbl('an-evq').value=evName(m[2]);
+    const sh=anLbl('an-shot');sh.hidden=false;sh.innerHTML=`<button type="button" class="an-thumb" aria-label="Ver la captura">${AN.src==='shot'?'<span></span><span></span><span></span><span></span><span></span>':SVGI('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',22)}</button><span><b>Esto es lo que hemos leído</b><span class="small" style="display:block">A nombre de ${esc(USER.name)} · ${AN.src==='shot'?'1 captura':'web de resultados'}</span><span class="an-rv2">Hay 2 tiempos marcados para que los revises.</span></span>`;};
+}
+function anRead(src){const m=D.M.filter((x)=>x[0]===ME).sort((a,b)=>b[8]-a[8])[0];anLbl('an-readtxt').textContent=src==='shot'?'Leyendo tu captura…':'Leyendo tu resultado…';anShow('an-read');
+  setTimeout(()=>{if(!m){anShow('an-r0');toast('No hemos encontrado un resultado. Rellénalo a mano.');return;}
+    const k=m[1]===0?'hyrox':m[1]===1?'fit':m[1]===2?'hd':(/H6/.test(D.EV[m[2]])?'h6':'h8');anStart(k,src,anFake(m));},1300);}
+anLbl('a-ocr').addEventListener('click',()=>anRead('shot'));
+const anUrlOk=(s)=>/^https?:\/\/[^\s/]+\.[^\s/]{2,}/i.test(String(s).trim());
+anLbl('an-rurl').addEventListener('input',(e)=>{anLbl('an-rread').disabled=!anUrlOk(e.target.value);});
+anLbl('an-rread').addEventListener('click',()=>anRead('link'));
+document.addEventListener('click',async(e)=>{const b=e.target.closest('[data-paste]');if(!b)return;const inp=anLbl(b.dataset.paste);let t='';
+  try{t=await navigator.clipboard.readText();}catch(_){}
+  if(!t||!anUrlOk(t)){inp.focus();toast('No hay un enlace copiado. Pégalo en el campo.');return;}
+  inp.value=t.trim();inp.dispatchEvent(new Event('input'));});
+
+/* pegar tiempos copiados de la web: se reparten en orden */
+anLbl('an-pastet').addEventListener('click',()=>{kpClose();anLbl('an-pastebox').hidden=false;anLbl('an-pastet-ta').value='';anLbl('an-pastet-ta').focus();});
+document.addEventListener('click',(e)=>{if(e.target.closest('[data-pclose]'))anLbl('an-pastebox').hidden=true;});
+anLbl('an-pastego').addEventListener('click',()=>{const tk=(anLbl('an-pastet-ta').value.match(/\d{1,2}:\d{2}(?::\d{2})?/g)||[]).map(parseT).filter((x)=>x!=null);
+  if(!tk.length){toast('No encontramos tiempos en el texto.');return;}
+  const tot=AN.rows.find((r)=>r.t==='tot'),parts=AN.rows.filter((r)=>r.t!=='tot'&&r.t!=='rz');
+  let L=tk.slice();const mx=Math.max(...L);if(L.length>parts.length&&mx>=1200){tot.v=mx;L.splice(L.indexOf(mx),1);}
+  parts.forEach((r,i)=>{if(L[i]!=null){r.v=L[i];r.flag=false;r.bad=false;}});
+  anLbl('an-pastebox').hidden=true;anDraw();anDraft();toast(`Hemos colocado ${Math.min(L.length,parts.length)+(tot.v===mx?1:0)} tiempos. Revísalos.`);});
+
+/* guardar: entra directo al ranking y el equipo lo contrasta después */
+anLbl('an-r2').addEventListener('submit',(e)=>{e.preventDefault();kpCommit();kpClose();
+  const msg=anLbl('an-msg');const say=(t,sel)=>{msg.textContent=t;msg.hidden=false;const el=sel?document.querySelector(sel):msg;if(el)el.scrollIntoView({block:'center',behavior:'smooth'});};
+  if(AN.fmt==='otra'){if(!anLbl('an-oname').value.trim())return say('Escribe el nombre de la competición.','#an-oname');}
+  else if(AN.ev==null)return say('Elige la competición.','#an-evq');
+  if(AN.fmt!=='otra'&&AN.cat==null)return say('Elige una categoría que tenga esta competición.','#an-cats');
+  const {tot,parts,sum}=anCalc();
+  if(tot.v==null)return say('Falta el tiempo total.','[data-ar="0"]');
+  const miss=AN.rows.findIndex((r)=>r.t!=='tot'&&r.t!=='rz'&&r.v==null);
+  if(AN.fmt==='otra'&&!parts.length)return say('Añade los tramos de tu competición con «+ Carrera» y «+ Estación».','#an-build');
+  if(miss>=0){const n=parts.filter((r)=>r.v==null).length;say(`Te ${n===1?'falta 1 parcial':`faltan ${n} parciales`}. Con ellos calculamos tu perfil.`,`[data-ar="${miss}"]`);kpOpen(miss);return;}
+  if(!AN.rzM&&tot.v-sum<0)return say(`La suma de los tramos pasa del total en ${hms(sum-tot.v)}. Revisa los tiempos.`,'#an-sum');
+  msg.hidden=true;anSave();});
+function anSave(){
+  const tot=AN.rows.find((r)=>r.t==='tot').v;AN_DRAFT=null;
+  const out=anLbl('an-r3');
+  if(AN.fmt==='otra'){out.innerHTML=`<div class="an-done"><p class="eye">${esc(anLbl('an-oname').value.trim())}</p><h1 class="h2">Guardado</h1><p class="small" style="font-size:15px">Esta competición aún no puntúa en el ranking. Tus parciales ya cuentan para tu perfil de atleta.</p><div class="an-acts"><button type="button" class="btn" data-go="perfil">Ver mi perfil</button><button type="button" class="btn ghost" data-anew>Añadir otro resultado</button></div></div>`;anShow('an-r3');return;}
+  const ev=AN.ev,cat=AN.cat,pts=ptsOf(ev,cat,tot),ci=catInfo(D.CAT[cat]);
+  const old=BEST.get(ME)||0,nb=Math.max(old,pts);
   const rank=(v)=>1+[...BEST.entries()].filter(([i,b])=>i!==ME&&b>v).length;
-  const p0=old?rank(old):null,p1=rank(nb);
-  const better=pts>old;
-  $('#a-out').innerHTML=`<p class="eye">${esc(D.EV[ev])} · ${esc(D.CAT[cat])}</p>
-  <div class="top" style="align-items:flex-end;min-height:0"><div><span class="n">${nf.format(pts)}</span> <span class="small">puntos</span></div><div style="text-align:right"><p class="eye">Puesto en España</p><b class="t" style="font-size:28px">#${nf.format(p1)}</b></div></div>
-  <p style="margin:0;font-size:14px;color:var(--soft)">${better?(p0?`Es tu mejor marca: <b class="ac">subirías ${nf.format(p0-p1)} puestos</b> (ahora estás el #${nf.format(p0)}).`:'Sería tu primera marca en el ranking.'):`Tu mejor marca sigue siendo de ${nf.format(old)} puntos, así que tu puesto no cambia. Sí sirve para afinar tu perfil.`}</p>
-  <button type="button" class="btn" data-soon>Guardar resultado</button><p class="v2">Guardar llegará con el registro. Ahora solo calculamos.</p>`;
-  $('#a-out').hidden=false;$('#a-out').scrollIntoView({block:'center',behavior:'smooth'});
-});
-$('#a-rev').addEventListener('submit',(e)=>{e.preventDefault();toast(SOON);});
-const SAMPLE=['Alcobendas Hybrid Race','Sáb 13 feb 2027 · 9:00','Pabellón Amaya Valdemoro, Alcobendas','Individual, Relevos','40 €',''];
+  const p0=old?rank(old):null,p1=rank(nb),better=pts>old;
+  D.M.push([ME,EVPR[ev],ev,cat,ci.mod,ci.niv,(anLbl('an-partner').value||'').trim(),tot,pts]);BEST.set(ME,nb);
+  try{refreshAll();}catch(_){}
+  out.innerHTML=`<div class="an-done"><p class="eye">${esc(evName(ev))} · ${esc(D.CAT[cat])} · ${hms(tot)}</p>
+    <h1 class="h2">${better?'¡Guardado! Ya cuenta en el ranking':'¡Guardado!'}</h1>
+    <div class="an-pts"><span class="n">${nf.format(pts)}</span><span class="small">puntos</span></div>
+    ${better?`<p class="an-up">${p0?`▲ Subes ${nfa.format(p0-p1)} puestos: ahora estás en el puesto #${nfa.format(p1)} de España`:`Entras en el ranking en el puesto #${nfa.format(p1)} de España`}</p>`:`<p class="small" style="font-size:15px">Tu mejor marca sigue siendo de ${nf.format(old)} puntos. Este resultado queda en tu historial y afina tu perfil.</p>`}
+    <div class="an-acts"><button type="button" class="btn" data-anrk>Ver en el ranking</button><button type="button" class="btn ghost" data-story>Compartir</button><button type="button" class="chip" data-anew>Añadir otro resultado</button></div>
+    <p class="small">Lo verificamos en los próximos días. No tienes que hacer nada.</p></div>`;
+  anShow('an-r3');
+}
+document.addEventListener('click',(e)=>{if(e.target.closest('[data-anew]')){anShow('an-r0');anDraftBanner();}
+  if(e.target.closest('[data-anrk]')){go('ranking');setTimeout(()=>{const b=$('#r-me');if(b)b.click();},300);}});
+
+/* ---------- competición ---------- */
+function cShow(id){['a-pick','a-rev','a-txt','a-sent'].forEach((x)=>{anLbl(x).hidden=x!==id;});const v=anLbl('v-anadir');if(v)v.scrollTop=0;}
+$$('[data-cback]').forEach((b)=>b.addEventListener('click',()=>cShow('a-pick')));
+anLbl('a-url').addEventListener('input',(e)=>{anLbl('a-read').disabled=!anUrlOk(e.target.value);anLbl('a-urlmsg').hidden=true;});
+const CF_SAMPLE=[['Nombre','Alcobendas Hybrid Race'],['Fecha','13 feb 2027 · 9:00'],['Lugar','Pabellón Amaya Valdemoro\nAlcobendas'],['Provincia','Madrid'],['Formato','8 × 500 m de carrera + 8 estaciones tipo HYROX'],['Categorías','Individual, Relevos'],['Precio','40 €'],['Inscripción','']];
+function cFields(fill,src){
+  anLbl('a-fields').innerHTML=CF_SAMPLE.map(([k,v],i)=>{const val=fill?v:'';const ph=src==='foto'?'No aparece en el cartel · Añadir':src==='link'?'No aparece en la web · Añadir':'Añadir';
+    return `<label class="an-fld"><span>${k}</span><textarea rows="1" data-cf2="${i}" placeholder="${ph}">${esc(k==='Inscripción'&&src==='link'?anLbl('a-url').value.trim():val)}</textarea>${SVGI('<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',16)}</label>`;}).join('');
+  $$('#a-fields textarea').forEach((t)=>{const fit=()=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';};t.addEventListener('input',fit);setTimeout(fit,0);});
+  const dup=C.find((c)=>norm(c.n).includes('alcobendas')&&c.d&&c.d.getMonth()===1);const box=anLbl('a-dup');
+  if(dup){box.hidden=false;box.innerHTML=`<div class="an-dup"><b>¿Es esta?</b><span class="small" style="display:block">${esc(dup.n)} ya está publicada.</span><span style="display:flex;gap:8px;margin-top:8px"><button type="button" class="chip" data-comp="${dup.i}">Sí, es esta</button><button type="button" class="chip" data-dupno>No, es otra</button></span></div>`;}else box.hidden=true;
+}
+document.addEventListener('click',(e)=>{if(e.target.closest('[data-dupno]'))anLbl('a-dup').hidden=true;});
 document.addEventListener('click',(e)=>{
-  const w=e.target.closest('[data-way]');if(!w)return;
-  const way=w.dataset.way, fill=way!=='mano';
-  ['r1','r2','r3','r4','r5','r6'].forEach((id,k)=>{$('#'+id).value=fill?SAMPLE[k]:'';});
-  if(way==='link')$('#r6').value=$('#a-url').value||'https://ejemplo.es/alcobendas-hybrid-race';
-  $('#a-poster').style.display=way==='foto'?'flex':'none';
-  $('#a-src').textContent=way==='foto'?'Leído del cartel (ejemplo)':way==='link'?'Leído del enlace (ejemplo)':'Añadir a mano';
-  $('#a-pick').style.display='none';$('#a-rev').style.display='flex';
+  const w=e.target.closest('[data-way]');if(!w)return;const way=w.dataset.way;
+  if(way==='mano'){cTxtOpen('');return;}
+  if(way==='link'){const u=anLbl('a-url').value.trim();if(!anUrlOk(u))return;
+    if(/instagram\.com|tiktok\.com|facebook\.com/i.test(u)){const m=anLbl('a-urlmsg');m.hidden=false;m.innerHTML=`No hemos podido leer esa página. <button type="button" class="linkb" data-txtlink>Cuéntanosla con tus palabras</button> y adjuntamos el enlace.`;return;}}
+  anLbl('a-poster').style.display=way==='foto'?'flex':'none';
+  anLbl('a-src').textContent=way==='foto'?'Leído del cartel':'Leído del enlace';
+  cFields(true,way);cShow('a-rev');
 });
-$('#a-back').addEventListener('click',()=>{$('#a-rev').style.display='none';$('#a-pick').style.display='flex';});
+document.addEventListener('click',(e)=>{if(e.target.closest('[data-txtlink]'))cTxtOpen('Enlace: '+anLbl('a-url').value.trim()+'\n');});
+anLbl('a-rev').addEventListener('submit',(e)=>{e.preventDefault();const v=(i)=>(document.querySelector(`[data-cf2="${i}"]`)||{}).value||'';
+  if(!v(0).trim()||!v(1).trim()||!v(2).trim()){toast('Faltan el nombre, la fecha o el lugar.');return;}cSent(v(0).trim());});
+
+/* a mano: texto libre que lee la IA; pistas que se marcan solas cuando aparece el dato */
+const HINTS=[['Nombre','Se llama ',/(race|hybrid|hyrox|deka|challenge|games|carrera|competici)/i],['Fecha','Es el ',/(\d{1,2}\s*(de\s*)?(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)|\d{1,2}\/\d{1,2}|lunes|martes|miércoles|jueves|viernes|sábado|domingo)/i],['Lugar','Es en ',/(pabell|polideport|gimnas|recinto|parque|ifema|estadio|\ben (el|la|los) [a-záéíóú]+)/i],['Formato','El formato es ',/(\d+\s*(km|m)\b|estaci|tramos|rondas|ronda|workout)/i],['Categorías','Categorías: ',/(individual|parejas|dobles|relevos|equipos|open|pro|élite|elite)/i],['Precio','Cuesta ',/(€|euros|gratis|gratuita)/i],['Inscripción','Inscripción en ',/(https?:\/\/|www\.|@\w|inscrip)/i]];
+function cTxtOpen(pre){cShow('a-txt');const t=anLbl('a-story');t.value=pre||'';cHints();t.focus();}
+function cHints(){const t=anLbl('a-story').value;anLbl('a-hints').innerHTML=HINTS.map(([n,,re],i)=>{const ok=re.test(t);return `<button type="button" class="chip${ok?' on':''}" data-hint="${i}" aria-pressed="${ok}">${n}</button>`;}).join('');
+  const n=t.trim().length;anLbl('a-txtsend').disabled=n<60;const m=anLbl('a-txtmsg');m.hidden=n>=60||n===0;m.textContent=`Cuéntanos un poco más (${n} de 60 letras como mínimo).`;}
+anLbl('a-story').addEventListener('input',cHints);
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-hint]');if(!b)return;const t=anLbl('a-story');const h=HINTS[Number(b.dataset.hint)];if(h[2].test(t.value)){t.focus();return;}
+  t.value=(t.value&&!/\n$/.test(t.value)?t.value+'\n':t.value)+h[1];t.focus();t.setSelectionRange(t.value.length,t.value.length);cHints();});
+anLbl('a-txt').addEventListener('submit',(e)=>{e.preventDefault();const t=anLbl('a-story').value.trim();if(t.length<60)return;const m=t.match(/se llama\s+([^.,\n]{3,40})/i);cSent(m?m[1].trim():(t.length>44?t.slice(0,42).trim()+'…':t));});
+/* enviada: plazo de 48 h y seguimiento en Perfil › Tus envíos */
+function cSent(name){const lim=new Date(TODAY.getTime()+2*864e5);SENDS.unshift({n:name,lim});
+  anLbl('a-sent').innerHTML=`<div class="an-done"><h1 class="h2">¡Recibida!</h1><p class="small" style="font-size:15px">La revisamos y la publicamos en un máximo de 48 h. Te avisaremos cuando esté en la app.</p><div class="an-send"><b>${esc(name)}</b><span class="small" style="display:block">En revisión · antes del ${lim.getDate()} ${MESC[lim.getMonth()]}</span></div><div class="an-acts"><button type="button" class="btn" data-gosends>Ver mis envíos</button><button type="button" class="chip" data-cnew>Añadir otra competición</button></div></div>`;
+  cShow('a-sent');try{pfSends();}catch(_){}}
+document.addEventListener('click',(e)=>{if(e.target.closest('[data-cnew]')){anLbl('a-url').value='';anLbl('a-read').disabled=true;cShow('a-pick');}
+  if(e.target.closest('[data-gosends]')){go('perfil');setTimeout(()=>{const s=anLbl('p-sends');if(s)s.scrollIntoView({block:'center'});},250);}});
+function pfSends(){const s=anLbl('p-sends');if(!s)return;s.hidden=!SENDS.length;if(!SENDS.length)return;
+  s.innerHTML=`<h2 class="h2" style="font-size:20px">Tus envíos</h2>`+SENDS.map((x)=>`<div class="an-send"><b>${esc(x.n)}</b><span class="small" style="display:block">En revisión · antes del ${x.lim.getDate()} ${MESC[x.lim.getMonth()]}</span></div>`).join('');}
+
+window.__AN={AN,anDraw,kpClose};
+
+let EVPR=null;function fillEv(){}
+const ptsOf=(ev,cat,x)=>{const k=D.T[ev+"|"+cat];if(!k)return null;const y=k[0]+k[1]*x;return Math.max(100,Math.round(y>0?y**1.8:0));};
 
 /* ---------- ranking (V1.0 · propuestas agentes 17-dic) ---------- */
 const RF={tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''};
@@ -2081,6 +2386,94 @@ html body .storycard.lt .eye,html body .storycard.lt #s-line span{color:#6B6B73!
 html body .storycard.lt .band{background:#1C1D20!important;color:#fff!important}
 html body .storycard.lt .band b{color:#fff!important}
 html body .storycard.lt #s-mark,html body .storycard.lt #s-mark *{color:#3A3B41!important}
+</style>
+<style id="an-v1">/* Añadir V1.0 */
+#v-anadir .an-box{flex-direction:column;gap:14px}
+#v-anadir .an-step{display:flex;flex-direction:column;gap:14px}
+#v-anadir .an-step[hidden]{display:none!important}
+#v-anadir.kp-on{padding-bottom:330px!important}
+.an-or{text-align:center;font-size:14px;font-weight:700;color:var(--soft);margin:6px 0 0}
+.an-prs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.an-pr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-align:left;cursor:pointer;min-height:68px}
+.an-pr b{font:800 18px var(--fd,inherit)}.an-pr span{font-size:12px;color:var(--muted);font-weight:600}
+.an-pr.wide{grid-column:1/-1}
+.an-link{flex-direction:column;align-items:stretch!important;gap:10px}
+.an-urlrow{display:flex;gap:8px}.an-urlrow .ctl{flex:1;min-width:0}
+.btn.sm{height:46px;padding:0 16px;width:auto;flex:none}
+.btn:disabled{opacity:.45;cursor:default}
+.an-paste{align-self:flex-start}
+.an-draft{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--good) 10%,transparent)}
+.an-draft>span{flex:1;min-width:0}
+.an-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.an-subfmt{align-self:flex-start}
+.an-chips{display:flex;flex-wrap:wrap;gap:8px}
+.an-chips .chip.on1{pointer-events:none;opacity:.9}
+.lbl0{font-size:13px;font-weight:700;color:var(--soft);margin:0}
+.opt0{font-weight:500;color:var(--muted)}
+.an-evlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.an-evlist button{padding:13px 14px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font-size:15px;font-weight:600}
+.an-evlist button:last-child{border-bottom:0}
+.an-why{margin:0}
+.an-sum{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--soft)}
+.an-sum b{font-family:var(--fn,inherit);color:var(--fg)}
+.an-st{margin-left:auto;font-weight:800}
+.an-st.ok{color:var(--good)}.an-st.no{color:var(--afM);margin-left:0;width:100%}
+.an-tools{display:flex;gap:8px}
+.an-rows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.an-row{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:56px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);text-align:left;cursor:pointer;width:100%}
+.an-row:last-child{border-bottom:0}
+.an-row.tot{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.an-row.act{background:color-mix(in srgb,var(--good) 14%,transparent);box-shadow:inset 3px 0 0 var(--good)}
+.an-row.calc .an-rv{color:var(--muted)}
+.an-ri{width:24px;display:flex;justify-content:center;color:var(--soft)}
+.an-rn{flex:1;min-width:0;display:flex;flex-direction:column}
+.an-rn b{font-size:15px}.an-rn span{font-size:12px;color:var(--muted);font-weight:600}
+.an-rn em{font-style:normal;color:var(--afM);font-weight:700}
+.an-row.warn .an-rv{box-shadow:0 0 0 1.5px var(--afM) inset;border-radius:8px;border:1px dashed transparent}
+.an-rv{font:700 20px var(--fn,inherit);min-width:82px;text-align:right;padding:4px 6px;letter-spacing:.01em}
+.an-row.tot .an-rv{font-size:24px}
+.an-rv.empty,.an-rv i{color:var(--muted);font-style:normal;font-weight:500}
+.an-del{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);font-size:20px}
+.an-build{display:flex;gap:8px}
+.an-msg{margin:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--afM) 14%,transparent);color:var(--fg);font-size:14px;font-weight:600}
+.an-msg[hidden]{display:none}
+.an-reading{align-items:center;justify-content:center;min-height:50vh;text-align:center;font-weight:700}
+.an-spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--good);animation:anspin 1s linear infinite}
+@keyframes anspin{to{transform:rotate(360deg)}}
+.an-shot{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;border:1px solid var(--line)}
+.an-thumb{width:58px;height:84px;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;flex:none;color:var(--soft);align-items:center}
+.an-thumb span{display:block;height:5px;width:100%;border-radius:3px;background:var(--line)}
+.an-thumb span:nth-child(2n){width:70%}
+.an-rv2{display:block;font-size:13px;font-weight:700;color:var(--afM);margin-top:4px}
+.an-done{display:flex;flex-direction:column;gap:14px;padding:22px 18px;border-radius:20px;border:1px solid var(--line);background:var(--panel)}
+.an-pts{display:flex;align-items:baseline;gap:8px}.an-pts .n{font-size:64px;line-height:1}
+.an-up{margin:0;font-size:16px;font-weight:800;color:var(--good)}
+.an-acts{display:flex;flex-direction:column;gap:10px}
+.an-send{padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.pf-sends{display:flex;flex-direction:column;gap:10px}
+.pf-sends[hidden]{display:none}
+.an-fld{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:text}
+.an-fld>span{width:92px;flex:none;font-size:14px;font-weight:700;color:var(--soft);padding-top:2px}
+.an-fld textarea{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:600 15px/1.35 var(--ft,inherit);resize:none;padding:0;overflow:hidden}
+.an-fld textarea::placeholder{color:var(--muted);font-weight:500}
+.an-fld svg{color:var(--muted);flex:none;margin-top:3px}
+.an-dup{padding:12px 14px;border-radius:14px;border:1px solid var(--afM)}
+.an-ta{min-height:170px;resize:vertical;font:500 15px/1.45 var(--ft,inherit);padding:12px 14px}
+.an-hints{display:flex;flex-wrap:wrap;gap:8px}
+.an-hints .chip.on{color:var(--good);border-color:var(--good)}
+.linkb{background:none;border:0;padding:0;color:var(--fg);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.an-kp{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:480px;margin:0 auto;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+.an-kp[hidden]{display:none}
+.an-kph{display:flex;justify-content:space-between;align-items:baseline;padding:4px 6px 10px;font-size:14px;font-weight:700;color:var(--soft)}
+.an-kph b{font:700 26px var(--fn,inherit);color:var(--fg)}
+.an-kpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.an-kpg button{height:52px;border-radius:12px;border:0;background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg);font:700 22px var(--fn,inherit)}
+.an-kpg button[data-k=prev],.an-kpg button[data-k=del]{font-size:15px;font-family:inherit}
+.an-kpf{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.an-kpf .btn{min-width:160px}
+.an-sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.an-sheet[hidden]{display:none}
+.an-sheetin{width:100%;max-width:480px;background:var(--bg);border-radius:20px 20px 0 0;padding:20px;display:flex;flex-direction:column;gap:12px}
 </style>
 </body>
 </html>
