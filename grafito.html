@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
-<meta name="theme-color" content="#2B2C31">
-<title>XLED V1.0 · Grafito</title>
+<meta name="theme-color" content="#000000">
+<title>XLED V1.0 · Oscuro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -2487,6 +2487,14 @@ html body .storycard.lt #s-mark,html body .storycard.lt #s-mark *{color:#3A3B41!
 .an-tip{margin:-4px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
 .an-kpf{gap:8px}
 .an-msg .linkb{display:inline}
+</style>
+<style id="oscuro-oled">/* Tema oscuro oficial XLED V1.0: «Negro OLED» (19 dic 2026). Tokens = mediana de las propuestas de 5 agentes ciegos. */
+html body,:root{--bg:#000000!important;--panel:#151517!important;--row:#1F1F22!important;--row2:#29292C!important;--line:#303034!important;--fg:#F2F2F4!important;--soft:#D4D4D8!important;--muted:#9E9EA5!important;--dim:#A3A3AA!important;--ac:#3ECF6A!important;--mid:#E3C04D!important;--mebar:#1F1F22!important;--pista:#000000!important}
+html,body{background:#000000!important}
+@media (min-width:600px) and (min-height:700px){.shell{border-color:#1F1F22!important}}
+.comp.real{border-color:var(--line)!important}
+.pager button{border-color:var(--line)!important}
+html body .storycard:not(.lt){background:#0B0B0C!important;--line:#303034}
 </style>
 </body>
 </html>
