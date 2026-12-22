@@ -338,7 +338,7 @@ details.filt summary::-webkit-details-marker{display:none}
   <section class="pcard"><div class="pc-h"><h2>Tu perfil de atleta</h2><button type="button" class="rq" data-pinfo aria-label="Cómo se calcula tu perfil"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></div><p class="pf-src" id="p-src2" hidden></p><div id="p-bars" style="display:flex;flex-direction:column;gap:14px"></div><div class="pf-strong" id="p-strong" hidden></div></section>
   <section style="display:flex;flex-direction:column;gap:8px" id="p-bestbox"><h2>Las que más te van</h2><div id="p-best" style="display:flex;flex-direction:column;gap:8px"></div></section>
   <section style="display:flex;flex-direction:column;gap:6px"><div class="pf-mh"><h2>Tus marcas</h2><div class="seg pf-ord" id="p-mord" role="group" aria-label="Orden de tus marcas"><button type="button" data-pord="best" aria-pressed="true">Mejores</button><button type="button" data-pord="rec" aria-pressed="false">Recientes</button></div></div><p class="small" style="margin-top:-2px">Los puntos comparan tu tiempo con el de tu categoría. En el ranking cuenta tu mejor marca.</p><div id="p-marks"></div></section>
-  <details class="mycats" id="p-mycats"><summary><span class="mc-bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="mc-h"><b>Avisos de plazas HYROX</b><span class="mc-v"></span></span><span class="wy-ch" aria-hidden="true"></span></summary><p class="mc-note">Si vuelven a salir plazas de una HYROX en estas categorías, sean Open o Pro, te avisamos.</p><div class="mc-list"></div></details>
+  <details class="mycats" id="p-mycats"><summary><span class="mc-bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="mc-h"><b>Tus categorías</b><span class="mc-v"></span></span><span class="wy-ch" aria-hidden="true"></span></summary><p class="mc-note">Marca en qué compites. Cuando queden plazas libres en un campeonato, te avisaremos solo de estas categorías, sean Open o Pro.</p><div class="mc-list"></div></details>
   <div id="p-sends" class="pf-sends" hidden></div>
   <button type="button" class="btn ghost" id="p-switch">Cambiar de atleta</button>
 </section>
@@ -657,7 +657,8 @@ const RAW=[
  ['DEKA Torremolinos','2027-02-27','2027-02-28','Torremolinos','Málaga','Sede por confirmar',36.6218,-4.4998,'deka',5000,50,'ID','OP',null,1,{f:'https://www.hybridracemap.com/'},'DEKA · Spartan Race España'],
  ['DEKA Toledo','2027-03-06','2027-03-07','Toledo','Toledo','Sede por confirmar',39.8628,-4.0273,'deka',5000,50,'ID','OP',null,1,{f:'https://www.hybridracemap.com/'},'DEKA · Spartan Race España'],
  ['DEKA Barcelona Primavera','2027-03-20','','Barcelona','Barcelona','Sede por confirmar',41.3851,2.1734,'deka',5000,50,'ID','OP',50,1,{f:'https://hybridracehub.com/calendario'},'DEKA · Spartan Race España'],
- ['DEKA Valencia','2027-04-03','','Valencia','Valencia','Sede por confirmar',39.4699,-0.3763,'deka',5000,50,'ID','OP',50,1,{f:'https://hybridracehub.com/calendario'},'DEKA · Spartan Race España']
+ ['DEKA Valencia','2027-04-03','','Valencia','Valencia','Sede por confirmar',39.4699,-0.3763,'deka',5000,50,'ID','OP',50,1,{f:'https://hybridracehub.com/calendario'},'DEKA · Spartan Race España'],
+ ['Hyatlón Sevilla','2027-02-12','2027-02-14','Sevilla','Sevilla','Sede por confirmar',37.3891,-5.9845,'full',8000,85,'IDR','OP',79,1,{f:'https://hyatlon.org/event/sevilla-2027',i:'https://hyatlon.org/event/sevilla-2027/inscripciones',ig:'https://www.instagram.com/hyatlonesp/'},'Federación Española de Triatlón']
 ];
 const C=RAW.map((r,i)=>{
   const [n,d,d2,c,pv,sede,lat,lon,tp,m,dur,mods,niv,precio,real,links,org]=r, st=TPL[tp]||[];
@@ -765,7 +766,32 @@ const IC={
 
 /* --- categorías, pesos y precio por categoría (A9) --- */
 const SXN={M:'hombres',F:'mujeres'};
+/* Programa por días (22 dic): [día, [[prueba, [modalidades]]]]. Solo si el organizador lo publica; nunca se deduce. chk = última comprobación */
+const PROG={'Hyatlón Sevilla':{chk:'22 dic',dias:[['2027-02-12',[['H4 Starter',['Individual']],['H4',['Individual','Dobles']]]],['2027-02-13',[['H8',['Dobles','Relevos']]]],['2027-02-14',[['H8',['Individual','ParaHyatlón']]]]]}};
+/* prueba principal: a ella se refieren precio, recorrido, pesos, afinidad y ranking de la ficha */
+const MAINP={'Hyatlón Sevilla':'H8'};
+const mainP=(c)=>MAINP[c.n]?' · '+MAINP[c.n]:'';
+/* precios oficiales de Hyatlón Sevilla (H8) por tramo: promocional, estándar y final */
+const HYPR={I:[79,89,99],D:[139,159,179],R:[149,169,189]};
+const hyTr=()=>{const t=Date.now();return t<Date.parse('2026-12-23T12:00:00+01:00')?0:t<Date.parse('2027-01-18T23:59:00+01:00')?1:2;};
+{const h=C.find((c)=>c.n==='Hyatlón Sevilla');if(h)h.precio=HYPR.I[hyTr()];}
+const HYTX=['Precio promocional hasta el 23 dic a las 12:00; después sube.','Precio estándar hasta el 18 ene; después sube.','Precio final. Las inscripciones cierran el 7 feb.'];
+function progBlock(c,web,open){
+  if(!c.d2)return '';
+  const g=PROG[c.n];
+  const link=web&&web!=='#'?`<a href="${esc(web)}" target="_blank" rel="noopener">Web oficial${SVGI(IC.ext,13)}</a>`:'';
+  if(!g)return `<div class="prg prg-no"><b>Qué se corre cada día</b><p class="prg-ck">Aún no tenemos el programa por días.${link?' '+link:''}</p></div>`;
+  const wd=(d)=>new Date(d+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long'});
+  const body=g.dias.map(([d,ps])=>{const w=wd(d);
+    return `<div class="prg-d"><b class="prg-f">${w[0].toUpperCase()+w.slice(1)} ${Number(d.slice(8))}</b><div class="prg-l">${ps.map(([f,ms])=>`<div class="prg-r"><b>${f}</b><span>${ms.join(' · ')}</span></div>`).join('')}</div></div>`;}).join('');
+  const y=(l)=>l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0];
+  const t=y(g.dias.map(([d])=>wd(d))), sub=t[0].toUpperCase()+t.slice(1);
+  return `<details class="prg"${open?' open':''}><summary><span class="prg-h"><b>Qué se corre cada día</b><span>${sub}</span></span><span class="prg-ch" aria-hidden="true">${SVGI('<path d="m6 9 6 6 6-6"/>',20,2.4)}</span></summary>${body}<div class="prg-ft"><p class="prg-ck">Comprobado el ${g.chk}. Puede cambiar. ${link}</p></div></details>`;
+}
 function catsOf(c){
+  if(MAINP[c.n]==='H8'){const t=hyTr(),I={v:HYPR.I[t],u:''},D2={v:HYPR.D[t],u:'por pareja'},R={v:HYPR.R[t],u:'por equipo'};
+    /* pesos oficiales (hyatlon.org/categories): dobles mixto = pesos de mujeres; relevos mixto = cada uno el suyo */
+    return [['Individual Open hombres',0,I],['Individual Open mujeres',1,I],['Individual Élite hombres',2,I],['Individual Élite mujeres',3,I],['Dobles Open hombres',0,D2],['Dobles Open mujeres',1,D2],['Dobles Open mixto',1,D2],['Dobles Élite hombres',2,D2],['Dobles Élite mujeres',3,D2],['Dobles Élite mixto',3,D2],['Relevos hombres',0,R],['Relevos mujeres',1,R],['Relevos mixto','mix',R]].map(([n,kg,pr])=>({n,kg,pr}));}
   const P=c.niv.includes('P'), out=[], p=c.precio, ex=!c.real;
   const pr=(mult,add,unit)=>p?(ex?{v:Math.round(p*mult+add),u:unit,from:false}:{v:p,u:'',from:true}):null;
   if(c.mods.includes('I')){
@@ -780,13 +806,18 @@ function catsOf(c){
   if(c.real&&c.st===TPL.deka)out.forEach((x)=>{x.n=x.n.replace('Pro','Élite');});
   return out;
 }
+const myMark=()=>{const b=ST&&ST.ms&&ST.ms[0],cn=b?D.CAT[b[3]]:'';return {dob:/Dobles|Parejas/.test(cn),pro:/Pro|lite/.test(cn),mix:/mixto/.test(cn)};};
+function myCatList(c){
+  const L=catsOf(c), pro=myMark().pro, isP=(n)=>/ (Pro|Élite) /.test(n), otro=D.P[ME][1]==='F'?/hombres/:/mujeres/, out=[];
+  MYC.forEach((g)=>{const k=L.map((x,i)=>i).filter((i)=>grpOf(L[i].n)===g&&!(g==='Relevos'&&otro.test(L[i].n)));
+    const lv=k.filter((i)=>isP(L[i].n)===pro);out.push(...(lv.length?lv:k.filter((i)=>!isP(L[i].n))));});
+  return out.sort((a,b)=>a-b);
+}
 function myCatIdx(c){
   const L=catsOf(c);if(!L.length)return 0;
-  const b=ST&&ST.ms&&ST.ms[0], cn=b?D.CAT[b[3]]:'', sx=D.P[ME][1];
-  const dob=/Dobles|Parejas/.test(cn), pro=/Pro|lite/.test(cn), mix=/mixto/.test(cn);
-  const want=[(dob?'Dobles ':'Individual ')+(pro?'Pro ':'Open ')+(mix?'mixto':SXN[sx]),(dob?'Dobles Open ':'Individual Open ')+(mix?'mixto':SXN[sx]),'Individual Open '+SXN[sx]];
-  for(const w of want){const k=L.findIndex((x)=>x.n===w||x.n===w.replace('Pro','Élite'));if(k>=0)return k;}
-  return 0;
+  const m=myMark(), sx=SXN[D.P[ME][1]], mine=myCatList(c), g=m.dob?'Dobles '+(m.mix?'mixto':sx):sx[0].toUpperCase()+sx.slice(1);
+  if(mine.length){const k=mine.find((i)=>grpOf(L[i].n)===g);return k===undefined?mine[0]:k;}
+  const k=L.findIndex((x)=>x.n==='Individual Open '+sx);return k<0?0:k;
 }
 const prTxt=(x)=>x&&x.pr?(x.pr.from?'Desde ':'')+x.pr.v+NB+'€':'Por confirmar';
 const kgTxt=(s,x)=>{const K=KG[s];if(!K)return '';if(x.kg==='mix'){const pro=/Pro|Élite/.test(x.n);return `H ${K[pro?2:0]} · M ${K[pro?3:1]}`;}return K[x.kg];};
@@ -903,7 +934,7 @@ function followSheet(i){
   sheet(`<div class="sh-h"><h3>${f?'Te avisamos':'Avísame si hay plazas'}</h3><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>
   <p class="small" style="font-size:14px">${esc(c.n)}. Te avisamos si salen plazas de tus categorías:</p>
   <p class="mycats-l">${[...MYC].map((x)=>`<span>${esc(x)}</span>`).join('')||'<em>Aún no has elegido ninguna</em>'}</p>
-  <button type="button" class="lnk" id="fo-cat">Cambiar mis categorías en el perfil</button>
+  <button type="button" class="lnk" id="fo-cat">Cambiar tus categorías en el Perfil</button>
   ${f?'<button type="button" class="btn ghost" id="fo-off">Dejar de seguir</button>':`<button type="button" class="btn" id="fo-ok"${MYC.size?'':' disabled'}>Avísame</button>`}`,(S)=>{
     S.querySelector('#fo-cat').addEventListener('click',()=>{shClose();$('#ficha').classList.remove('on');go('perfil');const d=$('#p-mycats');if(d){d.open=true;d.scrollIntoView({block:'center'});}});
     const ok=S.querySelector('#fo-ok');if(ok)ok.addEventListener('click',()=>{
@@ -1000,10 +1031,10 @@ function tkBlock(c){
   return `<section class="tkb ${M[0]}" aria-live="polite"><div class="tkb-h">${SVGI(IC.ticket,18)}<span>Entradas</span></div><b>${M[1]}</b><span>${M[2]}</span>${s==='agotada'||s==='pronto'?'':at}${M[3]}</section>`;
 }
 function openComp(i,keep){
-  const c=C[i], f=$('#ficha'), a=afin(c), y0=f.scrollTop, wasOn=f.classList.contains('on')&&FI===i;
+  const c=C[i], f=$('#ficha'), a=afin(c), y0=f.scrollTop, wasOn=f.classList.contains('on')&&FI===i, prgO=wasOn&&!!f.querySelector('.prg[open]');
   const cats=catsOf(c);
   if(!keep||FI!==i)FCAT=myCatIdx(c);FI=i;if(FCAT>=cats.length)FCAT=0;
-  const my=myCatIdx(c), cat=cats[FCAT];
+  const mys=myCatList(c), cat=cats[FCAT];
   const L=c.links||{}, ex=!c.real;
   const insc=ex?'#':L.i, web=ex?'#':L.f, ig=ex?null:L.ig;
   const n=c.st.length;
@@ -1017,14 +1048,15 @@ function openComp(i,keep){
   else if(insc)barBtn=`<a class="btn" href="${esc(insc)}" target="_blank" rel="noopener">Inscríbete</a>`;
   else barBtn=`<button type="button" class="btn" data-save="${i}">${SAVED.has(i)?'Te avisamos':'Avísame cuando abran'}</button>`;
   const barL=s==='agotada'?'Agotada':s==='pronto'?'Aún no a la venta':(!insc&&!s)?'Inscripciones aún cerradas':prTxt(cat)+(cat.pr&&cat.pr.u?` <small>${cat.pr.u}</small>`:'');
-  f.innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Volver" data-close="ficha">${SVGI(IC.back)}</button>${c.real?'<span class="rk">★ Ranking</span>':''}<button type="button" class="ico" data-save="${i}" aria-pressed="${SAVED.has(i)}" aria-label="${SAVED.has(i)?'Quitar de guardadas':'Guardar'}">${SVGI(IC.save)}</button></div>
+  f.innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Volver" data-close="ficha">${SVGI(IC.back)}</button>${c.real?`<span class="rk">★ Ranking${mainP(c)}</span>`:''}<button type="button" class="ico" data-save="${i}" aria-pressed="${SAVED.has(i)}" aria-label="${SAVED.has(i)?'Quitar de guardadas':'Guardar'}">${SVGI(IC.save)}</button></div>
   <div style="display:flex;flex-direction:column;gap:6px"><p class="fdate">${esc(fechaC(c))}</p><h1>${esc(c.n)}</h1><p class="small" style="font-size:14px"><b style="color:var(--fg)">${esc(c.c)}</b> · ${esc(c.sede)} · a ${kmTo(c)}${NB}km</p></div>
-  <div class="kv2"><div><span>Precio</span><b>${prTxt(cat)}</b><small>${esc(cat.n)}${cat.pr&&cat.pr.u?' · '+cat.pr.u:''}</small></div><div><span>Carrera</span><b>${kmF(c.m)}${NB}km</b><small>${n?n+' estaciones':'Estaciones por confirmar'}</small></div><button type="button" class="afbtn" id="f-why"><span>Afinidad</span>${a&&a.t==='X'?`<b class="af N">—</b><em class="afmore af N">Sin datos</em>`:`${a?`<b class="af ${a.t}">${stars(a.t)}${AFN[a.t]}</b>`:`<b class="af N">${stars('N')}—</b>`}<em class="afmore af ${a?a.t:'N'}">${a?'Ver por qué':'Calcúlala'}<i aria-hidden="true">›</i></em>`}</button></div>
+  <div class="kv2"><div><span>Precio${mainP(c)}</span><b>${prTxt(cat)}</b><small>${esc(cat.n)}${cat.pr&&cat.pr.u?' · '+cat.pr.u:''}</small></div><div><span>Carrera${mainP(c)}</span><b>${kmF(c.m)}${NB}km</b><small>${n?n+' estaciones':'Estaciones por confirmar'}</small></div><button type="button" class="afbtn" id="f-why"><span>Afinidad${mainP(c)}</span>${a&&a.t==='X'?`<b class="af N">—</b><em class="afmore af N">Sin datos</em>`:`${a?`<b class="af ${a.t}">${stars(a.t)}${AFN[a.t]}</b>`:`<b class="af N">${stars('N')}—</b>`}<em class="afmore af ${a?a.t:'N'}">${a?'Ver por qué':'Calcúlala'}<i aria-hidden="true">›</i></em>`}</button></div>
   ${a&&a.t==='X'?`<p class="nd-msg">${ND_MSG}</p>`:''}
   ${tkBlock(c)}
   ${a?'':`<button type="button" class="cta" data-form><span class="dot" aria-hidden="true">${KB(false)}</span><span style="flex:1"><b>Calcula tu afinidad</b><span>Añade tus marcas o contesta 2 minutos de preguntas y te decimos cuánto te encaja.</span></span></button>`}
-  <section style="display:flex;flex-direction:column;gap:10px"><h2>Categoría, precio y pesos</h2>
-    <div class="chips fcats" role="group" aria-label="Categoría">${cats.map((x,k)=>`<button type="button" class="chip" data-fcat="${k}" aria-pressed="${k===FCAT}">${k===FCAT?SVGI(IC.check,14,3):''}${esc(x.n)}${k===my?' · Tu categoría':''}</button>`).join('')}</div>
+  ${progBlock(c,web,prgO)}
+  <section style="display:flex;flex-direction:column;gap:10px"><h2>Categoría, precio y pesos${mainP(c)}</h2>
+    <div class="chips fcats" role="group" aria-label="Categoría">${cats.map((x,k)=>`<button type="button" class="chip" data-fcat="${k}" aria-pressed="${k===FCAT}">${k===FCAT?SVGI(IC.check,14,3):''}${esc(x.n)}${mys.includes(k)?' · Tu categoría':''}</button>`).join('')}</div>
     <div class="catsum"><b>${esc(cat.n)}</b></div>
     <p class="route">${SVGI('<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',18)}<span>${n?`<b>${n} × ${runTxt(c)} de carrera</b> + ${n} estaciones`:'<b>Recorrido por confirmar</b>'}</span></p>
     <div>${c.st.map((s2,k)=>`<div class="st"><span class="t num">${k+1}</span>${STPIC[s2[0]]?ico(STPIC[s2[0]],22,1.8,'pic'):'<span style="width:22px"></span>'}<span style="flex:1;font-weight:600">${esc(s2[0])}<span class="small" style="display:block">${esc(s2[1])}</span></span><b class="kg">${esc(kgTxt(s2[0],cat))}</b></div>`).join('')}</div>
@@ -1035,7 +1067,7 @@ function openComp(i,keep){
   </div>
   <div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}" target="_blank" rel="noopener">${SVGI(IC.route)}Cómo llegar</a><button type="button" id="f-share">${SVGI(IC.share)}Compartir</button></div>
   <p class="links2">${web?`<a href="${esc(web)}" target="_blank" rel="noopener">Web oficial${SVGI(IC.ext,14)}</a>`:''}${ig?`<a href="${esc(ig)}" target="_blank" rel="noopener">Instagram${SVGI(IC.ext,14)}</a>`:''}</p>
-  ${c.real?`<p class="small">${c.precio?'«Desde» es el precio más bajo publicado. ':'El organizador aún no ha publicado el precio. '}Fechas de la web oficial o de calendarios públicos; confírmalas antes de inscribirte.</p>`:''}
+  ${c.real?`<p class="small">${MAINP[c.n]==='H8'?HYTX[hyTr()]+' ':c.precio?'«Desde» es el precio más bajo publicado. ':'El organizador aún no ha publicado el precio. '}Fechas de la web oficial o de calendarios públicos; confírmalas antes de inscribirte.</p>`:''}
   <div class="fbar"><span class="fb-l"><small>${esc(cat.n)}</small><b>${barL}</b></span>${barBtn}</div>`;
   if(keep&&wasOn)f.scrollTop=y0;else{f.classList.add('on');f.scrollTop=0;}
   {const cs=f.querySelector('.fcats'),sel=cs&&cs.querySelector('[aria-pressed=true]');if(sel)cs.scrollLeft=Math.max(0,sel.offsetLeft-cs.offsetLeft-18);}
@@ -1047,10 +1079,10 @@ function openComp(i,keep){
 
 function drawMyCats(){
   const box=$('#p-mycats');if(!box)return;
-  box.querySelector('.mc-v').textContent=MYC.size?`${myCatsTxt()} · te avisamos si salen plazas`:'Elige tus categorías para recibir avisos';
+  box.querySelector('.mc-v').textContent=MYC.size?myCatsTxt():'Aún no has elegido ninguna';
   box.querySelector('.mc-list').innerHTML=MYC_ALL.map((x)=>`<label class="ckrow"><input type="checkbox" value="${x}"${MYC.has(x)?' checked':''}><span>${x}</span></label>`).join('');
 }
-$('#p-mycats').addEventListener('change',(e)=>{const x=e.target;if(!x.matches('input[type=checkbox]'))return;if(x.checked)MYC.add(x.value);else MYC.delete(x.value);$('#p-mycats .mc-v').textContent=MYC.size?`${myCatsTxt()} · te avisamos si salen plazas`:'Elige tus categorías para recibir avisos';toast(x.checked?`Te avisaremos de plazas en ${x.value}.`:`Ya no te avisaremos de plazas en ${x.value}.`);drawComps();});
+$('#p-mycats').addEventListener('change',(e)=>{const x=e.target;if(!x.matches('input[type=checkbox]'))return;if(x.checked)MYC.add(x.value);else MYC.delete(x.value);$('#p-mycats .mc-v').textContent=MYC.size?myCatsTxt():'Aún no has elegido ninguna';toast(x.checked?`Te avisaremos de plazas en ${x.value}.`:`Ya no te avisaremos de plazas en ${x.value}.`);drawComps();});
 
 /* ---------- formulario de afinidad ---------- */
 const PREF=[['Correr','c'],['Cargar peso','f'],['WOD intenso','r'],['Ergómetros (Row, SkiErg, bici)','e']];
@@ -2543,6 +2575,24 @@ html body #r-infocard .q{background:none!important;color:var(--fg)!important;box
 html body #r-infocard .q svg{display:block!important;margin:0!important;position:static!important;transform:none!important}
 .nd-msg{margin:0;padding:12px 14px;border-radius:14px;background:var(--panel);font-size:14px;color:var(--muted)}
 body{--pfT:#2A2A2E;--pfU:#3ECF6A;--pfM:#F0BF50;--pfL:#6E6E76;--pfUt:#3ECF6A;--pfMt:#F0BF50}
+
+/* Qué se corre cada día (22 dic) */
+.prg{border-radius:18px;background:var(--panel);box-shadow:var(--sh);padding:0 16px}
+.prg summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 0;cursor:pointer}
+.prg summary::-webkit-details-marker{display:none}
+.prg summary:focus-visible{outline-offset:-4px;border-radius:14px}
+.prg-h{flex:1;display:flex;flex-direction:column;gap:2px}.prg-h b,.prg-no>b{font-size:16px;font-weight:700}.prg-h span{font-size:14px;color:var(--muted)}
+.prg-ch{flex:none;color:var(--muted);display:grid;transition:transform .2s}.prg[open] .prg-ch{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.prg-ch{transition:none}}
+.prg-d{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.prg-f{flex:none;width:92px;font-size:15px;line-height:22px;font-weight:700}
+.prg-l{flex:1;display:flex;flex-direction:column;gap:12px}
+.prg-r{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px}.prg-r>b{font-weight:700}
+.prg-r span{font-size:14px;color:var(--muted)}
+.prg-ft{border-top:1px solid var(--line);padding:12px 0 14px;display:flex;flex-direction:column;gap:6px}
+.prg-ft p,.prg-no p{margin:0;font-size:13px;color:var(--muted)}
+.prg-ck a{color:var(--fg);font-weight:600;white-space:nowrap}.prg-ck a svg{vertical-align:-2px;margin-left:3px}
+.prg-no{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 </style>
 </body>
 </html>
