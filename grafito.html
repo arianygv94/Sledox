@@ -770,7 +770,16 @@ const SXN={M:'hombres',F:'mujeres'};
 const PROG={'Hyatlón Sevilla':{chk:'22 dic',dias:[['2027-02-12',[['H4 Starter',['Individual']],['H4',['Individual','Dobles']]]],['2027-02-13',[['H8',['Dobles','Relevos']]]],['2027-02-14',[['H8',['Individual','ParaHyatlón']]]]]}};
 /* prueba principal: a ella se refieren precio, recorrido, pesos, afinidad y ranking de la ficha */
 const MAINP={'Hyatlón Sevilla':'H8'};
-const mainP=(c)=>MAINP[c.n]?' · '+MAINP[c.n]:'';
+const mainP=()=>'';
+/* Pruebas de una competición. Pesos del H4 y H4 Starter: el organizador no los publica → «Por confirmar», nunca se deducen */
+const ST4=(k)=>[['SkiErg',k?'1.000 m':'500 m','E'],['Sled push',k?'50 m':'25 m','F'],['Burpee broad jumps',k?'80 m':'40 m','R'],['Wall balls',k?'100 rep':'50 rep','R']];
+const PRUE={'Hyatlón Sevilla':[
+  {p:'H4 Starter',m:4000,st:ST4(0),cats:[['Individual hombres',()=>29,''],['Individual mujeres',()=>29,'']],nota:()=>'Mismo precio hasta que cierren las inscripciones, el 7 feb. '},
+  {p:'H4',m:4000,st:ST4(1),cats:[['Individual',()=>[39,49,59][hyTr()],''],['Dobles',()=>[79,109,119][hyTr()],'por pareja']],nota:()=>HYTX[hyTr()]+' '},
+  {p:'H8'}]};
+let FPR=null;
+const prSel=(c)=>{const l=PRUE[c.n];return l?(l.find((x)=>x.p===FPR)||l[l.length-1]):null;};
+
 /* precios oficiales de Hyatlón Sevilla (H8) por tramo: promocional, estándar y final */
 const HYPR={I:[79,89,99],D:[139,159,179],R:[149,169,189]};
 const hyTr=()=>{const t=Date.now();return t<Date.parse('2026-12-23T12:00:00+01:00')?0:t<Date.parse('2027-01-18T23:59:00+01:00')?1:2;};
@@ -789,6 +798,7 @@ function progBlock(c,web,open){
   return `<details class="prg"${open?' open':''}><summary><span class="prg-h"><b>Qué se corre cada día</b><span>${sub}</span></span><span class="prg-ch" aria-hidden="true">${SVGI('<path d="m6 9 6 6 6-6"/>',20,2.4)}</span></summary>${body}<div class="prg-ft"><p class="prg-ck">Comprobado el ${g.chk}. Puede cambiar. ${link}</p></div></details>`;
 }
 function catsOf(c){
+  if(c.alt)return c.alt.cats.map(([n,v,u])=>({n,kg:null,pr:{v:v(),u}}));
   if(MAINP[c.n]==='H8'){const t=hyTr(),I={v:HYPR.I[t],u:''},D2={v:HYPR.D[t],u:'por pareja'},R={v:HYPR.R[t],u:'por equipo'};
     /* pesos oficiales (hyatlon.org/categories): dobles mixto = pesos de mujeres; relevos mixto = cada uno el suyo */
     return [['Individual Open hombres',0,I],['Individual Open mujeres',1,I],['Individual Élite hombres',2,I],['Individual Élite mujeres',3,I],['Dobles Open hombres',0,D2],['Dobles Open mujeres',1,D2],['Dobles Open mixto',1,D2],['Dobles Élite hombres',2,D2],['Dobles Élite mujeres',3,D2],['Dobles Élite mixto',3,D2],['Relevos hombres',0,R],['Relevos mujeres',1,R],['Relevos mixto','mix',R]].map(([n,kg,pr])=>({n,kg,pr}));}
@@ -820,7 +830,7 @@ function myCatIdx(c){
   const k=L.findIndex((x)=>x.n==='Individual Open '+sx);return k<0?0:k;
 }
 const prTxt=(x)=>x&&x.pr?(x.pr.from?'Desde ':'')+x.pr.v+NB+'€':'Por confirmar';
-const kgTxt=(s,x)=>{const K=KG[s];if(!K)return '';if(x.kg==='mix'){const pro=/Pro|Élite/.test(x.n);return `H ${K[pro?2:0]} · M ${K[pro?3:1]}`;}return K[x.kg];};
+const kgTxt=(s,x)=>{const K=KG[s];if(!K)return '';if(x.kg===null)return 'Peso por confirmar';if(x.kg==='mix'){const pro=/Pro|Élite/.test(x.n);return `H ${K[pro?2:0]} · M ${K[pro?3:1]}`;}return K[x.kg];};
 
 /* --- aviso de entradas HYROX (estados simulados para la demo) --- */
 const TK={'HYROX Madrid':{st:'vuelven',cats:['Dobles mixto','Hombres'],at:'9:15'},'HYROX Bilbao':{st:'agotada'},'HYROX Málaga':{st:'pronto'}};
@@ -1031,10 +1041,10 @@ function tkBlock(c){
   return `<section class="tkb ${M[0]}" aria-live="polite"><div class="tkb-h">${SVGI(IC.ticket,18)}<span>Entradas</span></div><b>${M[1]}</b><span>${M[2]}</span>${s==='agotada'||s==='pronto'?'':at}${M[3]}</section>`;
 }
 function openComp(i,keep){
-  const c=C[i], f=$('#ficha'), a=afin(c), y0=f.scrollTop, wasOn=f.classList.contains('on')&&FI===i, prgO=wasOn&&!!f.querySelector('.prg[open]');
+  if(!keep||FI!==i)FPR=null;const c0=C[i], ps=PRUE[c0.n], sel=prSel(c0), alt=sel&&sel.st?sel:null, c=alt?{...c0,alt,m:alt.m,st:alt.st}:c0, f=$('#ficha'), a=alt?null:afin(c), y0=f.scrollTop, wasOn=f.classList.contains('on')&&FI===i, prgO=wasOn&&!!f.querySelector('.prg[open]');
   const cats=catsOf(c);
   if(!keep||FI!==i)FCAT=myCatIdx(c);FI=i;if(FCAT>=cats.length)FCAT=0;
-  const mys=myCatList(c), cat=cats[FCAT];
+  const mys=alt?cats.map((x,k)=>k).filter((k)=>[...MYC].some((g)=>/^Dobles/.test(cats[k].n)?/^Dobles/.test(g):(g==='Hombres'||g==='Mujeres')&&(!/ (hombres|mujeres)$/.test(cats[k].n)||cats[k].n.endsWith(g.toLowerCase())))):myCatList(c);if(alt&&!(keep&&FI===i&&openComp.p===FPR))FCAT=mys.length?mys[0]:Math.max(0,cats.findIndex((x)=>x.n==='Individual '+SXN[D.P[ME][1]]));if(!alt&&keep&&openComp.p&&openComp.p!==FPR&&FPR!==null&&openComp.p!=='H8')FCAT=myCatIdx(c);openComp.p=FPR;const cat=cats[FCAT];
   const L=c.links||{}, ex=!c.real;
   const insc=ex?'#':L.i, web=ex?'#':L.f, ig=ex?null:L.ig;
   const n=c.st.length;
@@ -1048,18 +1058,19 @@ function openComp(i,keep){
   else if(insc)barBtn=`<a class="btn" href="${esc(insc)}" target="_blank" rel="noopener">Inscríbete</a>`;
   else barBtn=`<button type="button" class="btn" data-save="${i}">${SAVED.has(i)?'Te avisamos':'Avísame cuando abran'}</button>`;
   const barL=s==='agotada'?'Agotada':s==='pronto'?'Aún no a la venta':(!insc&&!s)?'Inscripciones aún cerradas':prTxt(cat)+(cat.pr&&cat.pr.u?` <small>${cat.pr.u}</small>`:'');
-  f.innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Volver" data-close="ficha">${SVGI(IC.back)}</button>${c.real?`<span class="rk">★ Ranking${mainP(c)}</span>`:''}<button type="button" class="ico" data-save="${i}" aria-pressed="${SAVED.has(i)}" aria-label="${SAVED.has(i)?'Quitar de guardadas':'Guardar'}">${SVGI(IC.save)}</button></div>
+  f.innerHTML=`<div class="top"><button type="button" class="ico" aria-label="Volver" data-close="ficha">${SVGI(IC.back)}</button>${c.real&&!alt?`<span class="rk">★ Ranking${mainP(c)}</span>`:''}<button type="button" class="ico" data-save="${i}" aria-pressed="${SAVED.has(i)}" aria-label="${SAVED.has(i)?'Quitar de guardadas':'Guardar'}">${SVGI(IC.save)}</button></div>
   <div style="display:flex;flex-direction:column;gap:6px"><p class="fdate">${esc(fechaC(c))}</p><h1>${esc(c.n)}</h1><p class="small" style="font-size:14px"><b style="color:var(--fg)">${esc(c.c)}</b> · ${esc(c.sede)} · a ${kmTo(c)}${NB}km</p></div>
-  <div class="kv2"><div><span>Precio${mainP(c)}</span><b>${prTxt(cat)}</b><small>${esc(cat.n)}${cat.pr&&cat.pr.u?' · '+cat.pr.u:''}</small></div><div><span>Carrera${mainP(c)}</span><b>${kmF(c.m)}${NB}km</b><small>${n?n+' estaciones':'Estaciones por confirmar'}</small></div><button type="button" class="afbtn" id="f-why"><span>Afinidad${mainP(c)}</span>${a&&a.t==='X'?`<b class="af N">—</b><em class="afmore af N">Sin datos</em>`:`${a?`<b class="af ${a.t}">${stars(a.t)}${AFN[a.t]}</b>`:`<b class="af N">${stars('N')}—</b>`}<em class="afmore af ${a?a.t:'N'}">${a?'Ver por qué':'Calcúlala'}<i aria-hidden="true">›</i></em>`}</button></div>
+  <div class="kv2${alt?' two':''}"><div><span>Precio${mainP(c)}</span><b>${prTxt(cat)}</b><small>${esc(cat.n)}${cat.pr&&cat.pr.u?' · '+cat.pr.u:''}</small></div><div><span>Carrera${mainP(c)}</span><b>${kmF(c.m)}${NB}km</b><small>${n?n+' estaciones':'Estaciones por confirmar'}</small></div>${alt?'':`<button type="button" class="afbtn" id="f-why"><span>Afinidad${mainP(c)}</span>${a&&a.t==='X'?`<b class="af N">—</b><em class="afmore af N">Sin datos</em>`:`${a?`<b class="af ${a.t}">${stars(a.t)}${AFN[a.t]}</b>`:`<b class="af N">${stars('N')}—</b>`}<em class="afmore af ${a?a.t:'N'}">${a?'Ver por qué':'Calcúlala'}<i aria-hidden="true">›</i></em>`}</button>`}</div>
   ${a&&a.t==='X'?`<p class="nd-msg">${ND_MSG}</p>`:''}
   ${tkBlock(c)}
-  ${a?'':`<button type="button" class="cta" data-form><span class="dot" aria-hidden="true">${KB(false)}</span><span style="flex:1"><b>Calcula tu afinidad</b><span>Añade tus marcas o contesta 2 minutos de preguntas y te decimos cuánto te encaja.</span></span></button>`}
+  ${a||alt?'':`<button type="button" class="cta" data-form><span class="dot" aria-hidden="true">${KB(false)}</span><span style="flex:1"><b>Calcula tu afinidad</b><span>Añade tus marcas o contesta 2 minutos de preguntas y te decimos cuánto te encaja.</span></span></button>`}
   ${progBlock(c,web,prgO)}
+  ${ps?`<section class="pru"><h2 id="pru-t">Prueba</h2><div class="seg" role="group" aria-labelledby="pru-t">${ps.map((x)=>`<button type="button" data-pru="${x.p}" aria-pressed="${x===sel}">${x.p}</button>`).join('')}</div></section>`:''}
   <section style="display:flex;flex-direction:column;gap:10px"><h2>Categoría, precio y pesos${mainP(c)}</h2>
     <div class="chips fcats" role="group" aria-label="Categoría">${cats.map((x,k)=>`<button type="button" class="chip" data-fcat="${k}" aria-pressed="${k===FCAT}">${k===FCAT?SVGI(IC.check,14,3):''}${esc(x.n)}${mys.includes(k)?' · Tu categoría':''}</button>`).join('')}</div>
     <div class="catsum"><b>${esc(cat.n)}</b></div>
     <p class="route">${SVGI('<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',18)}<span>${n?`<b>${n} × ${runTxt(c)} de carrera</b> + ${n} estaciones`:'<b>Recorrido por confirmar</b>'}</span></p>
-    <div>${c.st.map((s2,k)=>`<div class="st"><span class="t num">${k+1}</span>${STPIC[s2[0]]?ico(STPIC[s2[0]],22,1.8,'pic'):'<span style="width:22px"></span>'}<span style="flex:1;font-weight:600">${esc(s2[0])}<span class="small" style="display:block">${esc(s2[1])}</span></span><b class="kg">${esc(kgTxt(s2[0],cat))}</b></div>`).join('')}</div>
+    <div>${c.st.map((s2,k)=>`<div class="st"><span class="t num">${k+1}</span>${STPIC[s2[0]]?ico(STPIC[s2[0]],22,1.8,'pic'):'<span style="width:22px"></span>'}<span style="flex:1;font-weight:600">${esc(s2[0])}<span class="small" style="display:block">${esc(s2[1])}</span></span><b class="kg${cat.kg===null?' pc':''}">${esc(kgTxt(s2[0],cat))}</b></div>`).join('')}</div>
     </section>
   <div class="info">
     <div><span>Organiza</span><b style="font-weight:600">${esc(c.org)}</b></div>
@@ -1067,13 +1078,14 @@ function openComp(i,keep){
   </div>
   <div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}" target="_blank" rel="noopener">${SVGI(IC.route)}Cómo llegar</a><button type="button" id="f-share">${SVGI(IC.share)}Compartir</button></div>
   <p class="links2">${web?`<a href="${esc(web)}" target="_blank" rel="noopener">Web oficial${SVGI(IC.ext,14)}</a>`:''}${ig?`<a href="${esc(ig)}" target="_blank" rel="noopener">Instagram${SVGI(IC.ext,14)}</a>`:''}</p>
-  ${c.real?`<p class="small">${MAINP[c.n]==='H8'?HYTX[hyTr()]+' ':c.precio?'«Desde» es el precio más bajo publicado. ':'El organizador aún no ha publicado el precio. '}Fechas de la web oficial o de calendarios públicos; confírmalas antes de inscribirte.</p>`:''}
+  ${c.real?`<p class="small">${alt?alt.nota():MAINP[c.n]==='H8'?HYTX[hyTr()]+' ':c.precio?'«Desde» es el precio más bajo publicado. ':'El organizador aún no ha publicado el precio. '}Fechas de la web oficial o de calendarios públicos; confírmalas antes de inscribirte.</p>`:''}
   <div class="fbar"><span class="fb-l"><small>${esc(cat.n)}</small><b>${barL}</b></span>${barBtn}</div>`;
   if(keep&&wasOn)f.scrollTop=y0;else{f.classList.add('on');f.scrollTop=0;}
   {const cs=f.querySelector('.fcats'),sel=cs&&cs.querySelector('[aria-pressed=true]');if(sel)cs.scrollLeft=Math.max(0,sel.offsetLeft-cs.offsetLeft-18);}
   $$('[data-fcat]',f).forEach((b)=>b.addEventListener('click',()=>{FCAT=Number(b.dataset.fcat);openComp(i,true);}));
   $$('a[href="#"]',f).forEach((x)=>x.addEventListener('click',(e)=>{e.preventDefault();toast('Enlace de ejemplo: esta competición es inventada.');}));
-  $('#f-why').addEventListener('click',()=>{if(!a){openForm();return;}if(a.t==='X'){toast(ND_MSG);return;}sheet(`<div class="sh-h"><div><h3>Por qué te encaja</h3><p class="wc-v" style="margin:4px 0 0">Afinidad ${({A:'alta',M:'media',B:'baja'})[a.t]}</p></div><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>`+whyD(c,a).replace('<details class="wy wd-box"','<details open class="wy wd-box"'));});
+  $$('[data-pru]',f).forEach((b)=>b.addEventListener('click',()=>{const t0=b.getBoundingClientRect().top,h0=f.querySelector('.kv2').offsetHeight;FPR=b.dataset.pru;openComp(i,true);if(FPR!=='H8')f.querySelector('.kv2').style.minHeight=h0+'px';const nb=$$('[data-pru]',f).find((x)=>x.dataset.pru===FPR);f.scrollTop+=nb.getBoundingClientRect().top-t0;nb.focus({preventScroll:true});}));
+  if(!alt)$('#f-why').addEventListener('click',()=>{if(!a){openForm();return;}if(a.t==='X'){toast(ND_MSG);return;}sheet(`<div class="sh-h"><div><h3>Por qué te encaja</h3><p class="wc-v" style="margin:4px 0 0">Afinidad ${({A:'alta',M:'media',B:'baja'})[a.t]}</p></div><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>`+whyD(c,a).replace('<details class="wy wd-box"','<details open class="wy wd-box"'));});
   $('#f-share').addEventListener('click',async()=>{const d={title:c.n,text:`${c.n} · ${fechaC(c)} · ${c.c}`,url:location.href.split('#')[0]};try{if(navigator.share){await navigator.share(d);return;}await navigator.clipboard.writeText(d.text+' '+d.url);toast('Enlace copiado.');}catch(e){}});
 }
 
@@ -2593,6 +2605,11 @@ body{--pfT:#2A2A2E;--pfU:#3ECF6A;--pfM:#F0BF50;--pfL:#6E6E76;--pfUt:#3ECF6A;--pf
 .prg-ft p,.prg-no p{margin:0;font-size:13px;color:var(--muted)}
 .prg-ck a{color:var(--fg);font-weight:600;white-space:nowrap}.prg-ck a svg{vertical-align:-2px;margin-left:3px}
 .prg-no{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+
+.pru{display:flex;flex-direction:column;gap:10px}
+html body .pru .seg button[aria-pressed=true]{background:var(--selbg)!important;color:var(--selfg)!important;box-shadow:none}
+.kv2.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #ficha .st .kg.pc{font:500 13px var(--ft);color:var(--muted)}
 </style>
 </body>
 </html>
