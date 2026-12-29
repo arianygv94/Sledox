@@ -651,7 +651,7 @@ const RAW=[
  ['A Coruña Atlántico Race','2027-05-15','','A Coruña','A Coruña','Coliseum',43.3623,-8.4115,'full',8000,85,'ID','OP',42],
  ['Palma Hybrid Island','2027-05-22','','Palma','Illes Balears','Son Moix',39.5696,2.6502,'str',4500,60,'ID','OP',48],
  /* reales: series que puntúan en el ranking */
- ['HYROX Bilbao','2027-02-06','2027-02-07','Barakaldo','Bizkaia','BEC Bilbao Exhibition Centre',43.2884,-2.9893,'full',8000,85,'IDR','OP',null,1,{f:'https://www.bizkaia.eus/es/kirolbidepro/agenda/-/evento-detalle/inscripcion-hyrox-bilbao-2027'},'HYROX Spain'],
+ ['HYROX Bilbao','2027-02-05','2027-02-07','Barakaldo','Bizkaia','BEC Bilbao Exhibition Centre',43.2884,-2.9893,'full',8000,85,'IDR','OP',null,1,{f:'https://www.bizkaia.eus/es/kirolbidepro/agenda/-/evento-detalle/inscripcion-hyrox-bilbao-2027'},'HYROX Spain'],
  ['HYROX Madrid','2027-03-17','2027-03-21','Madrid','Madrid','IFEMA Madrid',40.4636,-3.6164,'full',8000,85,'IDR','OP',null,1,{f:'https://www.esmadrid.com/agenda/hyrox-madrid-ifema-madrid',i:'https://hyrox.com/event/hyrox-madrid/'},'HYROX Spain'],
  ['HYROX Málaga','2027-04-14','2027-04-18','Málaga','Málaga','FYCMA · Palacio de Ferias',36.6939,-4.4617,'full',8000,85,'IDR','OP',null,1,{f:'https://hyrox.com/event/hyrox-malaga/',i:'https://hyrox.com/event/hyrox-malaga/'},'HYROX Spain'],
  ['DEKA Torremolinos','2027-02-27','2027-02-28','Torremolinos','Málaga','Sede por confirmar',36.6218,-4.4998,'deka',5000,50,'ID','OP',null,1,{f:'https://www.hybridracemap.com/'},'DEKA · Spartan Race España'],
@@ -1040,6 +1040,20 @@ function tkBlock(c){
   }[s];
   return `<section class="tkb ${M[0]}" aria-live="polite"><div class="tkb-h">${SVGI(IC.ticket,18)}<span>Entradas</span></div><b>${M[1]}</b><span>${M[2]}</span>${s==='agotada'||s==='pronto'?'':at}${M[3]}</section>`;
 }
+/* Compartir una competición (29 dic). Un dato que falta no deja hueco: su línea no sale. El enlace lleva a descargar la app (con la app instalada, a la ficha) */
+const shFecha=(c)=>{const f=(d,o)=>d.toLocaleDateString('es-ES',o).replace(/\./g,'').replace(/ de /g,' ');const fin={day:'numeric',month:'short',year:'numeric'};
+  if(!c.d2||+c.d2===+c.d)return f(c.d,fin);
+  if(c.d.getFullYear()!==c.d2.getFullYear())return f(c.d,fin)+' – '+f(c.d2,fin);
+  return c.d.getMonth()===c.d2.getMonth()?c.d.getDate()+'–'+f(c.d2,fin):f(c.d,{day:'numeric',month:'short'})+' – '+f(c.d2,fin);};
+const shSlug=(c)=>{const y=String(c.d.getFullYear()),n=norm(c.n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return n.endsWith(y)?n:n+'-'+y;};
+const shUrl=(c)=>'https://xled.app/'+shSlug(c);
+function shText(c){
+  const y=(l)=>l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0]||'';
+  const m=[...c.mods].map((x,i)=>i?MODN[x].toLowerCase():MODN[x]), pr=PRUE[c.n], k=c.st.length;
+  const lugar=c.c?(c.pv&&c.pv!==c.c?`${c.c} (${c.pv})`:c.c):c.pv;
+  const reco=pr?'Pruebas: '+y(pr.map((x)=>x.p)):[c.m?kmF(c.m)+' km de carrera':'',k?`${k} ${k===1?'estación':'estaciones'}`:''].filter(Boolean).join(' + ');
+  return ['¿Te atreves con esta?','',c.n,[shFecha(c),lugar].filter(Boolean).join(' · '),reco,y(m),'',c.nd?'Descárgate XLED y mírala entera:':'Descárgate XLED y descubre si está hecha para ti:',shUrl(c),'','Encuentra tu próxima competición híbrida y tu puesto en el ranking de España.'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
+}
 function openComp(i,keep){
   if(!keep||FI!==i)FPR=null;const c0=C[i], ps=PRUE[c0.n], sel=prSel(c0), alt=sel&&sel.st?sel:null, c=alt?{...c0,alt,m:alt.m,st:alt.st}:c0, f=$('#ficha'), a=alt?null:afin(c), y0=f.scrollTop, wasOn=f.classList.contains('on')&&FI===i, prgO=wasOn&&!!f.querySelector('.prg[open]');
   const cats=catsOf(c);
@@ -1086,7 +1100,7 @@ function openComp(i,keep){
   $$('a[href="#"]',f).forEach((x)=>x.addEventListener('click',(e)=>{e.preventDefault();toast('Enlace de ejemplo: esta competición es inventada.');}));
   $$('[data-pru]',f).forEach((b)=>b.addEventListener('click',()=>{const t0=b.getBoundingClientRect().top,h0=f.querySelector('.kv2').offsetHeight;FPR=b.dataset.pru;openComp(i,true);if(FPR!=='H8')f.querySelector('.kv2').style.minHeight=h0+'px';const nb=$$('[data-pru]',f).find((x)=>x.dataset.pru===FPR);f.scrollTop+=nb.getBoundingClientRect().top-t0;nb.focus({preventScroll:true});}));
   if(!alt)$('#f-why').addEventListener('click',()=>{if(!a){openForm();return;}if(a.t==='X'){toast(ND_MSG);return;}sheet(`<div class="sh-h"><div><h3>Por qué te encaja</h3><p class="wc-v" style="margin:4px 0 0">Afinidad ${({A:'alta',M:'media',B:'baja'})[a.t]}</p></div><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>`+whyD(c,a).replace('<details class="wy wd-box"','<details open class="wy wd-box"'));});
-  $('#f-share').addEventListener('click',async()=>{const d={title:c.n,text:`${c.n} · ${fechaC(c)} · ${c.c}`,url:location.href.split('#')[0]};try{if(navigator.share){await navigator.share(d);return;}await navigator.clipboard.writeText(d.text+' '+d.url);toast('Enlace copiado.');}catch(e){}});
+  $('#f-share').addEventListener('click',async()=>{const t=shText(c0);try{if(navigator.share){await navigator.share({title:c0.n+' en XLED',text:t});return;}await navigator.clipboard.writeText(t);toast('Mensaje copiado. Pégalo en WhatsApp.');}catch(e){}});
 }
 
 function drawMyCats(){
