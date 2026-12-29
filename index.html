@@ -1052,7 +1052,7 @@ function shText(c){
   const m=[...c.mods].map((x,i)=>i?MODN[x].toLowerCase():MODN[x]), pr=PRUE[c.n], k=c.st.length;
   const lugar=c.c?(c.pv&&c.pv!==c.c?`${c.c} (${c.pv})`:c.c):c.pv;
   const reco=pr?'Pruebas: '+y(pr.map((x)=>x.p)):[c.m?kmF(c.m)+' km de carrera':'',k?`${k} ${k===1?'estación':'estaciones'}`:''].filter(Boolean).join(' + ');
-  return ['¿Te atreves con esta?','',c.n,[shFecha(c),lugar].filter(Boolean).join(' · '),reco,y(m),'',c.nd?'Descárgate XLED y mírala entera:':'Descárgate XLED y descubre si está hecha para ti:',shUrl(c),'','Encuentra tu próxima competición híbrida y tu puesto en el ranking de España.'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
+  return ['¿Te atreves con esta?','',c.n,[shFecha(c),lugar].filter(Boolean).join(' · '),reco,y(m),'',c.nd?'Descárgate XLED y mírala entera:':'Descárgate XLED y descubre si está hecha para ti:',shUrl(c),'','Encuentra tu próxima competición híbrida.'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
 }
 function openComp(i,keep){
   if(!keep||FI!==i)FPR=null;const c0=C[i], ps=PRUE[c0.n], sel=prSel(c0), alt=sel&&sel.st?sel:null, c=alt?{...c0,alt,m:alt.m,st:alt.st}:c0, f=$('#ficha'), a=alt?null:afin(c), y0=f.scrollTop, wasOn=f.classList.contains('on')&&FI===i, prgO=wasOn&&!!f.querySelector('.prg[open]');
