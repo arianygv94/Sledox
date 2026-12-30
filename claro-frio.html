@@ -85,7 +85,7 @@ h2{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:u
   <div class="chead"><h1>Competiciones</h1><div class="ch-b"><button type="button" class="ico" data-ajbell aria-label="Notificaciones"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><button type="button" class="ico" id="c-qbtn" aria-label="Buscar competición o ciudad" aria-expanded="false"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div></div>
   <div id="c-qbox" hidden><input class="ctl" type="search" id="c-q" placeholder="Buscar competición o ciudad" aria-label="Buscar competición o ciudad"></div>
   <div class="cfrow" role="group" aria-label="Dónde y filtros">
-    <button type="button" class="chip loc" id="c-loc" aria-haspopup="dialog"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span id="c-loc-t">Madrid · 50 km</span><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button type="button" class="chip loc" id="c-loc" aria-haspopup="dialog"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span id="c-loc-t">Toda España</span><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <button type="button" class="chip" data-cf="af" aria-pressed="false" id="c-afchip">Me encajan</button>
     <button type="button" class="chip" data-cf="rk" aria-pressed="false">Puntúan</button>
     <button type="button" class="chip" data-cf="mes" aria-pressed="false">Este mes</button>
@@ -738,7 +738,7 @@ document.addEventListener('click',(e)=>{
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
 /* ---------- competiciones (V1.0 · propuestas agentes 17-dic) ---------- */
-const CF={mode:'near',prov:'',km:50,q:'',rk:false,mes:false,ind:false,dob:false,af:false,pl:false,sv:false};
+const CF={mode:'all',prov:'',km:50,q:'',rk:false,mes:false,ind:false,dob:false,af:false,pl:false,sv:false};
 const provs=[...new Set(C.map((c)=>c.pv))].sort((a,b)=>a.localeCompare(b,'es'));
 const SAVED=new Set();
 /* Avisos del atleta: competiciones nuevas (provincias y afinidad), plazas de HYROX (todas las del calendario, en sus categorías) y recordatorios */
@@ -908,7 +908,7 @@ function drawComps(){
   $('#c-list').innerHTML=L.length?h:emptyState();
   $$('[data-cf]').forEach((b)=>b.setAttribute('aria-pressed',!!CF[b.dataset.cf]));
 }
-function cfReset(){SAVED.clear();MYC=myCatsDefault();Object.assign(NOTI,{nuevas:false,todas:false,provs:new Set([USER?USER.pv:'Madrid']),alta:false,hyrox:false,rec:true});TK['HYROX Bilbao']={st:'agotada'};Object.assign(CF,{mode:'near',prov:USER?USER.pv:'',km:50,q:'',rk:false,mes:false,ind:false,dob:false,af:false,pl:false,sv:false});CTA_OFF=false;const q=$('#c-q');if(q)q.value='';$('#c-qbox').hidden=true;}
+function cfReset(){SAVED.clear();MYC=myCatsDefault();Object.assign(NOTI,{nuevas:false,todas:false,provs:new Set([USER?USER.pv:'Madrid']),alta:false,hyrox:false,rec:true});TK['HYROX Bilbao']={st:'agotada'};Object.assign(CF,{mode:'all',prov:USER?USER.pv:'',km:50,q:'',rk:false,mes:false,ind:false,dob:false,af:false,pl:false,sv:false});CTA_OFF=false;const q=$('#c-q');if(q)q.value='';$('#c-qbox').hidden=true;}
 $$('[data-cf]').forEach((b)=>b.addEventListener('click',()=>{const k=b.dataset.cf;CF[k]=!CF[k];drawComps();}));
 $('#c-q').addEventListener('input',(e)=>{CF.q=e.target.value;drawComps();});
 $('#c-qbtn').addEventListener('click',()=>{const bx=$('#c-qbox');bx.hidden=!bx.hidden;$('#c-qbtn').setAttribute('aria-expanded',!bx.hidden);if(!bx.hidden)$('#c-q').focus();else{CF.q='';$('#c-q').value='';drawComps();}});
@@ -923,11 +923,11 @@ $('#sheet').addEventListener('click',(e)=>{if(e.target.closest('[data-shx]'))shC
 function locSheet(){
   const city=USER?USER.pv:'Madrid';
   sheet(`<div class="sh-h"><h3>Dónde buscar</h3><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div>
+  <button type="button" class="opt2" data-lm="all" aria-pressed="${CF.mode==='all'}"><b>Toda España</b><span>${C.filter((c)=>(c.d2||c.d)>=TODAY).length} competiciones</span></button>
   <button type="button" class="opt2" data-lm="near" aria-pressed="${CF.mode==='near'}"><b>Cerca de mí</b><span>Desde ${esc(city)}</span></button>
   <div class="kms" role="group" aria-label="Distancia máxima"${CF.mode==='near'?'':' hidden'} id="sh-kms">${[10,25,50,100].map((k)=>`<button type="button" data-km="${k}" aria-pressed="${CF.mode==='near'&&CF.km===k}">${k}${NB}km</button>`).join('')}</div>
   <button type="button" class="opt2" data-lm="prov" aria-pressed="${CF.mode==='prov'}"><b>Una provincia</b><span>${CF.mode==='prov'?esc(CF.prov):'Elige cuál'}</span></button>
   <select class="ctl" id="sh-prov" aria-label="Provincia"${CF.mode==='prov'?'':' hidden'}>${provs.map((p)=>`<option${p===CF.prov?' selected':''}>${esc(p)}</option>`).join('')}</select>
-  <button type="button" class="opt2" data-lm="all" aria-pressed="${CF.mode==='all'}"><b>Toda España</b><span>${C.filter((c)=>(c.d2||c.d)>=TODAY).length} competiciones</span></button>
   <button type="button" class="btn" data-shx>Ver competiciones</button>`,(S)=>{
     S.querySelectorAll('[data-lm]').forEach((b)=>b.addEventListener('click',()=>{CF.mode=b.dataset.lm;if(CF.mode==='prov'&&!CF.prov)CF.prov=S.querySelector('#sh-prov').value;drawComps();locSheet();}));
     S.querySelectorAll('[data-km]').forEach((b)=>b.addEventListener('click',()=>{CF.km=Number(b.dataset.km);drawComps();locSheet();}));
