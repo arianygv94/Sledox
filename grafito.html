@@ -240,7 +240,7 @@ details.filt summary::-webkit-details-marker{display:none}
         <div class="an-chips" id="an-sx" role="group" aria-label="Sexo"></div>
         <p class="small" id="an-catn"></p>
       </div>
-      <div id="an-dob" hidden><p class="small">Pon los tiempos del equipo, tal como salen en la web.</p><label class="lbl">Tu pareja <span class="opt0">(opcional)</span><input class="ctl" id="an-partner" autocomplete="off" placeholder="Nombre y apellidos"></label></div>
+      <div id="an-dob" hidden><p class="small">Pon los tiempos del equipo, tal como salen en la web.</p></div>
       <p class="small an-why">Con tus parciales calculamos tu perfil de atleta y las competiciones que mejor te van. Para el ranking cuenta el tiempo total.</p>
       <div class="an-sum" id="an-sum" aria-live="polite"></div>
       <div class="an-tools"><button type="button" class="chip" id="an-pastet">Pegar tiempos de la web</button></div>
@@ -332,7 +332,7 @@ details.filt summary::-webkit-details-marker{display:none}
 .track::after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:14px;background:#6A6B72}
 </style>
 <section class="view" id="v-perfil" aria-label="Perfil">
-  <div class="top"><div style="display:flex;gap:12px;align-items:center;min-width:0"><span class="av" id="p-av" style="width:52px;height:52px;font-size:18px;background:var(--ac)"></span><div style="min-width:0"><h1 class="h2" id="p-name"></h1><p class="pf-cat" id="p-cat"></p></div></div><button type="button" class="ico" aria-label="Compartir mi puesto" data-story><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button></div>
+  <div class="top"><div style="display:flex;gap:12px;align-items:center;min-width:0"><span class="av" id="p-av" style="width:52px;height:52px;font-size:18px;background:var(--ac)"></span><div style="min-width:0"><h1 class="h2" id="p-name"></h1><p class="pf-cat" id="p-cat"></p></div></div><div class="pf-ics"><button type="button" class="ico" aria-label="Compartir mi puesto" data-story><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button><button type="button" class="ico" aria-label="Ajustes" data-ajopen><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
   <div class="stats pf-stats" id="p-stats"></div>
   <button type="button" class="btn ghost pf-share" data-story><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>Compartir mi puesto</button>
   <section class="pcard"><div class="pc-h"><h2>Tu perfil de atleta</h2><button type="button" class="rq" data-pinfo aria-label="Cómo se calcula tu perfil"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></div><p class="pf-src" id="p-src2" hidden></p><div id="p-bars" style="display:flex;flex-direction:column;gap:14px"></div><div class="pf-strong" id="p-strong" hidden></div></section>
@@ -575,8 +575,11 @@ details.filt summary>span:first-child{display:flex;align-items:center;gap:8px}
   <div class="top"><p class="logo"><b>X</b>LED</p><span class="pill">Borrador V1.0</span></div>
   <div style="display:flex;flex-direction:column;gap:8px;padding-top:8px"><h1>¿Quién eres?</h1><p class="small" style="font-size:14px">Elige tu nombre y la app se abrirá como si ya estuvieras registrado.</p></div>
   <div class="ppl" id="who-list"><p class="small">Cargando atletas…</p></div>
+  <button type="button" class="btn ghost" data-regopen>Crear cuenta nueva</button>
   <p class="small">Borrador para probar la app. Provincia y edad de cada atleta son de ejemplo.</p>
 </section>
+
+<section class="layer" id="aj" aria-label="Ajustes"></section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -964,7 +967,7 @@ function permSheet(done){
   });
 }
 function demoPush(i){
-  const c=C[i];if(!FOL[i]||!MYC.size)return;
+  const c=C[i];if(!FOL[i]||!MYC.size||!NOTI.plazas)return;
   const g=[...MYC][0];
   TK[c.n]={st:'vuelven',cats:[g],at:new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
   const P=$('#push');P.innerHTML=`<span class="pu-ic">${SVGI(IC.ticket,18,2.2)}</span><span style="flex:1"><b>${esc(c.n)}: hay plazas para ti</b><span>Han salido plazas de ${esc(g)}. Vuelan rápido, entra ya.</span></span>`;
@@ -1345,7 +1348,7 @@ function anStart(k,src,fill){
   if(sub)sb.innerHTML=sub.map(([v,t])=>`<button type="button" data-asub="${v}" aria-pressed="${v===k}">${t}</button>`).join('');
   anLbl('an-src').textContent=AN.src==='shot'?'Leído de tu captura':AN.src==='link'?'Leído del enlace':'A mano';
   anLbl('an-otra').hidden=k!=='otra';$('#an-evq').closest('.lbl').hidden=k==='otra';anLbl('an-evrec').hidden=k==='otra';
-  anLbl('an-evq').value='';anLbl('an-evlist').hidden=true;anLbl('an-msg').hidden=true;anLbl('an-partner').value='';anLbl('an-oname').value='';
+  anLbl('an-evq').value='';anLbl('an-evlist').hidden=true;anLbl('an-msg').hidden=true;anLbl('an-oname').value='';
   anLbl('an-shot').hidden=true;anLbl('an-pastet').hidden=AN.src!=='manual';
   if(fill)fill();
   anEvDraw();anCats();anDraw();anShow('an-r2');
@@ -1431,7 +1434,7 @@ function anSave(){
   const old=BEST.get(ME)||0,nb=Math.max(old,pts);
   const rank=(v)=>1+[...BEST.entries()].filter(([i,b])=>i!==ME&&b>v).length;
   const p0=old?rank(old):null,p1=rank(nb),better=pts>old;
-  D.M.push([ME,EVPR[ev],ev,cat,ci.mod,ci.niv,(anLbl('an-partner').value||'').trim(),tot,pts].concat(np?['np']:[]));BEST.set(ME,nb);
+  D.M.push([ME,EVPR[ev],ev,cat,ci.mod,ci.niv,'',tot,pts].concat(np?['np']:[]));BEST.set(ME,nb);
   try{ST=stats();refreshAll();}catch(_){}
   out.innerHTML=`<div class="an-done"><p class="eye">${esc(evName(ev))} · ${esc(D.CAT[cat])} · ${hms(tot)}</p>
     <h1 class="h2">${better?'¡Guardado! Ya cuenta en el ranking':'¡Guardado!'}</h1>
@@ -1504,8 +1507,9 @@ const ptsOf=(ev,cat,x)=>{const k=D.T[ev+"|"+cat];if(!k)return null;const y=k[0]+
 const RF={tipo:'ind',sexo:'',q:'',pr:'',niv:'',mod:'',pv:'',ag:''};
 const pag={n:0}, open={id:null};let ROWS=[];
 const nfa=new Intl.NumberFormat('es-ES',{useGrouping:'always'});
-const isReg=(s)=>s&&s[0]!=='~';
-const pname=(s)=>isReg(s)?s:s.slice(1);
+/* HID: atletas que han quitado su nombre del ranking */
+const HID=new Set();const isReg=(s)=>s&&s[0]!=='~'&&!HID.has(s);
+const pname=(s)=>s[0]==='~'?s.slice(1):isReg(s)?s:ini(s);
 const iniTxt=(s)=>pname(s).split('').join('. ')+'.';
 function pass(pr,niv,mod){
   if(RF.pr!==''&&pr!==Number(RF.pr))return false;
@@ -1538,7 +1542,7 @@ function build(rf){
   let pos=0;rows.forEach((r,i)=>{if(i===0||r.v!==rows[i-1].v)pos=i+1;r.pos=pos;r.txt=nfa.format(r.v);});
   return rows;
 }
-const regRow=(r)=>RF.tipo==='ind'?D.P[r.id][2]===1:(isReg(r.ms[0][1])&&isReg(r.ms[0][2]));
+const regRow=(r)=>RF.tipo==='ind'?(D.P[r.id][2]===1&&!HID.has(D.P[r.id][0])):(isReg(r.ms[0][1])&&isReg(r.ms[0][2]));
 const isMe=(r)=>RF.tipo==='ind'?r.id===ME:(r.ms[0][1]===D.P[ME][0]||r.ms[0][2]===D.P[ME][0]);
 /* categorías con un solo formato y concordancia (R7, R25) */
 function catFix(c){return String(c).replace(/^Elite /,'Élite ').replace(/ Elite$/,' Élite');}
@@ -1573,9 +1577,9 @@ function rowHTML(r,prev){
   const tie=prev&&prev.pos===r.pos;
   let av,nm;
   if(RF.tipo==='ind'){
-    const p=D.P[r.id];
-    av=reg?`<span class="av">${esc(ini(p[0]))}</span>`:`<span class="av lock" aria-hidden="true">${LK}</span>`;
-    nm=reg?`<span class="nm"><span class="n1">${esc(p[0])}</span>${D_}${TU}</span>`:`<span class="nm"><span class="n1 fog">${esc(p[0].split('').join('. '))}.</span>${D_}</span>`;
+    const p=D.P[r.id], vis=reg&&!HID.has(p[0]);
+    av=vis?`<span class="av">${esc(ini(p[0]))}</span>`:`<span class="av lock" aria-hidden="true">${LK}</span>`;
+    nm=vis?`<span class="nm"><span class="n1">${esc(p[0])}</span>${D_}${TU}</span>`:`<span class="nm"><span class="n1 fog">${esc((HID.has(p[0])?ini(p[0]):p[0]).split('').join('. '))}.</span>${D_}${TU}</span>`;
   }else{
     const x=r.ms[0], a=x[1], b=x[2];
     const one=(s)=>isReg(s)?`<span class="av">${esc(ini(s))}</span>`:`<span class="av lock">${LK}</span>`;
@@ -1990,6 +1994,10 @@ async function load(){
 }
 function start(){D.EV=D.EV.map((e)=>String(e).replace(/(HYROX|Hybrid Day) Malaga/,'$1 Málaga'));{const ES={Athens:'Atenas',Berlin:'Berlín',Cologne:'Colonia',Copenhagen:'Copenhague',Geneva:'Ginebra',Istanbul:'Estambul',Izmir:'Esmirna','Emea London Olympia':'EMEA Londres Olympia','London Olympia':'Londres Olympia',Nice:'Niza','Paris Gp':'París',Rome:'Roma',Stockholm:'Estocolmo',Turin:'Turín',Vienna:'Viena',Warsaw:'Varsovia',Beijing:'Pekín',Shanghai:'Shanghái',Singapore:'Singapur',Cancun:'Cancún','Sao Paulo':'São Paulo','New York':'Nueva York','Washington Dc':'Washington D. C.','Cape Town':'Ciudad del Cabo','St Gallen':'San Galo',Bordeaux:'Burdeos',Bologna:'Bolonia',Mechelen:'Malinas',Taipei:'Taipéi',Jakarta:'Yakarta',Sydney:'Sídney',Johannesburg:'Johannesburgo',Gdansk:'Gdańsk'};D.EV=D.EV.map((e)=>String(e).replace(/^HYROX (.+?) \(temp/,(m,c)=>'HYROX '+(ES[c]||c)+' (temp').replace('DEKA FIT 2026 Switzerland','DEKA FIT Suiza 2026').replace('DEKA FIT 2026 Manchester Weekend','DEKA FIT Manchester 2026'));}
   BEST=new Map();for(const m of D.M){if(m[8]>(BEST.get(m[0])||0))BEST.set(m[0],m[8]);}
+  /* Dobles (30 dic): solo sale el nombre de quien ha subido la marca; la otra persona, con iniciales */
+  {const kk=(n,e,c,t)=>n+'|'+e+'|'+c+'|'+t,up=new Set();for(const m of D.M)if(D.P[m[0]][2]===1)up.add(kk(D.P[m[0]][0],m[2],m[3],m[7]));
+   const f=(n,e,c,t)=>n&&n[0]!=='~'&&!up.has(kk(n,e,c,t))?'~'+ini(n):n;
+   for(const m of D.M)m[6]=f(m[6],m[2],m[3],m[7]);for(const x of D.X){x[1]=f(x[1],x[4],x[5],x[7]);x[2]=f(x[2],x[4],x[5],x[7]);}}
   EVPR={};for(const m of D.M)EVPR[m[2]]=m[1];
   $('#r-pv').innerHTML='<option value="">Toda España</option>'+D.PROV.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join('');
   $('#r-ag').innerHTML='<option value="">Todos</option>'+D.AG.map((a,i)=>`<option value="${i}">${esc(a)}</option>`).join('');
@@ -1998,7 +2006,169 @@ function start(){D.EV=D.EV.map((e)=>String(e).replace(/(HYROX|Hybrid Day) Malaga
   const us=[...D.U].sort((a,b)=>a[1].localeCompare(b[1],'es'));
   $('#who-list').innerHTML=us.map((u)=>{const b=BEST.get(u[0]);const m=D.M.filter((x)=>x[0]===u[0]).sort((a,c)=>c[8]-a[8])[0];return `<button type="button" data-who="${u[0]}"><span class="av" style="width:42px;height:42px;font-size:14px">${esc(ini(u[1]))}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b class="tt" style="font-size:17px">${esc(u[1])}</b><span class="small">${esc(D.CAT[m[3]])} · ${esc(u[2])}</span>${u[0]===4244||u[0]===7831?'<span class="small ac" style="font-weight:700">Prueba formulario</span>':''}</span><span class="t" style="font-weight:800;font-size:17px">${nf.format(b)}<span class="small" style="display:block;text-align:right;font-weight:500">pts</span></span></button>`;}).join('');
   $$('[data-who]').forEach((b)=>b.addEventListener('click',()=>enter(Number(b.dataset.who))));
+  {const q=new URLSearchParams(location.search),a=Number(q.get('a'));if(TEMAS[q.get('t')])AJ.tema=q.get('t');if(q.has('a')){history.replaceState(null,'',location.pathname);if(D.U.some((u)=>u[0]===a)){enter(a);go('perfil');ajHome();}}}
 }
+
+/* ---------- Ajustes, Editar perfil y Registro (30 dic) ---------- */
+Object.assign(HOMES,{'A Coruña':[43.3623,-8.4115],'Álava':[42.8467,-2.6716],'Albacete':[38.9943,-1.8585],'Alicante':[38.3452,-.481],'Almería':[36.834,-2.4637],'Asturias':[43.3614,-5.8494],'Ávila':[40.6565,-4.7003],'Badajoz':[38.8794,-6.9707],'Bizkaia':[43.263,-2.935],'Burgos':[42.3439,-3.6969],'Cáceres':[39.4753,-6.3724],'Cádiz':[36.5271,-6.2886],'Cantabria':[43.4623,-3.81],'Castellón':[39.9864,-.0513],'Ceuta':[35.8894,-5.3213],'Ciudad Real':[38.9848,-3.9274],'Córdoba':[37.8882,-4.7794],'Cuenca':[40.0704,-2.1374],'Gipuzkoa':[43.3183,-1.9812],'Girona':[41.9794,2.8214],'Guadalajara':[40.6337,-3.1674],'Huelva':[37.2614,-6.9447],'Huesca':[42.1401,-.4089],'Illes Balears':[39.5696,2.6502],'Jaén':[37.7796,-3.7849],'La Rioja':[42.4627,-2.445],'Las Palmas':[28.1235,-15.4363],'León':[42.5987,-5.5671],'Lleida':[41.6176,.62],'Lugo':[43.0097,-7.5568],'Melilla':[35.2923,-2.9381],'Murcia':[37.9922,-1.1307],'Navarra':[42.8125,-1.6458],'Ourense':[42.3358,-7.8639],'Palencia':[42.0096,-4.5288],'Pontevedra':[42.431,-8.6444],'Salamanca':[40.9701,-5.6635],'Segovia':[40.9429,-4.1088],'Soria':[41.7666,-2.479],'Tarragona':[41.1189,1.2445],'Teruel':[40.3456,-1.1065],'Toledo':[39.8628,-4.0273],'Valladolid':[41.6523,-4.7245],'Zamora':[41.5033,-5.7446],'Zaragoza':[41.6488,-.8891]});
+const PROVS=Object.keys(HOMES).sort((a,b)=>a.localeCompare(b,'es'));
+const AJ={st:[],acc:{},rg:null,ed:null,code:'',tmp:{},tema:'auto'};
+const MESN=MESL.map((m)=>m.toLowerCase());
+const edadDe=(iso)=>{const [y,m,d]=iso.split('-').map(Number);let e=TODAY.getFullYear()-y;if(TODAY.getMonth()+1<m||(TODAY.getMonth()+1===m&&TODAY.getDate()<d))e--;return e;};
+const grupoDe=(e)=>e<25?0:e>=60?8:Math.floor((e-25)/5)+1;
+const nacTxt=(iso)=>{if(!iso)return 'Elige tu fecha';const [y,m,d]=iso.split('-').map(Number);return `${d} ${MESN[m-1]} ${y}`;};
+/* Datos de la cuenta: en la demo se inventan a partir del nombre; en la app vienen del registro */
+function acc(){
+  if(!AJ.acc[ME]){const w=D.P[ME][0].split(' '),y=TODAY.getFullYear()-USER.edad-((TODAY.getMonth()>4||(TODAY.getMonth()===4&&TODAY.getDate()>=14))?0:1);
+    AJ.acc[ME]={n:w[0],a1:w[1]||'',a2:w.slice(2).join(' '),email:norm(w[0])+'@ejemplo.com',google:ME===33561,nac:`${y}-05-14`};}
+  return AJ.acc[ME];
+}
+const ajRow=(t,v,to,attr='')=>`<button type="button" class="aj-r" ${to?`data-aj="${to}"`:''} ${attr}><span>${t}</span>${v?`<em>${esc(v)}</em>`:''}${to&&to!=='salir'?SVGI('<path d="m9 5 7 7-7 7"/>',16,2.5):''}</button>`;
+const ajFix=(t,v)=>`<div class="aj-r"><span>${t}</span><em>${esc(v)}</em></div>`;
+const ajSw=(t,on,k)=>`<button type="button" class="aj-r" role="switch" aria-checked="${!!on}" data-ajsw="${k}"><span>${t}</span><i class="aj-sw" aria-hidden="true"></i></button>`;
+const ajTop=(t)=>`<div class="aj-top"><button type="button" class="ico" data-ajback aria-label="Volver">${SVGI(IC.back,22,2.5)}</button><h1>${t}</h1></div>`;
+const ajIn=(l,k,v,h='',a='')=>`<label class="aj-f">${l}<input class="ctl" data-ajk="${k}" value="${esc(v)}" autocomplete="off" ${a}>${h?`<span class="aj-h">${h}</span>`:''}</label>`;
+const ajPw=(l,k,h='')=>`<div class="aj-f"><label for="aj-${k}">${l}</label><span class="aj-in"><input class="ctl" id="aj-${k}" type="password" data-ajk="${k}" autocomplete="off"><button type="button" data-ajeye="aj-${k}" aria-label="Ver u ocultar la contraseña">Ver</button></span>${h?`<span class="aj-h">${h}</span>`:''}</div>`;
+const ajPk=(l,v,k,h='')=>`<div class="aj-f"><span>${l}</span><button type="button" class="ctl aj-pick" data-ajpk="${k}" aria-label="${l}: ${esc(v)}"><span>${esc(v)}</span>${SVGI(IC.down,18,2.5)}</button>${h?`<span class="aj-h">${h}</span>`:''}</div>`;
+const ajCode=()=>`<label class="aj-code" aria-label="Código de 6 cifras">${[0,1,2,3,4,5].map((i)=>`<b class="${i===AJ.code.length?'now':''}">${AJ.code[i]||''}</b>`).join('')}<input id="aj-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="${AJ.code}"></label>`;
+const ajBtn=(t,to,dis,g)=>`<button type="button" class="btn${g?' ghost':''}" data-ajdo="${to}"${dis?' disabled':''}>${t}</button>`;
+const ajNames=(o)=>`${ajIn('Nombre','n',o.n)}<div class="aj-two">${ajIn('Primer apellido','a1',o.a1)}${ajIn('Segundo apellido','a2',o.a2,'Opcional')}</div>`;
+const full=(o)=>[o.n,o.a1,o.a2].map((x)=>x.trim()).filter(Boolean).join(' ');
+const okPw=(x)=>(x||'').length>=8, okMail=(x)=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x||'');
+const TEMAS={auto:'El del móvil',light:'Claro',dark:'Oscuro'};
+const TEMAS_MSG=['Algo no funciona','Mis marcas o el ranking','Una competición','Mis datos','Otra cosa'];
+const NOTI={plazas:true,rec:true};
+const AJS={
+  ajustes(){const a=acc();return ajTop('Ajustes')+`<div class="aj-me"><span class="av">${esc(ini(full(a)))}</span><div><b>${esc(full(a))}</b><small>${esc(USER.pv)} · ${esc(D.AG[D.PA[ME]])} años</small></div><button type="button" class="aj-pill" data-aj="editar">Editar perfil</button></div>
+  <div class="aj-g"><p>Cuenta</p><div class="aj-c">${a.google?ajFix('Email',a.email)+ajFix('Entras con','Google'):ajRow('Email',a.email,'email')+ajRow('Contraseña','Cambiar','pass')}</div></div>
+  <div class="aj-g"><p>Preferencias</p><div class="aj-c">${ajRow('Notificaciones',NOTIF&&(NOTI.plazas||NOTI.rec)?'Activadas':'Desactivadas','noti')}${ajRow('Tema',TEMAS[AJ.tema],'tema')}${ajSw('Mostrar mi nombre en el ranking<small>Si lo quitas, sales con tus iniciales.</small>',!HID.has(D.P[ME][0]),'nombre')}</div></div>
+  <div class="aj-g"><p>Ayuda y legal</p><div class="aj-c">${ajRow('Escríbenos','','msg')}${ajRow('Política de privacidad','','priv')}${ajRow('Términos de uso','','term')}</div></div>
+  <div class="aj-c">${ajRow('Cerrar sesión','','salir')}${ajRow('Borrar cuenta','','del')}</div><p class="small aj-ce">XLED 1.0</p>`;},
+  editar(){const e=AJ.ed||(AJ.ed={...acc(),pv:USER.pv});return ajTop('Editar perfil')+`<span class="av aj-big">${esc(ini(full(e)))}</span>${ajNames(e)}<p class="aj-h">En el ranking sales ${HID.has(D.P[ME][0])?'con tus <b>iniciales</b>':`como <b id="aj-full">${esc(full(e))}</b>`}.</p>
+  ${ajPk('Fecha de nacimiento',nacTxt(e.nac),'nac',`No se ve. Solo se usa tu grupo de edad: ${esc(D.AG[grupoDe(edadDe(e.nac))])}.`)}
+  <div class="aj-f"><span>Sexo</span><div class="aj-seg"><button type="button" disabled aria-pressed="${D.P[ME][1]==='F'}">Mujer</button><button type="button" disabled aria-pressed="${D.P[ME][1]!=='F'}">Hombre</button></div><span class="aj-h">Ya tienes marcas en el ranking, así que no se puede cambiar aquí. ¿Está mal? <button type="button" class="aj-lk" data-ajmsg>Escríbenos</button></span></div>
+  ${ajPk('Provincia',e.pv,'pv','Para tu puesto en la provincia y las competiciones cercanas.')}${ajBtn('Guardar','perfil',!e.n.trim()||!e.a1.trim())}`;},
+  email(){return ajTop('Cambiar email')+`<p class="aj-t">Ahora usas <b>${esc(acc().email)}</b>. Lo usamos para entrar y para escribirte si hay algo de tu cuenta, tus marcas o tus envíos.</p>${ajIn('Email nuevo','email',AJ.tmp.email||'','Te mandamos un código para comprobar que es tuyo.','type="email" inputmode="email" autocapitalize="off"')}${ajBtn('Enviarme el código','mail1',!okMail(AJ.tmp.email))}`;},
+  email2(){return ajTop('Confirma tu email')+`<p class="aj-t">Escribe el código que hemos enviado a <b>${esc(AJ.tmp.email)}</b>.</p>${ajCode()}<p class="aj-h">Hasta que lo confirmes, sigues con el email de antes. Al cambiarlo, avisamos también a ${esc(acc().email)} por si no has sido tú.</p>${ajBtn('Confirmar','mail2',AJ.code.length<6)}<button type="button" class="aj-lk" data-ajre>Volver a enviar el código</button>`;},
+  pass(){return ajTop('Cambiar contraseña')+ajPw('Contraseña actual','p0')+ajPw('Contraseña nueva','p1','Mínimo 8 caracteres.')+ajBtn('Guardar contraseña','pass',true)+`<button type="button" class="aj-lk" data-aj="olvido">He olvidado mi contraseña</button>`;},
+  olvido(){return ajTop('Contraseña nueva')+`<p class="aj-t">Te hemos enviado un código a <b>${esc(acc().email)}</b>.</p><div class="aj-f"><span>Código</span>${ajCode()}<span class="aj-h">¿No te llega? Mira en spam o <button type="button" class="aj-lk" data-ajre>vuelve a enviarlo</button>.</span></div>${ajPw('Contraseña nueva','p1','Mínimo 8 caracteres.')}${ajBtn('Guardar contraseña','pass',true)}`;},
+  noti(){const off=!NOTIF;return ajTop('Notificaciones')+(off?`<div class="aj-note"><b>Los avisos de XLED están desactivados</b><p class="aj-t" style="color:var(--muted)">Actívalos para no perderte las plazas.</p><button type="button" class="aj-pill" data-ajdo="noti">Activar notificaciones</button></div>`:'')+`<div class="aj-c"${off?' style="opacity:.5;pointer-events:none" inert':''}>${ajSw('Plazas e inscripciones<small>Cuando vuelvan plazas o abran inscripciones en una competición que sigues.</small>',!off&&NOTI.plazas,'plazas')}${ajSw('Recordatorios<small>Una semana antes y la semana de tus competiciones guardadas.</small>',!off&&NOTI.rec,'rec')}</div>
+  <p class="aj-h">De las plazas solo te avisamos en tus categorías: <b>${esc(myCatsTxt())}</b>. <button type="button" class="aj-lk" data-ajdo="cats">Cambiar</button></p><p class="aj-h">Los emails sobre tu cuenta, tus marcas y tus envíos te llegan siempre.</p>`;},
+  msg(){const t=AJ.tmp;return ajTop('Escríbenos')+`<div class="aj-f"><span>¿Sobre qué es?</span><div class="aj-chips">${TEMAS_MSG.map((x,i)=>`<button type="button" data-ajtm="${i}" aria-pressed="${t.tm===i}">${x}</button>`).join('')}</div></div><label class="aj-f">Cuéntanos<textarea class="ctl aj-ta" data-ajk="txt" placeholder="Escribe aquí tu mensaje">${esc(t.txt||'')}</textarea><span class="aj-h">Te respondemos a ${esc(acc().email)}.</span></label>${ajBtn('Enviar','msg',t.tm==null||!(t.txt||'').trim())}`;},
+  msg2(){return ajTop('Escríbenos')+`<span class="aj-ok">${SVGI(IC.check,32,3)}</span><p class="aj-t2 aj-ce">Mensaje enviado</p><p class="aj-t aj-ce">Te responderemos a <b>${esc(acc().email)}</b>.</p>${ajBtn('Volver a Ajustes','home')}`;},
+  priv(){return ajTop('Política de privacidad')+`<div class="aj-lg"><p class="small">Borrador · 30 de diciembre de 2026</p><h3>En resumen</h3><p>Usamos tus datos para que tengas tu cuenta, tu puesto en el ranking y competiciones que te encajen.</p><p>No vendemos tus datos ni ponemos publicidad.</p><p>Tú decides si sales con tu nombre en el ranking.</p><p>Puedes borrar tu cuenta desde Ajustes.</p><h3>1. Quién es el responsable</h3><p><mark>Nombre o empresa titular</mark>, con NIF <mark>NIF</mark> y domicilio en <mark>dirección</mark>. Para cualquier duda sobre tus datos: <mark>email de contacto</mark>.</p><h3>2. Qué datos usamos</h3><ul><li><b>Cuenta:</b> nombre, apellidos (el segundo es opcional), email y contraseña cifrada. Si entras con Google, Google nos da tu nombre y tu email, no tu contraseña.</li><li><b>Perfil:</b> fecha de nacimiento, sexo, provincia, tus categorías y las respuestas del formulario de atleta.</li><li><b>Resultados:</b> competición, categoría y tiempos.</li><li><b>Uso de la app:</b> competiciones guardadas, HYROX que sigues, y avisos y recordatorios que has activado.</li><li><b>Ubicación:</b> solo si nos das permiso, para calcular a qué distancia está cada competición. No la guardamos.</li><li><b>Capturas:</b> leemos los tiempos y no guardamos la imagen.</li><li><b>Lo que nos envías:</b> competiciones que propones y mensajes que nos escribes.</li></ul><h3>3. Para qué y con qué base legal</h3><ul><li><b>Darte el servicio (cuenta, perfil, puntos, afinidad y competiciones guardadas):</b> el contrato que aceptas al registrarte.</li><li><b>Enseñar tu nombre en el ranking:</b> es parte del servicio, porque el ranking es público para los usuarios. Puedes quitarlo cuando quieras en Ajustes.</li><li><b>Avisos y ubicación:</b> tu consentimiento. Lo quitas en la app o en tu móvil.</li><li><b>Comprobar que las marcas son reales y evitar abusos:</b> nuestro interés legítimo en que el ranking sea fiable.</li><li>Cumplir la ley cuando nos obligue.</li></ul><h3>4. Qué ven los demás</h3><p>Al subir una marca sales en el ranking con tu nombre, como te avisamos al registrarte: los demás usuarios ven tu nombre, tus marcas, tus puntos y tu puesto. Pueden filtrar por tu sexo, tu provincia y tu grupo de edad.</p><p>Si quitas «Mostrar mi nombre en el ranking» en Ajustes, sales con tus iniciales desenfocadas y no se ven tus marcas.</p><p>En las marcas de dobles solo sale el nombre de quien las sube. La otra persona sale con sus iniciales, salvo que tenga cuenta y suba también su marca.</p><p>Nunca enseñamos tu email ni tu fecha de nacimiento.</p><h3>5. Si no tienes cuenta y sales en el ranking</h3><p>Usamos resultados que los organizadores publican en sus webs: nombre, competición, categoría y tiempo. Solo enseñamos las iniciales desenfocadas y los puntos.</p><p>Lo hacemos por nuestro interés legítimo en ofrecer un ranking completo. Si no quieres aparecer, escríbenos a <mark>email de contacto</mark> y te quitamos. No hace falta tener cuenta.</p><h3>6. Con quién los compartimos</h3><p>Solo con las empresas que nos ayudan a que la app funcione: <mark>servidores</mark>, <mark>envío de emails</mark>, <mark>lectura de capturas con IA</mark> y los avisos de Apple y Google. Si alguna trata datos fuera del Espacio Económico Europeo, lo hace con las garantías que exige la ley.</p><p>Al inscribirte en una competición sales a la web del organizador, que tiene su propia política.</p><h3>7. Cuánto tiempo los guardamos</h3><p>Mientras tengas la cuenta. Si la borras, eliminamos tus datos en un máximo de <mark>30 días</mark>, salvo los que la ley nos obligue a conservar bloqueados.</p><p>Tus resultados siguen en el ranking con tus iniciales desenfocadas, sin tu nombre. Para eso guardamos solo las iniciales, la competición, la categoría y el tiempo. Si no quieres, marca «Quitarme también del ranking» al borrar la cuenta o escríbenos después.</p><p>Los mensajes que nos escribes, <mark>12 meses</mark>.</p><h3>8. Tus derechos</h3><p>Puedes ver, corregir, borrar o descargar tus datos, limitar su uso, oponerte y retirar tu consentimiento. Escríbenos a <mark>email de contacto</mark> y te respondemos en un mes como máximo.</p><p>Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p><h3>9. Cálculos automáticos</h3><p>Los puntos, el perfil de atleta y la afinidad se calculan solos. Son orientativos y no tienen efectos legales para ti. Si el sistema duda de una marca, la revisa una persona antes de quitarla.</p><h3>10. Edad mínima</h3><p>Hay que tener 16 años o más para crear una cuenta.</p><h3>11. Cambios</h3><p>Si cambiamos algo importante, te avisamos en la app o por email antes de que se aplique.</p></div>`;},
+  term(){return ajTop('Términos de uso')+`<div class="aj-lg"><p class="small">Borrador · 30 de diciembre de 2026</p><h3>1. Quiénes somos</h3><p>XLED es una app de <mark>nombre o empresa titular</mark>, con NIF <mark>NIF</mark> y domicilio en <mark>dirección</mark>. Contacto: <mark>email de contacto</mark>. Usar la app es gratis.</p><h3>2. Qué hace XLED</h3><p>Te enseña competiciones híbridas en España y un ranking hecho con resultados de varias pruebas. No organizamos las competiciones.</p><h3>3. Tu cuenta</h3><p>Hay que tener 16 años o más. Usa tus datos reales, una sola cuenta por persona, y no compartas tu contraseña.</p><h3>4. Tus marcas</h3><p>Sube solo marcas tuyas y verdaderas. Podemos pedirte una prueba y quitar las que no se puedan comprobar.</p><p>Si una marca es de dobles, en el ranking solo sale tu nombre. Tu pareja sale con sus iniciales.</p><h3>5. El ranking</h3><p>Es un ranking propio de XLED, no oficial. No depende de HYROX, DEKA, Hyatlón, Hybrid Day ni de ninguna federación, y sus nombres pertenecen a sus dueños. Podemos mejorar la forma de calcular los puntos.</p><h3>6. Las competiciones</h3><p>Intentamos que fechas, precios y pesos estén al día, pero pueden cambiar. Lo que vale es lo que diga el organizador: compruébalo antes de inscribirte o de viajar.</p><p>La inscripción, el pago y las devoluciones son cosa del organizador. Los avisos de plazas no te garantizan una plaza.</p><h3>7. Afinidad y perfil de atleta</h3><p>Son una orientación, no un consejo médico ni de entrenamiento. Si tienes dudas sobre tu salud, consulta a un médico antes de competir.</p><h3>8. Lo que nos envías</h3><p>Si propones una competición, nos permites publicar esos datos en la app. Envía solo información y fotos que puedas compartir.</p><h3>9. Lo que no se puede hacer</h3><p>Subir marcas falsas, hacerte pasar por otra persona, copiar en masa los datos de la app o intentar dañarla. Si pasa, podemos suspender la cuenta. Te diremos el motivo y podrás responder.</p><h3>10. Nuestra responsabilidad</h3><p>Hacemos lo posible para que la app funcione bien, pero puede fallar o no estar disponible. No respondemos de lo que pase en una competición organizada por otros. Nada de esto limita los derechos que te da la ley como consumidor.</p><h3>11. Darte de baja</h3><p>Puedes borrar tu cuenta cuando quieras en Ajustes › Borrar cuenta. Tus resultados siguen en el ranking con tus iniciales, salvo que nos pidas quitarlos.</p><h3>12. Cambios y ley aplicable</h3><p>Si cambiamos algo importante, te avisamos antes. Si no estás de acuerdo, puedes borrar tu cuenta.</p><p>Se aplica la ley española. Si hay un conflicto, puedes acudir a los juzgados de tu domicilio.</p></div>`;},
+  del(){return ajTop('Borrar cuenta')+`<p class="aj-t2">¿Seguro que quieres borrar tu cuenta?</p><p class="aj-t">Se borran para siempre:</p><div class="aj-c"><div class="aj-r"><span>Tu nombre, email y datos personales</span></div><div class="aj-r"><span>Tu perfil de atleta</span></div><div class="aj-r"><span>Tus competiciones guardadas y avisos</span></div></div><p class="aj-t">Tus resultados siguen en el ranking con tus iniciales desenfocadas, sin tu nombre.</p><div class="aj-c">${ajSw('Quitarme también del ranking',AJ.tmp.quitar,'quitar')}</div><p class="aj-t">No se puede deshacer. Te mandamos un código a <b>${esc(acc().email)}</b> para confirmarlo.</p>${ajBtn('Enviarme el código','del1')}${ajBtn('Me quedo','home',false,true)}`;},
+  del2(){return ajTop('Borrar cuenta')+`<p class="aj-t2">Escribe el código</p><p class="aj-t">Lo hemos enviado a <b>${esc(acc().email)}</b>. Al confirmarlo, tu cuenta se borra y no se puede recuperar.</p>${ajCode()}${ajBtn('Borrar mi cuenta','del2',AJ.code.length<6)}${ajBtn('Me quedo','home',false,true)}<button type="button" class="aj-lk" data-ajre>Volver a enviar el código</button>`;},
+  del3(){return `<span class="aj-ok" style="margin-top:150px">${SVGI(IC.check,32,3)}</span><p class="aj-t2 aj-ce">Tu cuenta está borrada</p><p class="aj-t aj-ce">Eliminamos tus datos en un máximo de <mark>30 días</mark>. ${AJ.tmp.quitar?'También te hemos quitado del ranking.':'Tus resultados siguen en el ranking con tus iniciales. Si quieres que los quitemos, escríbenos.'}</p>${ajBtn('Salir','who')}`;},
+  reg1(){return ajTop('Crea tu cuenta')+`${ajBtn('Continuar con Google','regG',false,true)}<p class="aj-t aj-ce">o con tu email</p>${ajIn('Email','email',AJ.tmp.email||'','','type="email" inputmode="email" autocapitalize="off"')}${ajPw('Contraseña','p1','Mínimo 8 caracteres.')}${ajBtn('Continuar','reg1',true)}<button type="button" class="aj-lk" data-ajdo="who">Ya tengo cuenta</button>`;},
+  reg2(){const r=AJ.rg;return ajTop('Sobre ti')+`${ajNames(r)}${ajPk('Fecha de nacimiento',nacTxt(r.nac),'nac')}<div class="aj-f"><span>Sexo</span><div class="aj-seg"><button type="button" data-ajsx="F" aria-pressed="${r.sx==='F'}">Mujer</button><button type="button" data-ajsx="M" aria-pressed="${r.sx==='M'}">Hombre</button></div></div>${ajPk('Provincia',r.pv||'Elige tu provincia','pv')}
+  <div class="aj-note"><b>Saldrás en el ranking con tu nombre</b><span class="aj-h" style="font-size:14.5px;line-height:20px">Será al subir tu primera marca. Puedes ocultarlo cuando quieras en Ajustes.</span></div>${ajBtn('Crear cuenta','reg2',!regOk())}<p class="aj-h aj-ce">Al crear la cuenta aceptas los <button type="button" class="aj-lk" data-aj="term">Términos de uso</button> y confirmas que has leído la <button type="button" class="aj-lk" data-aj="priv">Política de privacidad</button>.</p>`;},
+  reg3(){return `<span class="aj-ok" style="margin-top:150px">${SVGI(IC.check,32,3)}</span><p class="aj-t2 aj-ce">Tu cuenta está creada</p><p class="aj-t aj-ce">Para seguir con la demo, elige uno de los atletas.</p>${ajBtn('Elegir atleta','who')}`;}
+};
+const regOk=()=>{const r=AJ.rg;return !!(r&&r.n.trim()&&r.a1.trim()&&r.nac&&r.sx&&r.pv);};
+const ajL=()=>$('#aj');
+function ajDraw(keep){const L=ajL(),k=AJ.st[AJ.st.length-1];$('#toast').classList.remove('on');if(!k){L.classList.remove('on','reg');return;}const y=L.scrollTop;L.classList.toggle('reg',/^reg/.test(AJ.st[0]));L.innerHTML=AJS[k]();L.classList.add('on');L.scrollTop=keep?y:0;}
+function ajGo(k){if(k==='tema'){temaSheet();return;}if(k==='salir'){salirSheet();return;}AJ.code='';if(k==='editar')AJ.ed=null;if(['email','pass','msg','del'].includes(k))AJ.tmp={};AJ.st.push(k);ajDraw();}
+function ajBack(){AJ.st.pop();AJ.code='';ajDraw();}
+const ajHome=()=>{AJ.st=['ajustes'];ajDraw();};
+const toWho=()=>{AJ.st=[];ajDraw();$('#who').classList.add('on');$('#who').scrollTop=0;};
+/* Botón principal activo solo cuando lo escrito vale; sin redibujar, para no perder el foco */
+function ajCheck(){
+  const k=AJ.st[AJ.st.length-1],b=ajL().querySelector('.btn[data-ajdo]:not(.ghost)'),t=AJ.tmp;if(!b)return;
+  if(k==='editar')b.disabled=!AJ.ed.n.trim()||!AJ.ed.a1.trim();
+  else if(k==='email')b.disabled=!okMail(t.email);
+  else if(k==='pass')b.disabled=!(t.p0&&okPw(t.p1));
+  else if(k==='olvido')b.disabled=!(AJ.code.length===6&&okPw(t.p1));
+  else if(k==='email2'||k==='del2')b.disabled=AJ.code.length<6;
+  else if(k==='msg')b.disabled=t.tm==null||!(t.txt||'').trim();
+  else if(k==='reg1')b.disabled=!(okMail(t.email)&&okPw(t.p1));
+  else if(k==='reg2')b.disabled=!regOk();
+}
+/* Cambiar el nombre: es el mismo atleta en todas las listas */
+function ajRename(a,b){if(a===b)return;const h=HID.delete(a);D.P[ME][0]=b;for(const m of D.M)if(m[6]===a)m[6]=b;for(const x of D.X){if(x[1]===a)x[1]=b;if(x[2]===a)x[2]=b;}const u=D.U.find((x)=>x[0]===ME);u[1]=b;USER.name=b;if(h)HID.add(b);
+  const w=$(`[data-who="${ME}"]`);if(w){w.querySelector('.av').textContent=ini(b);w.querySelector('.tt').textContent=b;}}
+function ajSave(){
+  const e=AJ.ed,u=D.U.find((x)=>x[0]===ME);ajRename(D.P[ME][0],full(e));
+  Object.assign(acc(),{n:e.n.trim(),a1:e.a1.trim(),a2:e.a2.trim(),nac:e.nac});
+  const ed=edadDe(e.nac),g=grupoDe(ed);D.PA[ME]=g;USER.edad=ed;USER.ag=D.AG[g];u[3]=USER.ag;u[4]=ed;
+  if(e.pv!==USER.pv){let i=D.PROV.indexOf(e.pv);if(i<0){i=D.PROV.push(e.pv)-1;$('#r-pv').insertAdjacentHTML('beforeend',`<option value="${i}">${esc(e.pv)}</option>`);}if(CF.prov===USER.pv)CF.prov=e.pv;D.PV[ME]=i;USER.pv=e.pv;u[2]=e.pv;}
+  ST=stats();$('#hola').textContent='Hola, '+e.n.trim().split(' ')[0];refreshAll();recalc();ajHome();toast('Perfil guardado.');
+}
+function ajDel(){
+  const nm=D.P[ME][0];HID.add(nm);
+  if(AJ.tmp.quitar){D.M=D.M.filter((m)=>m[0]!==ME);BEST.delete(ME);}
+  const w=$(`[data-who="${ME}"]`);if(w)w.remove();
+  AJ.st=['del3'];ajDraw();
+}
+function temaSheet(){
+  sheet(`<div class="sh-h"><h3>Tema</h3><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div><div>${Object.keys(TEMAS).map((k)=>`<button type="button" class="aj-r" data-tm="${k}" aria-pressed="${AJ.tema===k}"><span>${TEMAS[k]}${k==='auto'?'<small>Cambia solo entre claro y oscuro.</small>':''}</span>${AJ.tema===k?SVGI(IC.check,18,3):''}</button>`).join('')}</div>`,(S)=>S.querySelectorAll('[data-tm]').forEach((b)=>b.addEventListener('click',()=>{
+    const k=b.dataset.tm,want=k==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):k;shClose();
+    if(want===appTheme()){AJ.tema=k;ajDraw(true);return;}
+    /* La demo tiene un archivo por tema: se abre el otro con el mismo atleta */
+    if(location.protocol==='file:'){toast('En esta demo, el tema '+TEMAS[want].toLowerCase()+' está en el otro archivo.');return;}
+    location.href=(want==='light'?'claro-frio.html':'grafito.html')+`?a=${ME}&t=${k}`;
+  })));
+}
+function salirSheet(){
+  sheet(`<h3>¿Cerrar sesión?</h3><p class="aj-t">Tus marcas y competiciones guardadas seguirán aquí cuando vuelvas. No te llegarán avisos a este móvil.</p><button type="button" class="btn" id="aj-out">Cerrar sesión</button><button type="button" class="btn ghost" data-shx>Cancelar</button>`,(S)=>S.querySelector('#aj-out').addEventListener('click',()=>{shClose();toWho();}));
+}
+function pvSheet(cur,done){
+  sheet(`<div class="sh-h"><h3>Provincia</h3><button type="button" class="ico" data-shx aria-label="Cerrar">${SVGI(IC.x)}</button></div><input class="ctl" id="aj-pvq" placeholder="Buscar provincia" aria-label="Buscar provincia" autocomplete="off"><div class="aj-pvl" id="aj-pvl"></div>`,(S)=>{
+    const l=S.querySelector('#aj-pvl'),q=S.querySelector('#aj-pvq');
+    const dr=()=>{const r=PROVS.filter((p)=>norm(p).includes(norm(q.value.trim())));l.innerHTML=r.map((p)=>`<button type="button" class="aj-r" data-p="${esc(p)}"><span>${esc(p)}</span>${p===cur?SVGI(IC.check,18,3):''}</button>`).join('')||'<p class="small">No hay ninguna provincia con ese nombre.</p>';};
+    dr();q.addEventListener('input',dr);l.addEventListener('click',(e)=>{const b=e.target.closest('[data-p]');if(b){shClose();done(b.dataset.p);}});
+    const s=cur&&l.querySelector(`[data-p="${cur}"]`);if(s)l.scrollTop=s.offsetTop-l.offsetTop-100;
+  });
+}
+function nacSheet(cur,done){
+  const Y=TODAY.getFullYear(),v=(cur||`${Y-30}-01-01`).split('-').map(Number),ys=[];for(let y=Y-90;y<=Y-10;y++)ys.push(y);
+  const cols=[[...Array(31)].map((_,i)=>i+1),MESN,ys],ix=[v[2]-1,v[1]-1,ys.indexOf(v[0])];
+  sheet(`<h3>Fecha de nacimiento</h3><div class="aj-wh">${cols.map((c,i)=>`<div data-w="${i}" role="group" aria-label="${['Día','Mes','Año'][i]}">${c.map((x,j)=>`<button type="button" data-j="${j}"${j===ix[i]?' class="on"':''}>${x}</button>`).join('')}</div>`).join('')}</div><p class="aj-h" id="aj-nacm">Hay que tener 16 años o más.</p><button type="button" class="btn" id="aj-nacok">Listo</button>`,(S)=>{
+    const W=[...S.querySelectorAll('[data-w]')],ok=S.querySelector('#aj-nacok'),ms=S.querySelector('#aj-nacm');
+    const iso=()=>{const y=ys[ix[2]],m=ix[1]+1,d=Math.min(ix[0]+1,new Date(y,m,0).getDate());return `${y}-${pad(m)}-${pad(d)}`;};
+    const chk=()=>{const bad=edadDe(iso())<16;ok.disabled=bad;ms.classList.toggle('aj-bad',bad);};
+    W.forEach((w,i)=>{w.scrollTop=ix[i]*44;
+      w.addEventListener('scroll',()=>{const j=Math.max(0,Math.min(cols[i].length-1,Math.round(w.scrollTop/44)));if(j===ix[i])return;ix[i]=j;w.querySelectorAll('.on').forEach((b)=>b.classList.remove('on'));w.children[j].classList.add('on');chk();});
+      w.addEventListener('click',(e)=>{const b=e.target.closest('[data-j]');if(b)w.scrollTo({top:Number(b.dataset.j)*44,behavior:'smooth'});});});
+    chk();ok.addEventListener('click',()=>{shClose();done(iso());});
+  });
+}
+const AJDO={
+  perfil:ajSave,home:ajHome,who:toWho,
+  mail1(){AJ.code='';AJ.st.push('email2');ajDraw();},
+  mail2(){acc().email=AJ.tmp.email.trim();ajHome();toast('Email cambiado.');},
+  pass(){AJ.tmp={};ajHome();toast('Contraseña cambiada.');},
+  noti(){NOTIF=true;NOTI.plazas=NOTI.rec=true;ajDraw(true);toast('Notificaciones activadas.');},
+  cats(){AJ.st=[];ajDraw();go('perfil');const d=$('#p-mycats');d.open=true;d.scrollIntoView({block:'center'});},
+  msg(){AJ.st[AJ.st.length-1]='msg2';ajDraw();},
+  del1(){AJ.code='';AJ.st.push('del2');ajDraw();},del2:ajDel,
+  regG(){AJ.rg=AJ.rg||{n:'',a1:'',a2:'',nac:'',sx:'',pv:''};AJ.st.push('reg2');ajDraw();},reg1(){AJDO.regG();},
+  reg2(){AJ.st=['reg3'];AJ.rg=null;AJ.tmp={};ajDraw();}
+};
+document.addEventListener('click',(e)=>{const q=(s)=>e.target.closest(s);let b;
+  if(q('[data-ajopen]')){ajHome();return;}
+  if(q('[data-regopen]')){AJ.st=['reg1'];AJ.tmp={};AJ.rg=null;ajDraw();return;}
+  if(!q('#aj'))return;
+  if(q('[data-ajback]')){ajBack();return;}
+  if((b=q('[data-aj]'))){ajGo(b.dataset.aj);return;}
+  if(q('[data-ajmsg]')){AJ.tmp={tm:1};AJ.st.push('msg');ajDraw();return;}
+  if((b=q('[data-ajdo]'))){if(!b.disabled)AJDO[b.dataset.ajdo]();return;}
+  if(q('[data-ajre]')){toast('Código enviado otra vez.');return;}
+  if((b=q('[data-ajeye]'))){const i=$('#'+b.dataset.ajeye),v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Ocultar':'Ver';return;}
+  if((b=q('[data-ajtm]'))){AJ.tmp.tm=Number(b.dataset.ajtm);ajDraw(true);return;}
+  if((b=q('[data-ajsx]'))){AJ.rg.sx=b.dataset.ajsx;ajDraw(true);return;}
+  if((b=q('[data-ajpk]'))){const o=AJ.st[AJ.st.length-1]==='reg2'?AJ.rg:AJ.ed,k=b.dataset.ajpk;(k==='pv'?pvSheet:nacSheet)(o[k],(v)=>{o[k]=v;ajDraw(true);});return;}
+  if((b=q('[data-ajsw]'))){const k=b.dataset.ajsw,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);
+    if(k==='quitar')AJ.tmp.quitar=on;
+    else if(k==='nombre'){const n=D.P[ME][0];if(on)HID.delete(n);else HID.add(n);recalc();toast(on?'Ahora sales con tu nombre.':'Ahora sales con tus iniciales.');}
+    else NOTI[k]=on;}
+});
+ajL().addEventListener('input',(e)=>{const t=e.target;
+  if(t.id==='aj-code'){AJ.code=t.value.replace(/\D/g,'').slice(0,6);t.value=AJ.code;t.parentElement.querySelectorAll('b').forEach((b,i)=>{b.textContent=AJ.code[i]||'';b.classList.toggle('now',i===AJ.code.length);});}
+  else if(t.dataset.ajk){const k=AJ.st[AJ.st.length-1],o=k==='editar'?AJ.ed:k==='reg2'?AJ.rg:AJ.tmp;o[t.dataset.ajk]=t.value;const f=$('#aj-full');if(f&&k==='editar')f.textContent=full(o);const g=ajL().querySelector('.aj-big');if(g)g.textContent=ini(full(o));}
+  ajCheck();
+});
 if(window.__DATA__){D=window.__DATA__;start();}else load();
 }
 </script>
@@ -2624,6 +2794,47 @@ body{--pfT:#2A2A2E;--pfU:#3ECF6A;--pfM:#F0BF50;--pfL:#6E6E76;--pfUt:#3ECF6A;--pf
 html body .pru .seg button[aria-pressed=true]{background:var(--selbg)!important;color:var(--selfg)!important;box-shadow:none}
 .kv2.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 html body #ficha .st .kg.pc{font:500 13px var(--ft);color:var(--muted)}
+</style>
+<style id="ajustes">
+#sheet{z-index:9}
+.pf-ics{display:flex;gap:8px;flex:none}
+#aj{padding-bottom:36px}#aj.reg{z-index:8}
+.aj-top{display:flex;align-items:center;gap:6px;min-height:44px}.aj-top h1{font:900 25px/1.1 var(--fd);letter-spacing:-.02em}.aj-top .ico{border:0;margin-left:-12px}
+.aj-me{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.aj-me .av{width:46px;height:46px;font-size:16px}.aj-me>div{flex:1}.aj-me b{display:block;font:700 16px/1.25 var(--ft)}.aj-me small{font-size:13px;color:var(--muted)}
+.aj-pill{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font:700 13.5px var(--ft)}
+.aj-g{display:flex;flex-direction:column;gap:7px}.aj-g>p{margin:0 6px;font:700 13.5px var(--ft);color:var(--muted)}
+.aj-c{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:0 14px}
+.aj-r{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 0;border:0;background:none;text-align:left;font:600 15.5px/1.25 var(--ft);color:var(--fg)}
+.aj-r+.aj-r{border-top:1px solid var(--line)}.aj-r>span{flex:1}.aj-r small{display:block;font-weight:400;font-size:13px;line-height:18px;color:var(--muted);margin-top:2px}
+.aj-r em{font-style:normal;font-weight:400;font-size:14.5px;color:var(--muted);overflow-wrap:anywhere;text-align:right}.aj-r .i{flex:none;color:var(--muted)}
+.aj-sw{flex:none;width:46px;height:28px;border-radius:999px;background:var(--muted);position:relative;transition:background .2s}.aj-sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--bg);transition:transform .2s}
+[aria-checked=true] .aj-sw{background:var(--fg)}[aria-checked=true] .aj-sw::after{transform:translateX(18px)}
+.aj-f{display:flex;flex-direction:column;gap:7px;font:700 14.5px var(--ft)}.aj-f .ctl{min-height:50px;font-weight:400;text-align:left}
+.aj-in{position:relative;display:block}.aj-in .ctl{padding-right:62px}.aj-in button{position:absolute;right:4px;top:3px;height:44px;padding:0 12px;border:0;background:none;font:700 14px var(--ft);color:var(--muted)}
+.aj-pick{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.aj-h{margin:0;font:400 13.5px/18px var(--ft);color:var(--muted)}.aj-h b{color:var(--fg)}
+.aj-t{margin:0;font:400 15.5px/22px var(--ft)}.aj-t2{margin:0;font:800 24px/1.2 var(--fd);letter-spacing:-.01em}
+.aj-lk{align-self:center;min-height:44px;border:0;background:none;font:700 15px var(--ft);text-decoration:underline;text-underline-offset:3px;color:var(--fg)}
+.aj-h .aj-lk{min-height:0;padding:4px 0;font-size:13.5px}
+.aj-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.aj-big{align-self:center;width:78px!important;height:78px!important;font-size:27px!important;background:var(--row)!important;color:var(--fg)!important}
+.aj-seg{display:flex;gap:8px}.aj-seg button{flex:1;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:600 15.5px var(--ft)}
+.aj-seg button[aria-pressed=true]{background:var(--selbg);border-color:var(--selbg);color:var(--selfg)}.aj-seg button[aria-pressed=true]::before{content:"✓ "}
+.aj-seg button:disabled{opacity:.55;cursor:default}
+.aj-code{position:relative;display:flex;gap:8px}.aj-code b{flex:1;height:56px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;place-items:center;font:800 23px var(--fd)}
+.aj-code input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}.aj-code:focus-within b.now{border:2px solid var(--fg)}
+.aj-note{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.aj-note b{font:700 16px/1.3 var(--ft)}
+.aj-chips{display:flex;flex-wrap:wrap;gap:8px}.aj-chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:600 14.5px var(--ft)}.aj-chips button[aria-pressed=true]{background:var(--selbg);border-color:var(--selbg);color:var(--selfg)}.aj-chips button[aria-pressed=true]::before{content:"✓ "}
+textarea.ctl.aj-ta{min-height:150px;padding:13px 14px;line-height:23px;resize:vertical;font-family:var(--ft)}
+.aj-ok{align-self:center;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--row);margin-top:90px}.aj-ce{text-align:center}
+.aj-lg{display:flex;flex-direction:column;gap:8px}.aj-lg h3{margin:12px 0 0;font:800 18px/1.25 var(--fd)}.aj-lg p,.aj-lg li{margin:0;font:400 15.5px/23px var(--ft)}.aj-lg ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+#aj mark{background:color-mix(in srgb,#E3B93A 38%,transparent);color:inherit;border-radius:4px;padding:0 4px;white-space:nowrap}
+.aj-wh{position:relative;display:flex;justify-content:center;gap:10px;height:220px}.aj-wh::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;border-radius:14px;background:var(--row)}
+.aj-wh div{position:relative;overflow-y:auto;scroll-snap-type:y mandatory;padding:88px 0;scrollbar-width:none;overscroll-behavior:contain}.aj-wh div::-webkit-scrollbar{display:none}
+.aj-wh button{display:block;width:100%;min-width:64px;height:44px;padding:0 8px;border:0;background:none;scroll-snap-align:center;font:500 18px var(--ft);color:var(--muted)}.aj-wh button.on{color:var(--fg);font-weight:700}
+.aj-pvl{max-height:300px;overflow-y:auto;overscroll-behavior:contain;flex-shrink:1!important}
+.aj-bad{color:var(--fg);font-weight:700}
 </style>
 </body>
 </html>
