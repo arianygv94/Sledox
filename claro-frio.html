@@ -880,7 +880,7 @@ function filtered(cf){
   if(cf.mode==='near')L=L.filter((c)=>kmTo(c)<=cf.km);
   if(q)L=L.filter((c)=>norm(c.n+' '+c.c+' '+c.pv).includes(q));
   if(cf.rk)L=L.filter((c)=>c.real);
-  if(cf.mes)L=L.filter((c)=>c.d.getMonth()===TODAY.getMonth()&&c.d.getFullYear()===TODAY.getFullYear());
+  if(cf.mes){const lim=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+30);L=L.filter((c)=>c.d<=lim);} /* «Este mes»: próximos 30 días desde hoy, no el mes natural */
   if(cf.ind)L=L.filter((c)=>c.mods.includes('I'));
   if(cf.dob)L=L.filter((c)=>c.mods.includes('D'));
   if(cf.af&&PROF)L=L.filter((c)=>afin(c).t==='A');
